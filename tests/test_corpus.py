@@ -38,6 +38,13 @@ def test_strip_gutenberg_remove_cabecalho_e_licenca():
     assert "Era uma vez" in t
 
 
+def test_strip_gutenberg_remove_rodape_antigo():
+    # Formato antigo: esta linha vem antes do marcador *** END e traz o nome do autor.
+    antigo = SAMPLE.replace("*** END OF", "End of Project Gutenberg's Exemplo, by Autor\n\n*** END OF")
+    t = c.strip_gutenberg(antigo)
+    assert "by Autor" not in t and "Parte do dinheiro" in t
+
+
 def test_paragrafos_removem_ruido_e_juntam_linhas():
     ps = c.to_paragraphs(c.strip_gutenberg(SAMPLE))
     junto = " ".join(ps)
@@ -96,6 +103,33 @@ def test_cut_markers():
 def test_zipf_slope_de_distribuicao_zipfiana():
     cnt = c.Counter({f"w{r}": int(10000 / r) for r in range(1, 2001)})
     assert -1.1 < c.zipf_slope(cnt) < -0.9
+
+
+def test_cortado_a_meio():
+    assert c.cortado_a_meio("Não queria dizer mal «da")
+    assert c.cortado_a_meio("havia de vir,")
+    assert not c.cortado_a_meio("Podia ter trazido a Alphonsine!")
+    assert not c.cortado_a_meio("E foram tomar Xerez á _Taverna Ingleza_.")
+    assert not c.cortado_a_meio("")
+
+
+def test_quebras_duplicadas(tmp_path):
+    f = tmp_path / "ebook.txt"
+    f.write_bytes(b"linha um\r\r\nlinha dois\r\n")
+    assert c.quebras_duplicadas(f) == 1
+
+
+def test_descarga_mantem_os_paragrafos(tmp_path, monkeypatch):
+    # Reproduz o erro de 2026-11-01: em Windows, um ebook com CRLF ficava com cada linha num parágrafo.
+    class Resposta:
+        status_code = 200
+        content = SAMPLE.replace("\n", "\r\n").encode("utf-8")
+
+    monkeypatch.setattr(c, "RAW", tmp_path)
+    monkeypatch.setattr(c, "PAUSE", 0)
+    monkeypatch.setattr(c.requests, "get", lambda *a, **k: Resposta())
+    ps = c.clean_work(c.download(1).read_text(encoding="utf-8"), {})
+    assert any("passava os dias" in p for p in ps)
 
 
 def test_config_sem_ids_repetidos_e_um_teste_por_autor():

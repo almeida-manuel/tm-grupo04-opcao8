@@ -35,9 +35,10 @@ URLS = [
 ]
 HEADERS = {"User-Agent": "UMinho-IIA-TM-Grupo04 (trabalho academico; contacto via Blackboard)"}
 PAUSE = 2.0  # segundos entre pedidos, para não sobrecarregar o servidor
+MAX_CORTADOS = 1.0  # % de excertos que podem acabar a meio da frase (com parágrafos bem lidos: ~0,4%)
 
 START = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*", re.I)
-END = re.compile(r"\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*", re.I)
+END = re.compile(r"(?:\*\*\*\s*)?END OF (?:(?:THE|THIS) )?PROJECT GUTENBERG[^\n]*", re.I)  # inclui o rodapé antigo
 
 
 # --------------------------------------------------------------------------- configuração
@@ -63,7 +64,7 @@ def _decode(b: bytes) -> str:
 def download(ebook_id: int) -> Path:
     """Descarrega o texto simples de um ebook (com cache). Levanta RuntimeError se falhar."""
     dest = RAW / f"{ebook_id}.txt"
-    if dest.exists() and dest.stat().st_size > 1000:
+    if dest.exists() and dest.stat().st_size > 1000 and not quebras_duplicadas(dest):
         return dest
     RAW.mkdir(parents=True, exist_ok=True)
     tried = []
@@ -76,7 +77,7 @@ def download(ebook_id: int) -> Path:
                 if r.status_code == 200:
                     text = _decode(r.content)
                     if START.search(text):
-                        dest.write_text(text, encoding="utf-8")
+                        dest.write_bytes(text.encode("utf-8"))  # em bytes: em modo de texto, o Windows duplica o CRLF
                         return dest
                     tried.append(f"{u} (sem marcador START)")
                     break
@@ -259,6 +260,17 @@ def archaic_rate(text: str) -> float:
     return 1000 * len(ARCHAIC.findall(text)) / n if n else 0.0
 
 
+def cortado_a_meio(excerto: str) -> bool:
+    """Um excerto deve acabar em fim de frase ou de parágrafo, não em letra, vírgula, ponto e vírgula ou «."""
+    fim = excerto.rstrip()[-1:]
+    return bool(fim) and (fim.isalpha() or fim in ",;«")
+
+
+def quebras_duplicadas(path: Path) -> int:
+    """Conta as quebras CR CR LF, que surgem quando um ebook com CRLF é gravado em modo de texto em Windows."""
+    return path.read_bytes().count(b"\r\r\n")
+
+
 def report(cfg: dict, df: pd.DataFrame) -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
     s = cfg["settings"]
@@ -308,6 +320,14 @@ def report(cfg: dict, df: pd.DataFrame) -> None:
         dup = df.assign(h=h).groupby("h").work_id.nunique()
         print(f"Excertos repetidos entre obras diferentes: {int((dup > 1).sum())} (deve ser 0)")
         print("Divisão:", df.groupby("split").work_id.nunique().to_dict(), "obras por conjunto")
+        # 4) quebras de linha: um ebook mal gravado transforma cada linha em parágrafo e corta os excertos
+        cortados = int(df.text.map(cortado_a_meio).sum())
+        pct = 100 * cortados / len(df)
+        print(f"Excertos cortados a meio da frase: {cortados} ({pct:.1f}%; máximo aceite: {MAX_CORTADOS:.0f}%) "
+              f"-> {'OK' if pct <= MAX_CORTADOS else 'FALHA'}")
+        brutos = [RAW / f"{w['id']}.txt" for _, w in iter_works(cfg)]
+        maus = sum(quebras_duplicadas(p) > 0 for p in brutos if p.exists())
+        print(f"Ebooks com quebras de linha duplicadas: {maus} (deve ser 0) -> {'OK' if maus == 0 else 'FALHA'}")
     print(f"\nRelatórios em {REPORTS}/ — leiam primeiros_ultimos.txt antes de avançar.")
     if not ok_all:
         print("ATENÇÃO: há autores que não cumprem os critérios.", file=sys.stderr)
