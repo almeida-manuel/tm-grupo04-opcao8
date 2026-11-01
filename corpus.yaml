@@ -6,6 +6,8 @@
 # kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
 # start_marker / end_marker (opcionais): expressão regular que marca onde começa / acaba o texto
 #   da obra, para cortar capas, índices e notas. Preencher depois de ver reports/primeiros_ultimos.txt.
+#   O texto do start_marker fica na obra; o do end_marker fica de fora, por isso este deve apanhar o que
+#   vem DEPOIS da última frase, não a própria frase.
 
 settings:
   excerpt_words: 400        # tamanho-alvo de cada excerto
@@ -18,7 +20,7 @@ authors:
   - name: Eça de Queirós
     key: eca
     works:
-      - {id: 42942, title: "O Primo Bazilio", kind: novel, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'E\s+foram\s+tomar\s+Xerez\s+á\s+_?Taverna\s+Ingleza_?\.'}
+      - {id: 42942, title: "O Primo Bazilio", kind: novel, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'Setembro\s+1876--Setembro\s+1877\.'}
       - {id: 31971, title: "O Crime do Padre Amaro", kind: novel}
       - {id: 40409, title: "Os Maias", kind: novel, test: true}
       - {id: 17515, title: "A Relíquia", kind: novel}

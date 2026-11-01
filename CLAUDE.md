@@ -24,11 +24,12 @@ Caracterizar o corpus (incluindo lei de Zipf); pré-processamento para portuguê
 - `python corpus.py all` — descarrega, limpa, normaliza, segmenta e gera relatórios (`make corpus`).
 - `pytest -q` — testes (texto sintético, sem rede).
 - Ler `reports/primeiros_ultimos.txt` depois de cada `build` para validar início e fim de cada obra.
+- Correr `python corpus.py report` depois de cada `build`: todas as verificações têm de dar OK.
 
 ## Estado
 - Repositório: https://github.com/almeida-manuel/tm-grupo04-opcao8 (privado; tem de ficar acessível a um leitor externo antes da entrega).
-- Feito: `corpus.py`, `corpus.yaml`, testes, README. Corpus construído nos 20 ebooks reais: 4243 excertos (2977 de desenvolvimento, 1266 de teste) e os cinco autores cumprem os critérios. Verificado a 01-11-2026: um clone limpo reproduz `reports/` e as obras de teste coincidem com o sorteio da semente indicada em `corpus.yaml`.
-- Em curso: validação da limpeza obra a obra (só *O Primo Bazilio* tem marcadores).
+- Feito: `corpus.py`, `corpus.yaml`, testes, README. Corpus construído nos 20 ebooks reais: 4082 excertos (2866 de desenvolvimento, 1216 de teste) e os cinco autores cumprem os critérios. Verificado a 01-11-2026: em Windows e Linux, uma cópia sem dados gera os mesmos ficheiros, byte a byte, e as obras de teste coincidem com o sorteio da semente indicada em `corpus.yaml`.
+- Em curso: validação da limpeza obra a obra, com o estado em `docs/validacao_obras.md`. Só *O Primo Bazilio* tem marcadores; capas, créditos e índices das outras obras ainda estão no corpus, por isso os números vão mudar.
 - Por decidir: se *Aves Migradoras* é ficção. Sem ela, o Fialho fica com 2 obras e falha o mínimo de 3; nesse caso, avisar o docente.
 - Por fazer: pré-processamento; representações; classificadores; clustering; extração de informação e anotação; análise de falhas; artigo; apresentação.
 

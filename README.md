@@ -22,18 +22,21 @@ Passos separados: `python corpus.py download | build | report`.
 
 O que acontece:
 
-1. `download` — descarrega os 20 ebooks para `data/raw/` (cache; pausa de 2 s entre pedidos).
+1. `download` — descarrega os 20 ebooks para `data/raw/` (cache; pausa de 2 s entre pedidos). Um ebook em cache
+   com quebras de linha duplicadas volta a ser descarregado.
 2. `build` — remove cabeçalho/licença do Gutenberg, notas, números de página e títulos; junta as linhas dos
    parágrafos; normaliza a ortografia (`text_norm`); segmenta em excertos de ~400 palavras, sem sobreposição.
    Escreve `data/processed/excerpts.jsonl` (colunas: `excerpt_id, author_key, author, work_id, work_title,
    kind, split, n_words, text, text_norm`).
 3. `report` — escreve `reports/obras.csv`, `reports/autores.csv` e `reports/primeiros_ultimos.txt`, e imprime
-   os critérios de aceitação por autor, o total de excertos (mínimo 1000), a inclinação de Zipf e as repetições.
+   os critérios de aceitação por autor, o total de excertos (mínimo 1000), a inclinação de Zipf, as repetições,
+   os excertos cortados a meio da frase (máximo 1%) e os ebooks com quebras de linha duplicadas (deve ser 0).
 
 ## O que o grupo tem de fazer depois da primeira execução
 
 1. Ler `reports/primeiros_ultimos.txt`: se o início de uma obra ainda tiver capa, índice, prefácio ou notas,
    definir `start_marker` / `end_marker` em `corpus.yaml` (expressões regulares) e voltar a correr `build`.
+   O procedimento e o estado de cada obra estão em `docs/validacao_obras.md`.
 2. Confirmar que cada autor passa nos critérios (3 obras e ~60 mil palavras). Se o Fialho falhar, avisar o docente.
 3. Ver na coluna `kind` se *Aves Migradoras* é ficção; se não for, remover do `corpus.yaml`.
 4. **Não tocar nas obras com `test: true`** até à avaliação final. Qualquer exploração faz-se em `desenvolvimento`.
@@ -51,9 +54,9 @@ O que acontece:
 No fim do trabalho: `pip freeze > requirements.lock` no ambiente usado e documentar a versão de Python.
 O artigo tem de permitir reproduzir a tabela principal com um único comando documentado.
 
-Verificado a 2026-11-01: num clone limpo, `python corpus.py all` descarregou os 20 ebooks e gerou 4243 excertos,
-com `reports/` igual ao do repositório. O Gutenberg pode atualizar os ebooks: se `reports/` mudar depois de uma
-nova descarga, ver o que mudou com `git diff reports/`.
+Requer Python 3.10 ou superior. Verificado a 2026-11-01 em Windows (Python 3.14) e Linux (Python 3.12): numa cópia
+sem dados, `python corpus.py all` descarrega os 20 ebooks e gera os mesmos ficheiros, byte a byte. O Gutenberg pode
+atualizar os ebooks: se `reports/` mudar depois de uma nova descarga, ver o que mudou com `git diff reports/`.
 
 ## Testes
 

@@ -1,10 +1,10 @@
 === Eça de Queirós — O Primo Bazilio (42942) ===
 INÍCIO: Tinham dado onze horas no _cuco_ da sala de jantar. Jorge fechou o volume de Luiz Figuier que estivera folheando devagar, estirado na velha _voltaire_ de marroquim escuro, espreguiçou-se, bocejou e disse: --Tu não te vaes vestir, Luiza? --Logo. Ficára sentada á mesa, a lêr _o Diario de Noticias_, no
-FIM:    m. E os dous passeando devagar, iam fallando de Luiza. O visconde Reynaldo, delicado, lamentava a pobre senhora, coitada, que se tinha deixado morrer por um tempo tão lindo!--Mas em resumo, sempre achára aquella ligação absurda... Porque emfim fossem francos: que tinha ella? Não queria dizer mal «da
+FIM:    o do Aterro voltaram; e o visconde Reynaldo passando os dedos pelas suiças: --De modo que estás sem mulher... Bazilio teve um sorriso resignado. E, depois d'um silencio, dando um forte raspão no chão com a bengala: --Que ferro! Podia ter trazido a Alphonsine! E foram tomar Xerez á _Taverna Ingleza_.
 
 === Eça de Queirós — O Crime do Padre Amaro (31971) ===
 INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal).) *Nota de editor:* Devido à quantidade de erros tipográficos existentes neste
-FIM:     exemplificar | |#pág. 397| cebeça | cabeça | |#pág. 425| installado-se | installando-se | |#pág. 428| encondo | encontrado | |#pág. 430| iria em em | iria em | |#pág. 436| enconder | esconder | |#pág. 460| atravessassse | atravessasse | |#pág. 463| malacia | malicia | |#pág. 478| grades | grandes |
+FIM:    enternecimento | |#pág. 558| appareeeu | appareceu | |#pág. 634| cruxifico | crucifixo | +----------+---------------------+----------------------+ O original não tem capítulo XI, no entanto, a numeração das páginas não apresenta quebra na narração. Optámos por não corrigir a numeração dos capítulos.
 
 === Eça de Queirós — Os Maias (40409) ===
 INÍCIO: *Nota de editor:* Devido à existência de erros tipográficos neste texto, foram tomadas várias decisões quanto à versão final. Em caso de dúvida, a grafia foi mantida de acordo com o original. No final deste livro encontrará a lista de erros corrigidos. Na versão original, esta obra é uma compilação 
@@ -15,12 +15,12 @@ INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team a
 FIM:     Porquê? Porque houve um momento em que me faltou esse _descarado heroismo d'affirmar_, que, batendo na Terra com pé forte, ou pallidamente elevando os olhos ao Céo--cria através da universal illusão, Sciencias e Religiões. Porto: 1887--Typ. de A. J. da Silva Teixeira _70, Rua da Cancella Velha, 70_
 
 === Eça de Queirós — A Illustre Casa de Ramires (23145) ===
-INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team at http://www.pgdp.net (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal).) Eça de Queiroz A Illustre Casa de Ramires De Lello & Irmão, editores Pertence
-FIM:     de se arrebicar, de luzir, e uma simplicidade tão grande, que dá na rua o braço a um mendigo... Um fundo de melancolia, apesar de tão palrador, tão sociavel. A desconfiança terrivel de si mesmo, que o acobarda, o encolhe, até que um dia se decide, e apparece um heroe, que tudo arrasa... Até aquella
+INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team at http://www.pgdp.net (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal).) Eça de Queiroz A Illustre Casa de Ramires LIVRARIA CHARDRON De Lello & Irmão,
+FIM:    para todos os homens, para campos e casaes adormecidos, e para a terra formosa de Portugal, tão cheia de graça amoravel, que sempre bemdita fosse entre as terras. A revisão das provas d'este livro, desde paginas 417 até á conclusão, não foi feita pelo Auctor. Entretanto seguiu-se á risca o original.
 
 === Eça de Queirós — A Cidade e as Serras (18220) ===
 INÍCIO: De Lello & Irmão, editores Todos os direitos reservados De Lello & Irmão, editores Todos os direitos reservados Pertence no Brazil o direito de propriedade d'esta obra ao cidadão Francisco Alves, livreiro editor no Rio de Janeiro, que, para a garantia que lhe offerece a lei n.^o 496 de 1 d'Agosto de
-FIM:    toricos e economicos $600 _No prélo_: Introducção ao problema do trabalho nacional. *Abel Botelho* O barão de Lavos $800 O livro d'Alda $800 Sem remedio... $500 _No prélo_: Amanhã. *José Caldas* Humildes $400 Os Jesuitas; a sua influencia na actual sociedade portugueza; meio de a conjurar _no prélo_
+FIM:     da sua patria. 24 de abril de 1901. *LIVRARIA CHARDRON de Lello & Irmão* *Bazillio Telles* O problema agricola $600 Estudos historicos e economicos $600 _No prélo_: Introducção ao problema do trabalho nacional. *Abel Botelho* O barão de Lavos $800 O livro d'Alda $800 Sem remedio... $500 _No prélo_:
 
 === Eça de Queirós — O Mandarim (16384) ===
 INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team at http://www.pgdp.net (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal).) Porto e Braga 1.^o AMIGO (_bebendo Cognac e soda, debaixo d'arvores, n'um ter
@@ -28,52 +28,52 @@ FIM:    ondas do Mar Amarello, em todo o vasto Imperio da China, nenhum Mandarim
 
 === Camilo Castelo Branco — Amor de Perdição (16425) ===
 INÍCIO: Produced by Biblioteca Nacional Digital (http://bnd.bn.pt), Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net Quem viu jámais vida amorosa, que não a visse afogada nas lagrimas do desastre ou do arrependimento? D. Francisco Manoel, (_Epanaphora amorosa_). A mesma casa
-FIM:    pronuncial-a a ella como ladra.--«Mas os meus oitocentos mil reis?!»--Ah! o senhor não se lhe dá que sua mulher fuja e não volte?--«Não, senhor doutor, que a leve o diabo; o que eu quero é o meu dinheiro.»--Pois querele d'ambos, o veremos depois.--«Mas não é certo receber eu o meu dinheiro?!»--Certo
+FIM:     vinga-se.--«O que eu queria era o meu dinheiro, senhor doutor: a mulher deixal-a ir, que tem cincoenta annos.»--Cincoenta annos!--acudiu o doutor--o senhor está vingado do amante. Vá para casa, deixe-se de querelas, que o mais desgraçado é elle. Encadernação N.° 2465 Patio de D. Fradique, 1--LISBOA
 
 === Camilo Castelo Branco — A Queda d'um Anjo (17927) ===
 INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team at http://www.pgdp.net (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal)) 77--Rua Augusta--81 Imprensa de J. G. de Sousa Neves--Rua do Caldeira, 17 Meu 
-FIM:    nosso corpo, pegam o seu modo tambem ao espirito... Diversa feição e actualidade tem o espirito de quem vae montado em um formoso cavallo, e o do que vae em um despresivel jumento. Se o teu vestido fôr pobre e roto, repara que o espirito recebe d'aqui alguma disposição differente da que tem quando o
+FIM:    e montado em um formoso cavallo, e o do que vae em um despresivel jumento. Se o teu vestido fôr pobre e roto, repara que o espirito recebe d'aqui alguma disposição differente da que tem quando o vestido é novo e asseado: e assim nas mais cousas. (Luz e Calor. _Silva de varios dictames espirituaes_.)
 
 === Camilo Castelo Branco — A Brazileira de Prazins (68905) ===
-INÍCIO: Edição conforme a 1ª, revista pelo Auctor 144, Rua das Carmelitas--PORTO AILLAUD & LÉLOS, Limitada--R. N. do Carmo, 80 a 84--LISBOA Entre as diversas molestias significativas da minha velhice, o amor aos livros antigos--a mais dispendiosa--leva-me o dinheiro que me sobra da botica, onde os outros ac
+INÍCIO: Edição conforme a 1ª, revista pelo Auctor 144, Rua das Carmelitas--PORTO AILLAUD & LÉLOS, Limitada--R. N. do Carmo, 80 a 84--LISBOA INDICE INTRODUCÇÃO CAPITULO I CAPITULO II CAPITULO III CAPITULO IV CAPITULO V CAPITULO VI CAPITULO VII CAPITULO VIII CAPITULO IX CAPITULO X CAPITULO XI CAPITULO XII CAP
 FIM:    encia da sua vida organica, tem cinco filhos, como se arrancasse de si a porção ignobil de seu ser e a rejeitasse ao sêvo sensual do marido resalvando a alma d'essa inconsciente materialidade. Quer-me, portanto, parecer que não ha nodoa de plagiato no meu livrinho--uma coisa original como o peccado.
 
 === Camilo Castelo Branco — O Bem e o Mal (62624) ===
 INÍCIO: Eis os titulos dos ultimos volumes: N.º 29—As virtudes antigas—Um poeta portuguez... rico! N.º 30—A filha do Doutor Negro. N.º 31—Estrellas propicias. N.º 32—A filha do regicida. N.ºˢ 33 e 34—O demonio do ouro. N.º 35—O regicida. N.º 36—A filha do arcediago. N.º 37—A neta do arcediago. N.º 38—Delict
-FIM:    ampadarios da civilisação nos não ceguem de todo. Aqui está, muito á flor da terra, a moralidade da historia, em que tentamos esboçar uma face do _bem_ e outra do _mal_ d’esta vida, tão infamada por uns como glorificada por outros. Senhor dos mundos! vós, quando creastes a brasa da sêde que requeima
+FIM:     d’esta vida, tão infamada por uns como glorificada por outros. Senhor dos mundos! vós, quando creastes a brasa da sêde que requeima os labios do caminheiro do nosso deserto, mandastes ás areias que se desentranhassem em fontes! As fontes correm. E o impio sequioso bebe, consola-se e... injuria-vos.
 
 === Júlio Dinis — A Morgadinha dos Cannaviaes (29120) ===
 INÍCIO: Produced by Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal).) *Nota de editor:* Devido à existência de erros tipográficos neste texto, for
-FIM:     da sua feliz familia, e volta melhor. Angelo, logo que principiam as ferias dos seus estudos superiores, corre com alvoroço de creança a gosar na aldeia os dias que elle já presente terem de ser os mais felizes de toda a sua vida. A quinta dos Cannaviaes, á qual andam ligadas suaves recordações dos
+FIM:    xhausto nas fadigas parlamentares e nas diversões da capital, no seio da sua feliz familia, e volta melhor. Angelo, logo que principiam as ferias dos seus estudos superiores, corre com alvoroço de creança a gosar na aldeia os dias que elle já presente terem de ser os mais felizes de toda a sua vida.
 
 === Júlio Dinis — Os Fidalgos da Casa Mourisca (16428) ===
-INÍCIO: Produced by Biblioteca Nacional Digital (http://bnd.bn.pt), Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net Rua Ferreira Borges, 31 A tradição popular em Portugal, nos assumptos de historia patria, não se remonta além do periodo da dominação arabe nas Hespanhas. Pou
-FIM:     em dividas e mais desprezados do povo. Os fidalgos da Casa Mourisca são, pelo contrario, hoje respeitados, graças á energia e á honestidade do caracter de Jorge. O nome d'esta familia é dos que fica honrado na tradição pupular. End of Project Gutenberg's Os fidalgos da Casa Mourisca, by Júlio Dinis
+INÍCIO: Produced by Biblioteca Nacional Digital (http://bnd.bn.pt), Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net TYPOGRAPHIA DO JORNAL DO PORTO Rua Ferreira Borges, 31 A tradição popular em Portugal, nos assumptos de historia patria, não se remonta além do periodo da dom
+FIM:    tte continuar o exemplo da sogra. Emquanto aos senhores do Cruzeiro, continuam a ser cada vez mais viciosos, e a achar-se mais embaraçados em dividas e mais desprezados do povo. Os fidalgos da Casa Mourisca são, pelo contrario, hoje respeitados, graças á energia e á honestidade do caracter de Jorge.
 
 === Júlio Dinis — Uma Família Ingleza (16443) ===
-INÍCIO: Produced by Biblioteca Nacional Digital (http://bnd.bn.pt), Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net Terceira Edição Porto Em casa de A. R. da Cruz Coutinho, Editor 18--Rua dos Caldeireiros--20 Rua Ferreira Borges, 31 ESPECIE DE PROLOGO, EM QUE SE FAZ UMA APR
+INÍCIO: Produced by Biblioteca Nacional Digital (http://bnd.bn.pt), Rita Farinha and the Online Distributed Proofreading Team at https://www.pgdp.net Terceira Edição Porto Em casa de A. R. da Cruz Coutinho, Editor 18--Rua dos Caldeireiros--20 TYPOGRAPHIA DO JORNAL DO PORTO Rua Ferreira Borges, 31 ESPECIE DE
 FIM:     uma leviandade XXXI--O que se passa em casa de Manoel Quentino XXXII--Os convivas de Mr. Richard XXXIII--Em honra de Jenny XXXIV--Manoel Quentino allucinado XXXV--A sentença do pae XXXVI--A defeza da irmã XXXVII--Como se educa a opinião publica XXXVIII--Justificação de Carlos XXXIX--Corôa-se a obra
 
 === Alexandre Herculano — Eurico, o Presbytero (45966) ===
 INÍCIO: *Nota de editor:* Devido à existência de erros tipográficos neste texto, foram tomadas várias decisões quanto à versão final. Em caso de dúvida, a grafia foi mantida de acordo com o original. No final deste livro encontrará a lista de erros corrigidos. Rita Farinha (Junho 2014) [Figura] Para as alma
-FIM:    Jesus. Lista de erros corrigidos Aqui encontram-se listados todos os erros encontrados e corrigidos: +----------+------------------------+------------------------+ | | Original | Correcção | +----------+------------------------+------------------------+ |#pág. 12 | poeta O templo | poeta. O templo |
+FIM:    descavalgou | |#pág. 204 | do um amor | de um amor | |#pág. 298 | ferro impio das arabes | ferro impio dos arabes | |#pág. 318 | commumunhão | communhão | +----------+------------------------+------------------------+ As aspas foram mantidas tal como surgiam no original (mesmo que pareçam em falta).
 
 === Alexandre Herculano — Lendas e Narrativas I (9654) ===
 INÍCIO: Produced by João Miguel Neves and PG Distributed Proofreaders from images and OCR'd files of the National Digital Library project from the National Library of Portugal. This e-text is transcribed from the 1858 2nd edition of Lendas e Narrativas (Tomo I). LENDAS E NARRATIVAS (Tomo I) A Advertência qu
-FIM:    m arrimo, doou D. João I, tambem, as casas em que o mestre morava, fazendo-lhe, além disso, assignaladas mercês. Mestre Ouguet, pelo que o cégo dissera a elrei ácerca da sua capacidade para o substituir, e porque, emfim, era estrangeiro, foi logo restituido ao cargo que occupára, e quando nos serões
+FIM:    l, para beber a agua, que então, bem como hoje, se tornava nelles excessivamente fria. Semanas. Martim Vasques foi o 3.º mestre das obras da Batalha e Fernão d'Evora o 4.º--Veja-se a Memoria de D. Francisco de S. Luiz no 10.º volume das da Academia. (590--961) (1371--2) I A Arraya-miuda II O Beguino
 
 === Alexandre Herculano — Lendas e Narrativas II (17005) ===
 INÍCIO: Produced by João Miguel Neves and the Online Distributed Proofreading Team at https://www.pgdp.net. (This file was produced from images generously made available by National Library of Portugal (Biblioteca Nacional de Portugal).) LENDAS E NARRATIVAS (Tomo II) Vós os que não crêdes em bruxas, nem em 
-FIM:    dorso, o arrojou por entre os parceis, talvez por cima delles, e nos salvou da morte, que aliás sería inevitavel. A saída do recife deu mais trabalho aos nossos marinheiros do que lhes dera a entrada. O sol ía já mui alto quando abrimos todas as vélas ao vento. Este era de feição; e dentro em poucas
+FIM:    nte. Actualmente (1843) brigadeiro Celestino Soares. Textual. Trova primeira Trova segunda Trova terceira Prologo I A Aldeia e o Presbyterio II Noitadas parochiaes III Uma escorregadela IV Alhos e Bugalhos V Excurso patriotico VI Bartholomeu da Ventosa VII Tantaene animis? VIII Gloria ao padre prior
 
 === Fialho de Almeida — Contos (70819) ===
-INÍCIO: 62, Cancella Velha, 62 Porto e Braga Camillo Castello Branco Acabo de relêr toda a sua obra. Quanto no artista e no escriptor, o talento tem de malleavel, de voluntarioso e de grande--a ironia na sua expansão facetada e cortante, o estylo na elastica elegancia nervosa dos seus moldes plasticos, e a 
+INÍCIO: PORTO: 1881--TYP. DE A. J. DA SILVA TEIXEIRA 62, Cancella Velha, 62 Porto e Braga Camillo Castello Branco Acabo de relêr toda a sua obra. Quanto no artista e no escriptor, o talento tem de malleavel, de voluntarioso e de grande--a ironia na sua expansão facetada e cortante, o estylo na elastica eleg
 FIM:    er e para me castigar a toda a hora. A voz do deus bradou: --Jámais! E desde então esse animal vaidoso, julgado o mais perfeito e o mais livre dos sêres vivos, tornou-se no miseravel escravo que eternamente geme sob o chicote do seu verdugo--esse verdugo que se chama: o Pensamento. A cidade do vicio
 
 === Fialho de Almeida — A Cidade do Vicio (63080) ===
-INÍCIO: 62, Cancella Velha, 62 _Ernesto Chardron, Editor_ Joaquim Xavier de Figueiredo e Mello Oriol Pena _Segundo Livro_ Insupportavel, em Lisboa—o thermometro subindo sem attender a supplicas, subindo e putrefazendo tudo, os despojos subterraneos e a frescura das mulheres, a carne de venda a retalho e a c
+INÍCIO: PORTO: 1882—TYP. DE A. J. DA SILVA TEIXEIRA 62, Cancella Velha, 62 _PORTO_ _Ernesto Chardron, Editor_ Joaquim Xavier de Figueiredo e Mello Oriol Pena _Segundo Livro_ Insupportavel, em Lisboa—o thermometro subindo sem attender a supplicas, subindo e putrefazendo tudo, os despojos subterraneos e a fre
 FIM:    do vicio_ (contos) 1 volume. _O paiz das uvas_ (contos) 1 volume. _OS DECADENTES_ (romance da vida contemporanea), constando dos seguintes livros, d’acção independente entre si, porém relacionados sob um plano critico geral: _O seductor Meyrelles_ 1 volume. _A Fabrica_ 1 volume. _A Quebra_ 1 volume.
 
 === Fialho de Almeida — Aves Migradoras (22622) ===
-INÍCIO: Produced by Ricardo F. Diogo, Christine P. Travers and the Online Distributed Proofreading Team at http://www.pgdp.net 4.o Milhar DE A. M. TEIXEIRA & C.a (FILHOS) _Praça dos Restauradores, 17_ PORTO--Imprensa Portuguesa Rua Formosa, 116 --Mas tu és minha amiga, balbuciava a creatura querendo tomar-l
+INÍCIO: Produced by Ricardo F. Diogo, Christine P. Travers and the Online Distributed Proofreading Team at http://www.pgdp.net 4.o Milhar LISBOA LIVRARIA CLÁSSICA EDITORA DE A. M. TEIXEIRA & C.a (FILHOS) _Praça dos Restauradores, 17_ PORTO--Imprensa Portuguesa Rua Formosa, 116 --Mas tu és minha amiga, balbu
 FIM:     sua. --Obrigada, disse ella, estendendo-lhe a mão, e a sua voz commovida, dir-se-hia fluctuar n'um lago cerulo de promessas d'amor. Aves Migradoras, 5 O Sineiro de Santa-Agatha, 71 Pequeno Drama na Aldeia, 117 A Provincia, 171 O Juramento da Condessa Esther, 195 Coronado, 209 A Eminente Actriz, 231
