@@ -1,0 +1,56 @@
+# Corpus da Opção 8 — Grupo 04. Fonte: Projeto Gutenberg (ebook = número no gutenberg.org/ebooks/<id>).
+#
+# test: true  -> obra inteira reservada para o teste final (NÃO usar em desenvolvimento).
+#   Escolhida por sorteio (random.Random(20261031), uma obra por autor, pela ordem desta lista),
+#   antes de qualquer modelo. Só se altera antes de haver resultados, e a alteração fica no git.
+# kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
+# start_marker / end_marker (opcionais): expressão regular que marca onde começa / acaba o texto
+#   da obra, para cortar capas, índices e notas. Preencher depois de ver reports/primeiros_ultimos.txt.
+
+settings:
+  excerpt_words: 400        # tamanho-alvo de cada excerto
+  max_words: 500
+  min_words: 200            # o resto final mais curto que isto é descartado
+  min_works_per_author: 3   # critério de aceitação de um autor
+  min_words_per_author: 60000
+
+authors:
+  - name: Eça de Queirós
+    key: eca
+    works:
+      - {id: 42942, title: "O Primo Bazilio", kind: novel, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'E\s+foram\s+tomar\s+Xerez\s+á\s+_?Taverna\s+Ingleza_?\.'}
+      - {id: 31971, title: "O Crime do Padre Amaro", kind: novel}
+      - {id: 40409, title: "Os Maias", kind: novel, test: true}
+      - {id: 17515, title: "A Relíquia", kind: novel}
+      - {id: 23145, title: "A Illustre Casa de Ramires", kind: novel}
+      - {id: 18220, title: "A Cidade e as Serras", kind: novel}
+      - {id: 16384, title: "O Mandarim", kind: novel}
+
+  - name: Camilo Castelo Branco
+    key: camilo
+    works:
+      - {id: 16425, title: "Amor de Perdição", kind: novel}
+      - {id: 17927, title: "A Queda d'um Anjo", kind: novel, test: true}
+      - {id: 68905, title: "A Brazileira de Prazins", kind: novel}
+      - {id: 62624, title: "O Bem e o Mal", kind: novel}
+
+  - name: Júlio Dinis
+    key: dinis
+    works:
+      - {id: 29120, title: "A Morgadinha dos Cannaviaes", kind: novel}
+      - {id: 16428, title: "Os Fidalgos da Casa Mourisca", kind: novel}
+      - {id: 16443, title: "Uma Família Ingleza", kind: novel, test: true}
+
+  - name: Alexandre Herculano
+    key: herculano
+    works:
+      - {id: 45966, title: "Eurico, o Presbytero", kind: novel}
+      - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, test: true}
+      - {id: 17005, title: "Lendas e Narrativas II", kind: collection}
+
+  - name: Fialho de Almeida
+    key: fialho
+    works:
+      - {id: 70819, title: "Contos", kind: collection, test: true}
+      - {id: 63080, title: "A Cidade do Vicio", kind: novel}
+      - {id: 22622, title: "Aves Migradoras", kind: unknown}   # género por confirmar: ver o relatório

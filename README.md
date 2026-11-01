@@ -1,0 +1,53 @@
+# Grupo 04 — Opção 8: atribuição de autoria literária (Text Mining, IIA 2026/27)
+
+Corpus de ficção em prosa de cinco autores portugueses oitocentistas (Eça de Queirós, Camilo Castelo Branco,
+Júlio Dinis, Alexandre Herculano, Fialho de Almeida), obtido do Projeto Gutenberg. Os textos **não** estão
+no repositório: o script descarrega-os.
+
+## Correr (Colab ou computador)
+
+```python
+# Colab: carregar o zip para o ambiente e, numa célula:
+!unzip -q tm-grupo04-opcao8.zip
+%cd tm-grupo04-opcao8
+!pip install -q -r requirements.txt
+!python corpus.py all
+```
+
+Num terminal: `pip install -r requirements.txt && python corpus.py all` (ou `make corpus`).
+Passos separados: `python corpus.py download | build | report`.
+
+O que acontece:
+
+1. `download` — descarrega os 20 ebooks para `data/raw/` (cache; pausa de 2 s entre pedidos).
+2. `build` — remove cabeçalho/licença do Gutenberg, notas, números de página e títulos; junta as linhas dos
+   parágrafos; normaliza a ortografia (`text_norm`); segmenta em excertos de ~400 palavras, sem sobreposição.
+   Escreve `data/processed/excerpts.jsonl` (colunas: `excerpt_id, author_key, author, work_id, work_title,
+   kind, split, n_words, text, text_norm`).
+3. `report` — escreve `reports/obras.csv`, `reports/autores.csv` e `reports/primeiros_ultimos.txt`, e imprime
+   os critérios de aceitação por autor, o total de excertos (mínimo 1000), a inclinação de Zipf e as repetições.
+
+## O que o grupo tem de fazer depois da primeira execução
+
+1. Ler `reports/primeiros_ultimos.txt`: se o início de uma obra ainda tiver capa, índice, prefácio ou notas,
+   definir `start_marker` / `end_marker` em `corpus.yaml` (expressões regulares) e voltar a correr `build`.
+2. Confirmar que cada autor passa nos critérios (3 obras e ~60 mil palavras). Se o Fialho falhar, avisar o docente.
+3. Ver na coluna `kind` se *Aves Migradoras* é ficção; se não for, remover do `corpus.yaml`.
+4. **Não tocar nas obras com `test: true`** até à avaliação final. Qualquer exploração faz-se em `desenvolvimento`.
+5. Validar a normalização: comparar `arcaico_por_mil_antes` e `arcaico_por_mil_depois`, e ler alguns excertos
+   (`text` vs `text_norm`). As regras são conservadoras e não cobrem tudo (ver `corpus.py`).
+
+## Decisões de desenho já assumidas (ver o artigo)
+
+- Documento = excerto; a separação treino/teste é por obra, nunca por excerto.
+- Teste: uma obra inteira por autor, sorteada com semente fixa antes de qualquer modelo.
+- A ortografia da edição pode servir de atalho ao classificador: comparar sempre `text` e `text_norm`.
+
+## Reprodução e versões
+
+No fim do trabalho: `pip freeze > requirements.lock` no ambiente usado e documentar a versão de Python.
+O artigo tem de permitir reproduzir a tabela principal com um único comando documentado.
+
+## Testes
+
+`pytest -q` (limpeza, normalização, segmentação e configuração; usam texto sintético, não precisam de rede).

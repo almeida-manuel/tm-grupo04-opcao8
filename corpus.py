@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Opção 8 (atribuição de autoria) — corpus: descarga, limpeza, normalização, segmentação e relatório.
+
+Uso:
+    python corpus.py all        # tudo de seguida
+    python corpus.py download   # descarrega do Gutenberg (cache em data/raw)
+    python corpus.py build      # limpa, normaliza e segmenta -> data/processed/excerpts.jsonl
+    python corpus.py report     # estatísticas e verificações -> reports/
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+import sys
+import time
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data" / "processed"
+REPORTS = ROOT / "reports"
+
+URLS = [
+    "https://www.gutenberg.org/cache/epub/{id}/pg{id}.txt",
+    "https://www.gutenberg.org/files/{id}/{id}-0.txt",
+    "https://www.gutenberg.org/files/{id}/{id}.txt",
+]
+HEADERS = {"User-Agent": "UMinho-IIA-TM-Grupo04 (trabalho academico; contacto via Blackboard)"}
+PAUSE = 2.0  # segundos entre pedidos, para não sobrecarregar o servidor
+
+START = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*", re.I)
+END = re.compile(r"\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*", re.I)
+
+
+# --------------------------------------------------------------------------- configuração
+def load_config() -> dict:
+    with open(ROOT / "corpus.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def iter_works(cfg: dict):
+    for a in cfg["authors"]:
+        for w in a["works"]:
+            yield a, w
+
+
+# --------------------------------------------------------------------------- descarga
+def _decode(b: bytes) -> str:
+    try:
+        return b.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return b.decode("latin-1")
+
+
+def download(ebook_id: int) -> Path:
+    """Descarrega o texto simples de um ebook (com cache). Levanta RuntimeError se falhar."""
+    dest = RAW / f"{ebook_id}.txt"
+    if dest.exists() and dest.stat().st_size > 1000:
+        return dest
+    RAW.mkdir(parents=True, exist_ok=True)
+    tried = []
+    for url in URLS:
+        u = url.format(id=ebook_id)
+        for attempt in range(3):
+            try:
+                r = requests.get(u, headers=HEADERS, timeout=60)
+                time.sleep(PAUSE)
+                if r.status_code == 200:
+                    text = _decode(r.content)
+                    if START.search(text):
+                        dest.write_text(text, encoding="utf-8")
+                        return dest
+                    tried.append(f"{u} (sem marcador START)")
+                    break
+                tried.append(f"{u} (HTTP {r.status_code})")
+                break
+            except requests.RequestException as e:  # rede: tentar de novo
+                tried.append(f"{u} ({type(e).__name__})")
+                time.sleep(PAUSE * (attempt + 1))
+    raise RuntimeError(f"ebook {ebook_id}: falhou. Tentativas: " + "; ".join(tried))
+
+
+# --------------------------------------------------------------------------- limpeza
+NOTE = re.compile(r"\[(?:illustra|nota|n\.\s?do|pg|p[aá]g|page|transcri)[^\]]{0,500}\]", re.I | re.S)
+PAGE_MARK = re.compile(r"\{\d{1,4}\}|\[\s*(?:p[aá]g\.?|pg|page)?\s*\d{1,4}\s*\]", re.I)
+SEPARATOR = re.compile(r"^\s*(?:[*\-_=~•·.]\s*){3,}$")
+ONLY_NUMBER = re.compile(r"^\s*\d{1,4}\s*$")
+ROMAN = re.compile(r"^[IVXLCDM]{1,8}\.?$")
+HEAD = re.compile(r"^(?:CAP[IÍ]TULO|PARTE|LIVRO|SCENA|CENA|ACTO|PR[OÓ]LOGO|EP[IÍ]LOGO|[IÍ]NDICE)\b")
+
+
+def strip_gutenberg(text: str) -> str:
+    """Remove cabeçalho e licença do Projeto Gutenberg."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    m = START.search(text)
+    if not m:
+        raise ValueError("marcador START não encontrado")
+    text = text[m.end():]
+    e = END.search(text)
+    return text[: e.start()] if e else text
+
+
+def cut_markers(text: str, start_marker: str | None, end_marker: str | None) -> str:
+    """Corta capa/índice e notas finais, se o grupo tiver definido marcadores no corpus.yaml."""
+    if start_marker:
+        m = re.search(start_marker, text)
+        if not m:
+            raise ValueError(f"start_marker não encontrado: {start_marker!r}")
+        text = text[m.start():]
+    if end_marker:
+        m = re.search(end_marker, text)
+        if not m:
+            raise ValueError(f"end_marker não encontrado: {end_marker!r}")
+        text = text[: m.start()]
+    return text
+
+
+def is_heading(p: str) -> bool:
+    w = p.split()
+    if not w or len(w) > 10:
+        return False
+    if ROMAN.match(p.strip()):
+        return True
+    if any(c.isalpha() for c in p) and p.upper() == p:  # tudo em maiúsculas
+        return True
+    return bool(HEAD.match(p)) and len(w) <= 6
+
+
+def to_paragraphs(text: str) -> list[str]:
+    """Remove ruído (notas, números de página, separadores, títulos) e junta as linhas de cada parágrafo."""
+    text = NOTE.sub(" ", text)
+    text = PAGE_MARK.sub(" ", text)
+    lines = [ln for ln in text.split("\n") if not SEPARATOR.match(ln) and not ONLY_NUMBER.match(ln)]
+    paras = []
+    for blk in re.split(r"\n\s*\n", "\n".join(lines)):
+        p = re.sub(r"\s+", " ", blk).strip()
+        if p and not is_heading(p):
+            paras.append(p)
+    return paras
+
+
+# --------------------------------------------------------------------------- normalização ortográfica
+# Regras deliberadamente conservadoras e documentadas. Cobrem os fenómenos mais frequentes da
+# ortografia oitocentista (apóstrofos, ph/th/rh/y, consoantes dobradas). NÃO cobrem tudo
+# (ex.: "ingleza", acentuação de "êlle"): o relatório mede o que sobra.
+_CONTR = re.compile(
+    r"\b([dn])['’](?=(?:um|uma|uns|umas|este|esta|estes|estas|esse|essa|esses|essas|isto|isso"
+    r"|aquel+[ae]s?|aquilo|el+[ae]s?)\b)", re.I)
+_DAPOS = re.compile(r"\b(d)['’](?=\w)", re.I)
+_LETTER_RULES = [
+    (re.compile(p, re.I), r) for p, r in [
+        (r"ph", "f"), (r"th", "t"), (r"rh", "r"), (r"y", "i"),
+        (r"([bdfglmnpt])\1", r"\1"),  # ll nn tt mm pp dd ff gg bb -> letra simples (ss e rr mantêm-se)
+    ]
+]
+ARCHAIC = re.compile(r"ph|th|rh|y|([bdfglmnpt])\1|['’]", re.I)
+
+
+def _case_like(src: str, repl: str) -> str:
+    if len(src) > 1 and src.isupper():
+        return repl.upper()
+    if src[:1].isupper():
+        return repl[:1].upper() + repl[1:]
+    return repl
+
+
+def normalize_orthography(text: str, strip_accents: bool = False) -> str:
+    """Aproxima a ortografia oitocentista da moderna. Mantém maiúsculas/minúsculas."""
+    text = _CONTR.sub(lambda m: m.group(1), text)  # d'uma -> duma ; n'um -> num ; d'elle -> delle
+    text = _DAPOS.sub(lambda m: _case_like(m.group(1), "de "), text)  # d'amor -> de amor
+    for rx, repl in _LETTER_RULES:
+        text = rx.sub(lambda m, repl=repl: _case_like(m.group(0), m.expand(repl)), text)
+    if strip_accents:
+        text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    return text
+
+
+# --------------------------------------------------------------------------- segmentação
+SENT = re.compile(r"(?<=[.!?…])\s+(?=[—«\"“A-ZÁÉÍÓÚÂÊÔÃÕÇ])")
+
+
+def segment(paragraphs: list[str], target: int = 400, max_words: int = 500, min_words: int = 200) -> list[str]:
+    """Excertos contíguos e sem sobreposição, com cerca de `target` palavras."""
+    units: list[str] = []
+    for p in paragraphs:
+        if len(p.split()) > max_words // 2:
+            units.extend(s for s in SENT.split(p) if s)
+        else:
+            units.append(p)
+    out, chunk, n = [], [], 0
+    for u in units:
+        w = len(u.split())
+        if chunk and n + w > max_words and n >= min_words:
+            out.append(" ".join(chunk))
+            chunk, n = [], 0
+        chunk.append(u)
+        n += w
+        if n >= target:
+            out.append(" ".join(chunk))
+            chunk, n = [], 0
+    if chunk and n >= min_words:
+        out.append(" ".join(chunk))
+    return out
+
+
+# --------------------------------------------------------------------------- construção
+def clean_work(raw_text: str, work: dict) -> list[str]:
+    t = strip_gutenberg(raw_text)
+    t = cut_markers(t, work.get("start_marker"), work.get("end_marker"))
+    return to_paragraphs(t)
+
+
+def build(cfg: dict) -> pd.DataFrame:
+    s = cfg["settings"]
+    rows, missing = [], []
+    for a, w in iter_works(cfg):
+        path = RAW / f"{w['id']}.txt"
+        if not path.exists():
+            missing.append(f"{w['id']} ({w['title']})")
+            continue
+        paras = clean_work(path.read_text(encoding="utf-8"), w)
+        for i, ex in enumerate(segment(paras, s["excerpt_words"], s["max_words"], s["min_words"])):
+            rows.append({
+                "excerpt_id": f"{w['id']}-{i:04d}", "author_key": a["key"], "author": a["name"],
+                "work_id": w["id"], "work_title": w["title"], "kind": w.get("kind", "unknown"),
+                "split": "teste" if w.get("test") else "desenvolvimento",
+                "n_words": len(ex.split()), "text": ex, "text_norm": normalize_orthography(ex),
+            })
+    if missing:
+        print("AVISO: sem texto descarregado para:", ", ".join(missing), file=sys.stderr)
+    df = pd.DataFrame(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    df.to_json(OUT / "excerpts.jsonl", orient="records", lines=True, force_ascii=False)
+    print(f"{len(df)} excertos escritos em {OUT / 'excerpts.jsonl'}")
+    return df
+
+
+# --------------------------------------------------------------------------- relatório
+def tokens(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+
+def zipf_slope(counter: Counter, top: int = 5000) -> float:
+    freqs = np.array(sorted(counter.values(), reverse=True)[:top], dtype=float)
+    ranks = np.arange(1, len(freqs) + 1)
+    return float(np.polyfit(np.log10(ranks), np.log10(freqs), 1)[0])
+
+
+def archaic_rate(text: str) -> float:
+    n = len(tokens(text))
+    return 1000 * len(ARCHAIC.findall(text)) / n if n else 0.0
+
+
+def report(cfg: dict, df: pd.DataFrame) -> None:
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    s = cfg["settings"]
+    # 1) por obra, com amostra do início e do fim para inspeção manual
+    obras, amostras = [], []
+    for a, w in iter_works(cfg):
+        sub = df[df.work_id == w["id"]] if len(df) else df
+        if sub.empty:
+            obras.append({"autor": a["name"], "obra": w["title"], "id": w["id"], "excertos": 0})
+            continue
+        raw_all, norm_all = " ".join(sub.text), " ".join(sub.text_norm)
+        toks = tokens(raw_all)
+        obras.append({
+            "autor": a["name"], "obra": w["title"], "id": w["id"], "kind": w.get("kind"),
+            "split": sub.split.iloc[0], "excertos": len(sub), "palavras": len(toks),
+            "vocabulario": len(set(toks)), "vocabulario_norm": len(set(tokens(norm_all))),
+            "arcaico_por_mil_antes": round(archaic_rate(raw_all), 1),
+            "arcaico_por_mil_depois": round(archaic_rate(norm_all), 1),
+        })
+        amostras.append(f"=== {a['name']} — {w['title']} ({w['id']}) ===\nINÍCIO: {sub.text.iloc[0][:300]}\n"
+                        f"FIM:    {sub.text.iloc[-1][-300:]}\n")
+    pd.DataFrame(obras).to_csv(REPORTS / "obras.csv", index=False)
+    (REPORTS / "primeiros_ultimos.txt").write_text("\n".join(amostras), encoding="utf-8")
+
+    # 2) critérios de aceitação por autor
+    print("\nCritérios por autor "
+          f"(>= {s['min_works_per_author']} obras e >= {s['min_words_per_author']} palavras):")
+    ok_all = True
+    autores = []
+    for a in cfg["authors"]:
+        sub = df[df.author_key == a["key"]] if len(df) else df
+        n_obras = sub.work_id.nunique() if len(sub) else 0
+        n_pal = int(sub.n_words.sum()) if len(sub) else 0
+        ok = n_obras >= s["min_works_per_author"] and n_pal >= s["min_words_per_author"]
+        ok_all &= ok
+        autores.append({"autor": a["name"], "obras": n_obras, "excertos": len(sub), "palavras": n_pal, "aceite": ok})
+        print(f"  {'OK ' if ok else 'FALHA'}  {a['name']:<24} obras={n_obras}  excertos={len(sub)}  palavras={n_pal}")
+    pd.DataFrame(autores).to_csv(REPORTS / "autores.csv", index=False)
+
+    if len(df):
+        # 3) corpus global: mínimo de 1000 documentos, Zipf e repetições
+        print(f"\nExcertos no total: {len(df)} (mínimo exigido: 1000) -> {'OK' if len(df) >= 1000 else 'FALHA'}")
+        cnt = Counter(t for x in df.text for t in tokens(x))
+        print(f"Vocabulário: {len(cnt)} formas; Zipf (log-log, top 5000): inclinação = {zipf_slope(cnt):.2f} (ideal ~ -1)")
+        print("Palavras mais frequentes:", ", ".join(w for w, _ in cnt.most_common(12)))
+        h = df.text.map(lambda x: hashlib.md5(re.sub(r"\W", "", x.lower())[:300].encode()).hexdigest())
+        dup = df.assign(h=h).groupby("h").work_id.nunique()
+        print(f"Excertos repetidos entre obras diferentes: {int((dup > 1).sum())} (deve ser 0)")
+        print("Divisão:", df.groupby("split").work_id.nunique().to_dict(), "obras por conjunto")
+    print(f"\nRelatórios em {REPORTS}/ — leiam primeiros_ultimos.txt antes de avançar.")
+    if not ok_all:
+        print("ATENÇÃO: há autores que não cumprem os critérios.", file=sys.stderr)
+
+
+# --------------------------------------------------------------------------- CLI
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("step", choices=["download", "build", "report", "all"])
+    step = ap.parse_args(argv).step
+    cfg = load_config()
+    if step in ("download", "all"):
+        falhas = []
+        for _, w in iter_works(cfg):
+            try:
+                p = download(w["id"])
+                print(f"ok  {w['id']:>6}  {w['title']}  ({p.stat().st_size // 1024} KB)")
+            except RuntimeError as e:
+                falhas.append(str(e))
+                print("ERRO", e, file=sys.stderr)
+        if falhas:
+            print(f"\n{len(falhas)} descarga(s) falharam; o resto segue.", file=sys.stderr)
+    df = pd.DataFrame()
+    if step in ("build", "all"):
+        df = build(cfg)
+    if step == "report":
+        f = OUT / "excerpts.jsonl"
+        if not f.exists():
+            sys.exit("Falta data/processed/excerpts.jsonl: corram primeiro 'python corpus.py build'.")
+        df = pd.read_json(f, lines=True)
+    if step in ("report", "all"):
+        report(cfg, df)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
