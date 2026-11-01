@@ -48,6 +48,14 @@ O que acontece:
 No fim do trabalho: `pip freeze > requirements.lock` no ambiente usado e documentar a versão de Python.
 O artigo tem de permitir reproduzir a tabela principal com um único comando documentado.
 
+Verificado a 2026-11-01: num clone limpo, `python corpus.py all` descarregou os 20 ebooks e gerou 4243 excertos,
+com `reports/` igual ao do repositório. O Gutenberg pode atualizar os ebooks: se `reports/` mudar depois de uma
+nova descarga, ver o que mudou com `git diff reports/`.
+
 ## Testes
 
 `pytest -q` (limpeza, normalização, segmentação e configuração; usam texto sintético, não precisam de rede).
+
+## Materiais de apoio
+
+Os slides e o enunciado ficam em `docs/materiais/`, fora do repositório: cada elemento do grupo guarda lá a sua cópia.

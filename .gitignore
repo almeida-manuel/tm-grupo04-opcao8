@@ -3,3 +3,5 @@ docs/materiais/
 __pycache__/
 .pytest_cache/
 *.pyc
+.venv/
+.ipynb_checkpoints/

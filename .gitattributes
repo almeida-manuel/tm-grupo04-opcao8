@@ -1,0 +1,2 @@
+# Tudo em LF, também em Windows: com CRLF o Makefile falha e os relatórios mudam de sistema para sistema.
+* text=auto eol=lf
