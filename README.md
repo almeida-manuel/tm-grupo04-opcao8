@@ -6,9 +6,12 @@ no repositório: o script descarrega-os.
 
 ## Correr (Colab ou computador)
 
+Repositório: <https://github.com/almeida-manuel/tm-grupo04-opcao8> (privado até à entrega; acesso por convite).
+
 ```python
-# Colab: carregar o zip para o ambiente e, numa célula:
-!unzip -q tm-grupo04-opcao8.zip
+# Colab, numa célula. Enquanto o repositório for privado, em vez do clone: descarregar o zip do GitHub,
+# carregá-lo para o ambiente, !unzip -q tm-grupo04-opcao8-main.zip e %cd tm-grupo04-opcao8-main
+!git clone https://github.com/almeida-manuel/tm-grupo04-opcao8.git
 %cd tm-grupo04-opcao8
 !pip install -q -r requirements.txt
 !python corpus.py all

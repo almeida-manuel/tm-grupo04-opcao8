@@ -26,6 +26,7 @@ Caracterizar o corpus (incluindo lei de Zipf); pré-processamento para portuguê
 - Ler `reports/primeiros_ultimos.txt` depois de cada `build` para validar início e fim de cada obra.
 
 ## Estado
+- Repositório: https://github.com/almeida-manuel/tm-grupo04-opcao8 (privado; tem de ficar acessível a um leitor externo antes da entrega).
 - Feito: `corpus.py`, `corpus.yaml`, testes, README. Corpus construído nos 20 ebooks reais: 4243 excertos (2977 de desenvolvimento, 1266 de teste) e os cinco autores cumprem os critérios. Verificado a 01-11-2026: um clone limpo reproduz `reports/` e as obras de teste coincidem com o sorteio da semente indicada em `corpus.yaml`.
 - Em curso: validação da limpeza obra a obra (só *O Primo Bazilio* tem marcadores).
 - Por decidir: se *Aves Migradoras* é ficção. Sem ela, o Fialho fica com 2 obras e falha o mínimo de 3; nesse caso, avisar o docente.
