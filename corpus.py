@@ -280,8 +280,8 @@ def report(cfg: dict, df: pd.DataFrame) -> None:
         })
         amostras.append(f"=== {a['name']} — {w['title']} ({w['id']}) ===\nINÍCIO: {sub.text.iloc[0][:300]}\n"
                         f"FIM:    {sub.text.iloc[-1][-300:]}\n")
-    pd.DataFrame(obras).to_csv(REPORTS / "obras.csv", index=False)
-    (REPORTS / "primeiros_ultimos.txt").write_text("\n".join(amostras), encoding="utf-8")
+    pd.DataFrame(obras).to_csv(REPORTS / "obras.csv", index=False, lineterminator="\n")
+    (REPORTS / "primeiros_ultimos.txt").write_text("\n".join(amostras), encoding="utf-8", newline="\n")
 
     # 2) critérios de aceitação por autor
     print("\nCritérios por autor "
@@ -296,7 +296,7 @@ def report(cfg: dict, df: pd.DataFrame) -> None:
         ok_all &= ok
         autores.append({"autor": a["name"], "obras": n_obras, "excertos": len(sub), "palavras": n_pal, "aceite": ok})
         print(f"  {'OK ' if ok else 'FALHA'}  {a['name']:<24} obras={n_obras}  excertos={len(sub)}  palavras={n_pal}")
-    pd.DataFrame(autores).to_csv(REPORTS / "autores.csv", index=False)
+    pd.DataFrame(autores).to_csv(REPORTS / "autores.csv", index=False, lineterminator="\n")
 
     if len(df):
         # 3) corpus global: mínimo de 1000 documentos, Zipf e repetições
