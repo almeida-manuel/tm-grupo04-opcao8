@@ -25,20 +25,24 @@ O que acontece:
 1. `download` — descarrega os 20 ebooks para `data/raw/` (cache; pausa de 2 s entre pedidos). Um ebook em cache
    com quebras de linha duplicadas volta a ser descarregado.
 2. `build` — remove cabeçalho/licença do Gutenberg, notas, números de página e títulos; junta as linhas dos
-   parágrafos; normaliza a ortografia (`text_norm`); segmenta em excertos de ~400 palavras, sem sobreposição.
+   parágrafos; uniformiza a tipografia da transcrição (itálicos, travessões, apóstrofos e aspas); normaliza a
+   ortografia (`text_norm`); segmenta em excertos de ~400 palavras, sem sobreposição.
    Escreve `data/processed/excerpts.jsonl` (colunas: `excerpt_id, author_key, author, work_id, work_title,
    kind, split, n_words, text, text_norm`).
 3. `report` — escreve `reports/obras.csv`, `reports/autores.csv` e `reports/primeiros_ultimos.txt`, e imprime
    os critérios de aceitação por autor, o total de excertos (mínimo 1000), a inclinação de Zipf, as repetições,
-   os excertos cortados a meio da frase (máximo 1%) e os ebooks com quebras de linha duplicadas (deve ser 0).
+   os excertos cortados a meio da frase (máximo 1%), os ebooks com quebras de linha duplicadas e as marcas
+   tipográficas da transcrição que sobrem (as duas últimas devem ser 0).
 
 ## O que o grupo tem de fazer depois da primeira execução
 
 1. Ler `reports/primeiros_ultimos.txt`: se o início de uma obra ainda tiver capa, índice, prefácio ou notas,
-   definir `start_marker` / `end_marker` em `corpus.yaml` (expressões regulares) e voltar a correr `build`.
+   definir `start_marker` / `end_marker` em `corpus.yaml` (expressões regulares com a primeira e a última frase da
+   obra, ambas incluídas) e voltar a correr `build`.
    O procedimento e o estado de cada obra estão em `docs/validacao_obras.md`.
 2. Confirmar que cada autor passa nos critérios (3 obras e ~60 mil palavras). Se o Fialho falhar, avisar o docente.
-3. Ver na coluna `kind` se *Aves Migradoras* é ficção; se não for, remover do `corpus.yaml`.
+3. Confirmar na coluna `kind` o género de cada obra. *Aves Migradoras* e *A Cidade do Vicio* são coletâneas de
+   contos (`kind: collection`).
 4. **Não tocar nas obras com `test: true`** até à avaliação final. Qualquer exploração faz-se em `desenvolvimento`.
 5. Validar a normalização: comparar `arcaico_por_mil_antes` e `arcaico_por_mil_depois`, e ler alguns excertos
    (`text` vs `text_norm`). As regras são conservadoras e não cobrem tudo (ver `corpus.py`).

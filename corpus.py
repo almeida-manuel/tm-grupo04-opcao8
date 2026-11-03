@@ -109,18 +109,21 @@ def strip_gutenberg(text: str) -> str:
     return text[: e.start()] if e else text
 
 
+def _unique_match(pattern: str, text: str, name: str) -> re.Match:
+    ms = list(re.finditer(pattern, text))
+    if not ms:
+        raise ValueError(f"{name} não encontrado: {pattern!r}")
+    if len(ms) > 1:
+        raise ValueError(f"{name} aparece {len(ms)} vezes; tornar a expressão mais específica: {pattern!r}")
+    return ms[0]
+
+
 def cut_markers(text: str, start_marker: str | None, end_marker: str | None) -> str:
-    """Corta capa/índice e notas finais, se o grupo tiver definido marcadores no corpus.yaml."""
+    """Mantém só o texto entre a primeira e a última frase da obra (ambas incluídas), se o grupo as tiver definido."""
     if start_marker:
-        m = re.search(start_marker, text)
-        if not m:
-            raise ValueError(f"start_marker não encontrado: {start_marker!r}")
-        text = text[m.start():]
+        text = text[_unique_match(start_marker, text, "start_marker").start():]
     if end_marker:
-        m = re.search(end_marker, text)
-        if not m:
-            raise ValueError(f"end_marker não encontrado: {end_marker!r}")
-        text = text[: m.start()]
+        text = text[: _unique_match(end_marker, text, "end_marker").end()]
     return text
 
 
@@ -148,9 +151,30 @@ def to_paragraphs(text: str) -> list[str]:
     return paras
 
 
+# --------------------------------------------------------------------------- normalização tipográfica
+# Marcas de quem transcreveu cada edição, não do autor: itálico (_ _), negrito (* *), ligaduras ([oe]),
+# travessões, apóstrofos e aspas. Uniformizam-se em todas as obras (em text e text_norm) para não
+# servirem de atalho ao classificador.
+TYPO_RULES = [
+    (re.compile(r"[_*]"), ""),                  # _itálico_ e *negrito* -> sem marca
+    (re.compile(r"\[(oe|ae)\]", re.I), r"\1"),  # h[oe]mopathia -> hoemopathia
+    (re.compile(r"—"), "--"),                   # travessão
+    (re.compile(r"[’‘]"), "'"),                 # apóstrofo
+    (re.compile(r"[«»“”]"), '"'),               # aspas
+    (re.compile(r"\s{2,}"), " "),               # espaços que sobrem
+]
+TYPO_MARKS = re.compile(r"[_*—’‘«»“”]|\[(?:oe|ae)\]", re.I)
+
+
+def normalize_typography(text: str) -> str:
+    for rx, repl in TYPO_RULES:
+        text = rx.sub(repl, text)
+    return text.strip()
+
+
 # --------------------------------------------------------------------------- normalização ortográfica
 # Regras deliberadamente conservadoras e documentadas. Cobrem os fenómenos mais frequentes da
-# ortografia oitocentista (apóstrofos, ph/th/rh/y, consoantes dobradas). NÃO cobrem tudo
+# ortografia oitocentista (apóstrofos, ph/th/rh/y, sc inicial, consoantes dobradas). NÃO cobrem tudo
 # (ex.: "ingleza", acentuação de "êlle"): o relatório mede o que sobra.
 _CONTR = re.compile(
     r"\b([dn])['’](?=(?:um|uma|uns|umas|este|esta|estes|estas|esse|essa|esses|essas|isto|isso"
@@ -159,10 +183,11 @@ _DAPOS = re.compile(r"\b(d)['’](?=\w)", re.I)
 _LETTER_RULES = [
     (re.compile(p, re.I), r) for p, r in [
         (r"ph", "f"), (r"th", "t"), (r"rh", "r"), (r"y", "i"),
-        (r"([bdfglmnpt])\1", r"\1"),  # ll nn tt mm pp dd ff gg bb -> letra simples (ss e rr mantêm-se)
+        (r"\bsc(?=[ei])", "c"),  # sciencia -> ciencia ; scena -> cena (só no início da palavra)
+        (r"([bcdfglmnpt])\1", r"\1"),  # ll nn tt mm pp dd ff gg bb cc -> letra simples (ss e rr mantêm-se)
     ]
 ]
-ARCHAIC = re.compile(r"ph|th|rh|y|([bdfglmnpt])\1|['’]", re.I)
+ARCHAIC = re.compile(r"ph|th|rh|y|\bsc(?=[ei])|([bcdfglmnpt])\1|['’]", re.I)
 
 
 def _case_like(src: str, repl: str) -> str:
@@ -216,7 +241,8 @@ def segment(paragraphs: list[str], target: int = 400, max_words: int = 500, min_
 def clean_work(raw_text: str, work: dict) -> list[str]:
     t = strip_gutenberg(raw_text)
     t = cut_markers(t, work.get("start_marker"), work.get("end_marker"))
-    return to_paragraphs(t)
+    paras = [normalize_typography(p) for p in to_paragraphs(t)]
+    return [p for p in paras if p]
 
 
 def build(cfg: dict) -> pd.DataFrame:
@@ -261,9 +287,9 @@ def archaic_rate(text: str) -> float:
 
 
 def cortado_a_meio(excerto: str) -> bool:
-    """Um excerto deve acabar em fim de frase ou de parágrafo, não em letra, vírgula, ponto e vírgula ou «."""
+    """Um excerto deve acabar em fim de frase ou de parágrafo, não em letra, vírgula ou ponto e vírgula."""
     fim = excerto.rstrip()[-1:]
-    return bool(fim) and (fim.isalpha() or fim in ",;«")
+    return bool(fim) and (fim.isalpha() or fim in ",;")
 
 
 def quebras_duplicadas(path: Path) -> int:
@@ -290,8 +316,14 @@ def report(cfg: dict, df: pd.DataFrame) -> None:
             "arcaico_por_mil_antes": round(archaic_rate(raw_all), 1),
             "arcaico_por_mil_depois": round(archaic_rate(norm_all), 1),
         })
-        amostras.append(f"=== {a['name']} — {w['title']} ({w['id']}) ===\nINÍCIO: {sub.text.iloc[0][:300]}\n"
-                        f"FIM:    {sub.text.iloc[-1][-300:]}\n")
+        # amostra do texto limpo, não dos excertos: assim vê-se onde os marcadores cortam, mesmo com resto descartado
+        raw = RAW / f"{w['id']}.txt"
+        limpo = " ".join(clean_work(raw.read_text(encoding="utf-8"), w)).split() if raw.exists() else raw_all.split()
+        fora = len(limpo) - int(sub.n_words.sum())
+        amostras.append(f"=== {a['name']} — {w['title']} ({w['id']}) ===\nINÍCIO: {' '.join(limpo[:50])}\n"
+                        f"FIM:    {' '.join(limpo[-50:])}\n"
+                        + (f"(as últimas {fora} palavras ficam fora dos excertos: resto final com menos de "
+                           f"{s['min_words']} palavras)\n" if fora > 0 else ""))
     pd.DataFrame(obras).to_csv(REPORTS / "obras.csv", index=False, lineterminator="\n")
     (REPORTS / "primeiros_ultimos.txt").write_text("\n".join(amostras), encoding="utf-8", newline="\n")
 
@@ -328,6 +360,8 @@ def report(cfg: dict, df: pd.DataFrame) -> None:
         brutos = [RAW / f"{w['id']}.txt" for _, w in iter_works(cfg)]
         maus = sum(quebras_duplicadas(p) > 0 for p in brutos if p.exists())
         print(f"Ebooks com quebras de linha duplicadas: {maus} (deve ser 0) -> {'OK' if maus == 0 else 'FALHA'}")
+        marcas = sum(len(TYPO_MARKS.findall(x)) for x in df.text)
+        print(f"Marcas tipográficas da transcrição: {marcas} (deve ser 0) -> {'OK' if marcas == 0 else 'FALHA'}")
     print(f"\nRelatórios em {REPORTS}/ — leiam primeiros_ultimos.txt antes de avançar.")
     if not ok_all:
         print("ATENÇÃO: há autores que não cumprem os critérios.", file=sys.stderr)

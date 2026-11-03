@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+
+# Notas de trabalho locais (não fazem parte da entrega)
+CLAUDE.md
+docs/registo_uso_ia.md

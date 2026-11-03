@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import corpus as c  # noqa: E402
@@ -73,6 +75,9 @@ def test_normalizacao():
     assert n("Villa Real") == "Vila Real"
     assert n("Cannaviaes") == "Canaviaes"
     assert n("PHILIPPE") == "FILIPE"
+    assert n("accrescentou") == "acrescentou"
+    assert n("Sciencia e scena") == "Ciencia e cena"
+    assert n("consciencia") == "consciencia"  # o sc só muda no início da palavra
     assert n("acção passa") == "acção passa"  # fora do âmbito das regras: não se altera
     assert n("ação") == "ação"
     assert c.normalize_orthography("ação", strip_accents=True) == "acao"
@@ -80,6 +85,14 @@ def test_normalizacao():
 
 def test_normalizacao_nao_toca_em_ss_rr():
     assert c.normalize_orthography("passar terra") == "passar terra"
+
+
+def test_normalizacao_tipografica():
+    t = c.normalize_typography
+    assert t("o _cuco_ e o **arcebispo**") == "o cuco e o arcebispo"
+    assert t("hom[oe]opathia") == "homoeopathia"
+    assert t("—Sim, d’elle") == "--Sim, d'elle"
+    assert t("«Olá» e “adeus”") == '"Olá" e "adeus"'
 
 
 def test_segmentacao_tamanhos_e_sem_perda():
@@ -96,8 +109,14 @@ def test_segmentacao_paragrafo_gigante_parte_por_frases():
     assert len(ex) >= 4 and all(len(e.split()) <= 500 for e in ex)
 
 
-def test_cut_markers():
-    assert c.cut_markers("capa\nCAPITULO I\ntexto\nNOTAS\nrodapé", r"CAPITULO I", r"NOTAS") == "CAPITULO I\ntexto\n"
+def test_cut_markers_incluem_a_primeira_e_a_ultima_frase():
+    t = "capa\nEra uma vez um rei.\ntexto\nE viveram felizes.\nFIM\nerratas"
+    assert c.cut_markers(t, r"Era\s+uma\s+vez", r"viveram\s+felizes\.") == "Era uma vez um rei.\ntexto\nE viveram felizes."
+
+
+def test_cut_markers_recusa_marcador_repetido():
+    with pytest.raises(ValueError, match="aparece 2 vezes"):
+        c.cut_markers("Era uma vez. Era uma vez.", r"Era uma vez", None)
 
 
 def test_zipf_slope_de_distribuicao_zipfiana():

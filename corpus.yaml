@@ -4,10 +4,10 @@
 #   Escolhida por sorteio (random.Random(20261031), uma obra por autor, pela ordem desta lista),
 #   antes de qualquer modelo. Só se altera antes de haver resultados, e a alteração fica no git.
 # kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
-# start_marker / end_marker (opcionais): expressão regular que marca onde começa / acaba o texto
-#   da obra, para cortar capas, índices e notas. Preencher depois de ver reports/primeiros_ultimos.txt.
-#   O texto do start_marker fica na obra; o do end_marker fica de fora, por isso este deve apanhar o que
-#   vem DEPOIS da última frase, não a própria frase.
+# start_marker / end_marker (opcionais): expressões regulares com a primeira e a última frase da obra,
+#   para cortar capas, índices e notas. Ambas ficam dentro da obra e cada uma tem de aparecer uma só vez
+#   no ebook. Copiar o texto de data/raw/<id>.txt: os travessões variam entre -- e —.
+#   Preencher depois de ver reports/primeiros_ultimos.txt.
 
 settings:
   excerpt_words: 400        # tamanho-alvo de cada excerto
@@ -20,39 +20,43 @@ authors:
   - name: Eça de Queirós
     key: eca
     works:
-      - {id: 42942, title: "O Primo Bazilio", kind: novel, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'Setembro\s+1876--Setembro\s+1877\.'}
-      - {id: 31971, title: "O Crime do Padre Amaro", kind: novel}
-      - {id: 40409, title: "Os Maias", kind: novel, test: true}
-      - {id: 17515, title: "A Relíquia", kind: novel}
-      - {id: 23145, title: "A Illustre Casa de Ramires", kind: novel}
-      - {id: 18220, title: "A Cidade e as Serras", kind: novel}
-      - {id: 16384, title: "O Mandarim", kind: novel}
+      - {id: 42942, title: "O Primo Bazilio", kind: novel, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'E\s+foram\s+tomar\s+Xerez\s+á\s+_?Taverna\s+Ingleza_?\.'}
+      - {id: 31971, title: "O Crime do Padre Amaro", kind: novel, start_marker: 'Foi\s+no\s+domingo\s+de\s+Paschoa\s+que\s+se\s+soube\s+em\s+Leiria', end_marker: 'patria\s+para\s+sempre\s+passada,\s+memoria\s+quasi\s+perdida!'}
+      - {id: 40409, title: "Os Maias", kind: novel, test: true, start_marker: 'A\s+casa\s+que\s+os\s+Maias\s+vieram\s+habitar\s+em\s+Lisboa', end_marker: 'sob\s+a\s+primeira\s+claridade\s+do\s+luar\s+que\s+subia\.'}
+      #confirmar a remoção dos volumes 1 e 2 de "Os Maias"
+      - {id: 17515, title: "A Relíquia", kind: novel, start_marker: 'Decidi\s+compôr,\s+nos\s+vagares\s+d''este\s+verão,', end_marker: 'através\s+da\s+universal\s+illusão,\s+Sciencias\s+e\s+Religiões.'}
+      #confirmar capitulo e ***
+      - {id: 23145, title: "A Illustre Casa de Ramires", kind: novel, start_marker: 'Desde\s+as\s+quatro\s+horas\s+da\s+tarde,\s+no\s+calor\s+e\s+silencio\s+do\s+domingo', end_marker: 'tão\s+cheia\s+de\s+graça\s+amoravel,\s+que\s+sempre\s+bemdita\s+fosse\s+entre\s+as\s+terras.'}
+      - {id: 18220, title: "A Cidade e as Serras", kind: novel, start_marker: 'O\s+meu\s+amigo\s+Jacintho\s+nasceu\s+n''um\s+palacio,', end_marker: 'para\s+o\s+Castello\s+da\s+Gran-Ventura!'}
+      - {id: 16384, title: "O Mandarim", kind: novel, start_marker: 'Eu\s+chamo-me\s+Theodoro', end_marker: 'meu\s+semelhante\s+e\s+meu\s+irmão!'}
+      #confirmar capitulos I II III
 
   - name: Camilo Castelo Branco
     key: camilo
     works:
-      - {id: 16425, title: "Amor de Perdição", kind: novel}
-      - {id: 17927, title: "A Queda d'um Anjo", kind: novel, test: true}
-      - {id: 68905, title: "A Brazileira de Prazins", kind: novel}
-      - {id: 62624, title: "O Bem e o Mal", kind: novel}
+      - {id: 16425, title: "Amor de Perdição", kind: novel, start_marker: 'Domingos\s+José\s+Correia\s+Botelho\s+de\s+Mesquita\s+e\s+Menezes,\s+fidalgo\s+de\s+linhagem,', end_marker: 'Eram,\s+como\s+sabem,\s+a\s+correspondencia\s+de\s+Thereza\s+e\s+Simão.'}
+      - {id: 17927, title: "A Queda d'um Anjo", kind: novel, test: true, start_marker: 'Calisto\s+Eloy\s+de\s+Silos\s+e\s+Benevides\s+de\s+Barbuda,\s+morgado', end_marker: 'mais\s+vantajoso\s+que\s+o\s+do\s+anno\s+passado.'}
+      - {id: 68905, title: "A Brazileira de Prazins", kind: novel, start_marker: 'Martha\s+era\s+filha\s+de\s+um\s+lavrador\s+mediano', end_marker: 'que\s+os\s+egoistas\s+e\s+os\s+papagaios\s+viviam\s+cento\s+e\s+cincoenta\s+annos.'}
+      - {id: 62624, title: "O Bem e o Mal", kind: novel, start_marker: 'Apresento\s+o\s+sr\.\s+Ladislau\s+Tiberio', end_marker: 'As\s+demazias\s+da\s+dignidade\s+são\s+uma\s+impertinencia.'}
 
   - name: Júlio Dinis
     key: dinis
     works:
-      - {id: 29120, title: "A Morgadinha dos Cannaviaes", kind: novel}
-      - {id: 16428, title: "Os Fidalgos da Casa Mourisca", kind: novel}
-      - {id: 16443, title: "Uma Família Ingleza", kind: novel, test: true}
+      - {id: 29120, title: "A Morgadinha dos Cannaviaes", kind: novel, start_marker: 'Ao\s+cair\s+de\s+uma\s+tarde\s+de\s+dezembro', end_marker: 'conhecida\s+pelo\s+nome\s+de\s+«Morgadinha\s+dos\s+Cannaviaes».'}
+      - {id: 16428, title: "Os Fidalgos da Casa Mourisca", kind: novel, start_marker: 'A\s+tradição\s+popular\s+em\s+Portugal', end_marker: 'encerrasse\s+um\s+fermento\s+de\s+felicidade.'}
+      - {id: 16443, title: "Uma Família Ingleza", kind: novel, test: true, start_marker: 'Entre\s+os\s+subditos\s+da\s+rainha\s+Victoria', end_marker: 'palavras\s+inintelligiveis,\s+saiu\s+para\s+não\s+voltar.'}
 
   - name: Alexandre Herculano
     key: herculano
     works:
-      - {id: 45966, title: "Eurico, o Presbytero", kind: novel}
-      - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, test: true}
-      - {id: 17005, title: "Lendas e Narrativas II", kind: collection}
+      - {id: 45966, title: "Eurico, o Presbytero", kind: novel, start_marker: 'A\s+raça\s+dos\s+wisigodos\s+conquistadora', end_marker: 'sangue\s+a\s+dourada\s+vermelhidão\s+da\s+aurora.'}
+      - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, test: true, start_marker: 'O\s+guadamellato\s+é\s+uma\s+ribeira', end_marker: '"Olhem\s+que\s+foi\s+forte\s+perda!"'}
+      - {id: 17005, title: "Lendas e Narrativas II", kind: collection, start_marker: 'Vós\s+os\s+que\s+não\s+crêdes\s+em\s+bruxas', end_marker: 'poucas\s+horas\s+aportámos\s+a\s+Granville.'}
 
   - name: Fialho de Almeida
-    key: fialho
+    key: fialho 
     works:
-      - {id: 70819, title: "Contos", kind: collection, test: true}
-      - {id: 63080, title: "A Cidade do Vicio", kind: novel}
-      - {id: 22622, title: "Aves Migradoras", kind: unknown}   # género por confirmar: ver o relatório
+      - {id: 70819, title: "Contos", kind: collection, test: true, start_marker: 'A\s+taberna\s+do\s+_?Pescada_?\s+ficava\s+mesmo', end_marker: 'verdugo\s+que\s+se\s+chama:\s+o\s+Pensamento.'}
+      - {id: 63080, title: "A Cidade do Vicio", kind: collection, start_marker: 'Insupportavel,\s+em\s+Lisboa', end_marker: 'É\s+preciso\s+estar\s+lá\s+d’aqui\s+a\s+uma\s+hora...'}
+      - {id: 22622, title: "Aves Migradoras", kind: collection, start_marker: '--Mas\s+tu\s+és\s+minha\s+amiga', end_marker: 'n''um\s+lago\s+cerulo\s+de\s+promessas\s+d''amor.'}   # contos (Fiction / Short stories) 
+ 
