@@ -1,6 +1,7 @@
-Sem nomes próprios: 49998 palavras com maiúscula a meio da frase trocadas por NOME (4.2% das palavras).
+Sem nomes próprios: 1545 nomes encontrados; 38965 palavras trocadas por NOME (3.3% das palavras).
+Os 30 mais frequentes: Jorge, Deus, Luiza, Henrique, Bertha, Gonçalo, Amaro, João, Amelia, Lisboa, Augusto, Mauricio, Luiz, Jacintho, Magdalena, Christina, Thomé, Sebastião, Juliana, Casimiro, Maria, Simão, Bazilio, Ramires, Thereza, Eduardo, Jesus, Anna, José, Julião
 
-F1-macro na validação por obra (exatidão entre parênteses):
-                              original    normalizada      sem nomes
-Naive Bayes (palavras)   0.755 (0.795)  0.748 (0.791)  0.768 (0.815)
-SVM linear (caracteres)  0.736 (0.790)  0.744 (0.800)  0.800 (0.843)
+F1-macro na validação por obra (exatidão entre parênteses) · obras inteiras certas por votação:
+                                                original            normalizada              sem nomes
+Naive Bayes (palavras e bigramas)  0.809 (0.854) · 14/15  0.801 (0.849) · 14/15  0.797 (0.847) · 14/15
+SVM linear (caracteres)            0.763 (0.812) · 14/15  0.765 (0.817) · 14/15  0.839 (0.876) · 15/15

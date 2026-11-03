@@ -3,16 +3,19 @@
 Passo 1: baseline e TF-IDF + regressão logística, avaliados por obra.
 Passo 2: os três classificadores do T6b (regressão logística, SVM linear e Naive Bayes) com TF-IDF
          de palavras, cada um com o seu hiperparâmetro escolhido na validação por obra.
-Passo 3: a mesma comparação com TF-IDF de n-gramas de caracteres.
-Passo 4: robustez do melhor modelo de cada representação: ortografia normalizada e sem nomes próprios.
+Passo 3: a mesma comparação com duas representações melhores: palavras e pares de palavras (bigramas)
+         e n-gramas de caracteres, ambas com frequência logarítmica (sublinear_tf).
+Passo 4: robustez do melhor modelo de cada representação: ortografia normalizada e sem nomes próprios;
+         inclui quantas obras inteiras ficam certas por votação dos excertos.
 Passo 5: custo computacional (tempo de treino e de previsão, memória e tamanho do modelo).
+Passo 6: explicabilidade: os atributos que mais pesam em cada autor.
 
 Os passos 1 a 5 usam só os excertos de desenvolvimento. As 5 obras de teste ficam guardadas para o
 fim e só são usadas com `python classificacao.py teste`, uma única vez, com o grupo.
 
 Correr na pasta do repositório, depois de `python corpus.py all`:
 
-    python classificacao.py          # passos 1 a 5 (demora: o passo 3 e o 4 são os mais lentos)
+    python classificacao.py          # passos 1 a 6 (demora: o passo 3 e o 4 são os mais lentos)
     python classificacao.py 4 5      # só os passos indicados
     python classificacao.py teste    # avaliação final nas obras de teste -> reports/classificacao_teste.txt
 
@@ -23,6 +26,7 @@ import re
 import sys
 import time
 import tracemalloc
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -52,15 +56,17 @@ GRELHA = {
 
 # Passos 4 e 5: o melhor modelo de cada representação nos passos 2 e 3 (representação, classificador, valor).
 # Se o corpus mudar, correr de novo os passos 2 e 3 e atualizar esta lista.
-FINALISTAS = [("palavras", "Naive Bayes", 0.01), ("caracteres", "SVM linear", 100)]
+FINALISTAS = [("palavras e bigramas", "Naive Bayes", 0.01), ("caracteres", "SVM linear", 1)]
 
 # Avaliação final: o melhor modelo no desenvolvimento (passos 2 a 4), fixado ANTES de ver o teste.
 # Tem de ser aprovado pelo grupo antes de correr `python classificacao.py teste`.
-MODELO_FINAL = ("caracteres", "SVM linear", 100)
+MODELO_FINAL = ("caracteres", "SVM linear", 1)
 VERSAO_FINAL = "sem nomes"
 
-# Palavra com maiúscula que não começa frase: nomes de personagens e de lugares (e alguns títulos)
-NOME_PROPRIO = re.compile(r"(?<=[^.!?:\-\"\s]\s)[A-ZÀ-Ý]\w*")
+# Para tirar os nomes próprios (passo 4): palavras com maiúscula a meio da frase, e palavras em minúscula
+MAIUSCULA_A_MEIO = re.compile(r"(?<=[^.!?:\-\"\s]\s)[A-ZÀ-Ý]\w*")
+MAIUSCULA = re.compile(r"\b[A-ZÀ-Ý]\w*")
+MINUSCULA = re.compile(r"\b[a-zà-ý]\w*")
 
 
 # ---------- dados, representações e avaliação (comuns a todos os passos) ----------
@@ -79,15 +85,24 @@ def tfidf_palavras():
     return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b")
 
 
+def tfidf_palavras_bigramas():
+    """Palavras e pares de palavras seguidas, como no baseline do Colab 2 (ngram_range=(1, 2), min_df=2).
+
+    sublinear_tf=True usa 1 + log(tf) em vez de tf: uma palavra repetida 10 vezes não vale 10 vezes mais.
+    """
+    return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), min_df=2, sublinear_tf=True)
+
+
 def tfidf_caracteres():
     """TF-IDF de n-gramas de 2 a 4 caracteres dentro de cada palavra (com os espaços à volta).
 
     min_df=5: só entram n-gramas que aparecem em pelo menos 5 excertos, para o vocabulário não explodir.
     """
-    return TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=5)
+    return TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=5, sublinear_tf=True)
 
 
-REPRESENTACOES = {"palavras": tfidf_palavras, "caracteres": tfidf_caracteres}
+REPRESENTACOES = {"palavras": tfidf_palavras, "palavras e bigramas": tfidf_palavras_bigramas,
+                  "caracteres": tfidf_caracteres}
 
 
 def classificador(nome, valor):
@@ -103,8 +118,21 @@ def modelo(representacao, nome, valor):
     return make_pipeline(REPRESENTACOES[representacao](), classificador(nome, valor))
 
 
-def tirar_nomes(texto):
-    return NOME_PROPRIO.sub("NOME", texto)
+def lista_nomes(textos):
+    """Nomes próprios dos textos: palavras que aparecem com maiúscula a meio da frase (pelo menos 2 vezes)
+    e quase nunca em minúscula (menos de 1 vez em 10).
+
+    Assim entram «Jorge», «Bertha» ou «Lisboa», e ficam de fora palavras comuns que às vezes levam
+    maiúscula, como «Senhor» ou «Casa». Não usa os autores, só o texto.
+    """
+    maiusculas = Counter(p for t in textos for p in MAIUSCULA_A_MEIO.findall(t))
+    minusculas = Counter(p for t in textos for p in MINUSCULA.findall(t))
+    return {p for p, n in maiusculas.items() if n >= 2 and len(p) > 1 and minusculas[p.lower()] < n / 10}
+
+
+def tirar_nomes(texto, nomes):
+    """Troca por NOME todas as ocorrências dos nomes, também no início das frases e depois de «D.»."""
+    return MAIUSCULA.sub(lambda m: "NOME" if m.group() in nomes else m.group(), texto)
 
 
 VERSOES = {"original": "text", "normalizada": "text_norm", "sem nomes": "text"}
@@ -113,7 +141,10 @@ VERSOES = {"original": "text", "normalizada": "text_norm", "sem nomes": "text"}
 def versao_texto(df, versao):
     """O texto dos excertos na versão pedida: original, ortografia normalizada ou sem nomes próprios."""
     textos = df[VERSOES[versao]]
-    return textos.map(tirar_nomes) if versao == "sem nomes" else textos
+    if versao == "sem nomes":
+        nomes = lista_nomes(textos)
+        return textos.map(lambda t: tirar_nomes(t, nomes))
+    return textos
 
 
 def prever_por_obra(modelo, textos, autores, obras):
@@ -149,6 +180,15 @@ def metricas(verdadeiros, previstos, autores):
              "F1-macro": f1_score(verdadeiros, previstos, average="macro")}
     linha.update(zip(autores, f1_score(verdadeiros, previstos, average=None, labels=autores)))
     return linha
+
+
+def votacao_por_obra(df, previstos):
+    """Para cada obra: exatidão dos excertos e o autor previsto na maioria deles (votação)."""
+    d = df.assign(previsto=previstos, certo=previstos == df["author_key"])
+    tabela = d.groupby(["author_key", "work_title"]).agg(
+        exatidao=("certo", "mean"), votado=("previsto", lambda p: p.value_counts().idxmax()))
+    tabela["certa"] = tabela["votado"] == tabela.index.get_level_values("author_key")
+    return tabela
 
 
 def matriz_confusao(verdadeiros, previstos, autores):
@@ -215,7 +255,7 @@ def passo1(df):
 
 # ---------- passos 2 e 3: comparar os três classificadores com uma representação ----------
 
-def comparar(df, representacao, passo):
+def comparar(df, representacao, passo, ficheiro):
     """Escolhe o hiperparâmetro de cada classificador e compara-os, todos com a mesma representação."""
     X, y, obras = df["text"], df["author_key"], df["work_id"]
     autores = sorted(y.unique())
@@ -253,7 +293,7 @@ def comparar(df, representacao, passo):
         "Exatidão em cada obra deixada de fora:",
         por_obra.round(3).to_string(),
     ]
-    guardar(f"classificacao_passo{passo}.txt", linhas)
+    guardar(ficheiro, linhas)
 
 
 # ---------- passo 4: robustez ----------
@@ -261,10 +301,14 @@ def comparar(df, representacao, passo):
 def passo4(df, finalistas=FINALISTAS):
     """Repete a validação por obra dos finalistas com o texto alterado de duas formas."""
     y, obras = df["author_key"], df["work_id"]
-    trocas = df["text"].str.count(NOME_PROPRIO.pattern).sum()
-    linhas = [f"Sem nomes próprios: {trocas} palavras com maiúscula a meio da frase trocadas por NOME "
-              f"({trocas / df['n_words'].sum():.1%} das palavras).", "",
-              "F1-macro na validação por obra (exatidão entre parênteses):"]
+    nomes = lista_nomes(df["text"])
+    trocas = versao_texto(df, "sem nomes").str.count(r"\bNOME\b").sum()
+    linhas = [f"Sem nomes próprios: {len(nomes)} nomes encontrados; {trocas} palavras trocadas por NOME "
+              f"({trocas / df['n_words'].sum():.1%} das palavras).",
+              "Os 30 mais frequentes: " + ", ".join(p for p, _ in Counter(
+                  p for t in df["text"] for p in MAIUSCULA.findall(t) if p in nomes).most_common(30)),
+              "",
+              "F1-macro na validação por obra (exatidão entre parênteses) · obras inteiras certas por votação:"]
     tabela = {}
     for representacao, nome, valor in finalistas:
         rotulo = f"{nome} ({representacao})"
@@ -272,7 +316,9 @@ def passo4(df, finalistas=FINALISTAS):
         for versao in VERSOES:
             print(f"passo 4 · {rotulo} · {versao}...", flush=True)
             prev = prever_por_obra(modelo(representacao, nome, valor), versao_texto(df, versao), y, obras)
-            tabela[rotulo][versao] = f"{f1_score(y, prev, average='macro'):.3f} ({accuracy_score(y, prev):.3f})"
+            certas = (votacao_por_obra(df, prev)["certa"]).sum()
+            tabela[rotulo][versao] = (f"{f1_score(y, prev, average='macro'):.3f} ({accuracy_score(y, prev):.3f})"
+                                      f" · {certas}/{obras.nunique()}")
     linhas.append(pd.DataFrame(tabela).T.to_string())
     guardar("classificacao_passo4.txt", linhas)
 
@@ -310,6 +356,34 @@ def passo5(df, finalistas=FINALISTAS):
     guardar("classificacao_passo5.txt", linhas)
 
 
+# ---------- passo 6: explicabilidade ----------
+
+def pesos_por_autor(mod):
+    """Peso de cada atributo em cada autor (T6b II: «os pesos explicam o modelo em geral»).
+
+    Regressão logística e SVM: os coeficientes. Naive Bayes: quanto mais provável é o atributo nesse autor
+    do que em média nos 5 (diferença de log-probabilidades).
+    """
+    clf = mod[-1]
+    pesos = clf.coef_ if hasattr(clf, "coef_") else clf.feature_log_prob_ - clf.feature_log_prob_.mean(axis=0)
+    return pd.DataFrame(pesos, index=clf.classes_, columns=mod[0].get_feature_names_out())
+
+
+def passo6(df, finalistas=FINALISTAS, n=15):
+    """Treina cada finalista com todos os excertos de desenvolvimento (sem nomes) e mostra os atributos com mais peso."""
+    textos = versao_texto(df, "sem nomes")
+    linhas = [f"Os {n} atributos com mais peso em cada autor (treino com os 2829 excertos, sem nomes próprios).",
+              "Nos n-gramas de caracteres, «_» marca o espaço no início ou no fim de uma palavra."]
+    for representacao, nome, valor in finalistas:
+        print(f"passo 6 · {nome} ({representacao})...", flush=True)
+        pesos = pesos_por_autor(modelo(representacao, nome, valor).fit(textos, df["author_key"]))
+        linhas += ["", f"{nome} ({representacao}):"]
+        for autor, linha in pesos.iterrows():
+            topo = linha.nlargest(n).index.str.replace(" ", "_")
+            linhas.append(f"  {autor:<10} " + " · ".join(topo))
+    guardar("classificacao_passo6.txt", linhas)
+
+
 # ---------- avaliação final: só no fim, uma vez, com o grupo ----------
 
 def intervalo_bootstrap(verdadeiros, previstos, repeticoes=1000):
@@ -334,7 +408,7 @@ def avaliacao_final(df_todos):
     base = DummyClassifier(strategy="most_frequent").fit(dev["text"], dev["author_key"])
     prev_base = base.predict(teste["text"])
     baixo, alto = intervalo_bootstrap(teste["author_key"], prev)
-    por_obra = teste.assign(certo=prev == teste["author_key"]).groupby(["author_key", "work_title"])["certo"].mean()
+    por_obra = votacao_por_obra(teste, prev)
 
     linhas = [
         f"Modelo final: {nome} ({representacao}, {valor}), texto {VERSAO_FINAL}",
@@ -348,20 +422,27 @@ def avaliacao_final(df_todos):
         classification_report(teste["author_key"], prev, digits=3),
         "Matriz de confusão (linhas = verdadeiro, colunas = previsto):",
         matriz_confusao(teste["author_key"], prev, autores).to_string(), "",
-        "Exatidão em cada obra de teste:",
+        "Cada obra de teste: exatidão dos excertos e autor escolhido por votação:",
         por_obra.round(3).to_string(),
+        f"Obras inteiras certas por votação: {por_obra['certa'].sum()}/{len(por_obra)}",
     ]
     guardar("classificacao_teste.txt", linhas)
     pd.DataFrame({"excerpt_id": teste["excerpt_id"], "autor": teste["author_key"], "previsto": prev}).to_csv(
         RELATORIOS / "previsoes_teste.csv", index=False)
 
 
+def passo3(df):
+    comparar(df, "palavras e bigramas", passo=3, ficheiro="classificacao_passo3_palavras_bigramas.txt")
+    comparar(df, "caracteres", passo=3, ficheiro="classificacao_passo3_caracteres.txt")
+
+
 PASSOS = {
     "1": passo1,
-    "2": lambda df: comparar(df, "palavras", passo=2),
-    "3": lambda df: comparar(df, "caracteres", passo=3),
+    "2": lambda df: comparar(df, "palavras", passo=2, ficheiro="classificacao_passo2.txt"),
+    "3": passo3,
     "4": passo4,
     "5": passo5,
+    "6": passo6,
 }
 
 

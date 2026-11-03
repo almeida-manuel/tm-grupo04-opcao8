@@ -1,0 +1,16 @@
+Os 15 atributos com mais peso em cada autor (treino com os 2829 excertos, sem nomes próprios).
+Nos n-gramas de caracteres, «_» marca o espaço no início ou no fim de uma palavra.
+
+Naive Bayes (palavras e bigramas):
+  camilo     villa_cova · o_vigario · ex_ª · corregedor · o_academico · sr_ª · ferrador · tenente_coronel · arreeiro · prelada · o_ferrador · padre_rocha · ao_pai · do_corregedor · de_calvos
+  dinis      herbanario · d_victoria · casa_mourisca · a_morgadinha · morgadinha · o_herbanario · joãozinho · sr_joãozinho · exc_ª · fôrça · do_herbanario · o_cancella · p_reira · reira · baroneza
+  eca        snr_a · o_conego · joanneira · s_joanneira · titi · senhor_parocho · meu_principe · d_felicidade · a_titi · villa_clara · escrevente · 202 · da_titi · conego · conego_dias
+  fialho     o_esculptor · marçano · de_oiro · o_marçano · amigo_flores · rabeca · esculptor · carrilhão · alfim · frenetica · o_desenterrado · espaduas · atelier · embalde · bem_bom
+  herculano  padre_prior · lagrymas · juncto · godos · delles · infiéis · naquelle · irman · ía · dos_godos · neste · delle · cavalleiro_negro · manhan · amir
+
+SVM linear (caracteres):
+  camilo     ai_ · viga · _1 · pai_ · dant · gari · mat · _sah · sah · 18 · cart · _18 · dre_ · sahi · dre
+  dinis      'est · _is · fala · 'ell · 'e · act · 'es · _poi · 'el · eanç · d'es · _ist · morg · _vae · d'e
+  eca        .. · _d'u · d'u · d'um · ..._ · .._ · ... · e!_ · 'um · 'u · :_ · o!_ · !_ · e! · a!_
+  fialho     oir · marq · bocc · quez · sem_ · _art · oiro · arq · arqu · oid · gran · _peq · peq · pequ · endo
+  herculano  _nes · dell · _í · ía · _daq · daq · daqu · anct · nct · sanc · ous · _ía · -lo · prio · olei

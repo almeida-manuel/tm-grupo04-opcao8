@@ -1,186 +1,174 @@
-# Classificação de autoria: folha de estudo completa
+# Classificação de autoria: folha de estudo
 
-Esta folha junta tudo o que foi feito na parte da classificação, do passo 1 ao 5, e explica o teste final, que está preparado mas **ainda não foi corrido**. As folhas dos passos 1 e 2 têm mais pormenor sobre esses dois passos.
+## Em 30 segundos
 
-Ficheiros: [`classificacao.py`](classificacao.py) e os resultados de cada passo (`resultados_passo1.txt` a `resultados_passo5.txt`).
-Dados: `corpus-v1`, 2829 excertos de desenvolvimento de 15 obras. **As 5 obras de teste não foram usadas em nada.**
+- **O que faz:** lê um pedaço de ~400 palavras e diz qual dos 5 autores o escreveu.
+- **Melhor modelo:** SVM linear com pedaços de 2 a 4 letras, sem nomes próprios. **F1-macro 0,839**, e acerta o autor das **15 obras** inteiras por votação.
+- **Como avaliámos:** cada obra é prevista por um modelo que nunca a viu. Com a divisão aleatória das aulas dava 0,99, mas era batota (o modelo reconhecia o livro).
+- **O teste final está pronto, mas não foi corrido.** Corre uma vez, com o grupo.
 
-## 1. A história em 6 frases (para a apresentação)
+Todos os números são de desenvolvimento (2829 excertos, 15 obras). As 5 obras de teste não foram usadas.
 
-1. Com uma divisão aleatória, como nas aulas, o modelo acerta 99 %, mas está a reconhecer o livro (personagens, lugares) e não o autor. Por isso avaliamos sempre com a obra inteira de fora (passo 1).
-2. O Eça tem 44 % dos excertos. Sem compensar isso, o modelo diz quase sempre «Eça», por isso usamos pesos por autor e o F1-macro (passo 1).
-3. Com TF-IDF de palavras, o Naive Bayes (alpha = 0,01) é o melhor dos três classificadores do T6b: F1-macro de 0,755 (passo 2).
-4. Com n-gramas de caracteres, a regressão logística e o SVM melhoram cerca de 0,09 e o SVM chega a 0,736, mas o Naive Bayes piora (passo 3).
-5. Normalizar a ortografia quase não muda nada, e tirar os nomes próprios **melhora** os modelos: o SVM de caracteres sobe para 0,800. Os modelos não dependem dos nomes nem da grafia da edição (passo 4).
-6. O SVM de caracteres é cerca de 12 vezes mais lento a treinar do que o Naive Bayes, mas continua a ser uma questão de segundos (passo 5).
+## A história em 6 passos
 
-## 2. Resultados de todos os passos (desenvolvimento, validação por obra)
-
-| Passo | Modelo | F1-macro |
+| Passo | O que fizemos | Resultado (F1-macro) |
 |---|---|---|
-| 1 | Baseline (diz sempre «Eça») | 0,122 |
-| 1 | TF-IDF palavras + regressão logística, sem pesos | 0,261 |
-| 1 | O mesmo, com pesos | 0,592 |
-| 1 | O mesmo, com divisão aleatória (enganador) | 0,988 |
-| 2 | Palavras + regressão logística (C = 10) | 0,612 |
-| 2 | Palavras + SVM linear (C = 1) | 0,636 |
-| 2 | **Palavras + Naive Bayes (alpha = 0,01)** | **0,755** |
-| 3 | Caracteres + regressão logística (C = 100) | 0,702 |
-| 3 | **Caracteres + SVM linear (C = 100)** | **0,736** |
-| 3 | Caracteres + Naive Bayes (alpha = 0,01) | 0,655 |
-| 4 | Naive Bayes palavras, sem nomes próprios | 0,768 |
-| 4 | **SVM caracteres, sem nomes próprios** | **0,800** |
+| 1 | Baseline e regressão logística, como no Colab | Baseline 0,12 · com pesos por autor 0,59 · divisão aleatória 0,99 (enganador) |
+| 2 | Os 3 classificadores do T6b com palavras | Naive Bayes 0,755 (o melhor) |
+| 3 | Representações melhores: bigramas e pedaços de letras, com `sublinear_tf` | Naive Bayes com bigramas **0,809** · SVM com letras 0,763 |
+| 4 | Robustez: ortografia normalizada e sem nomes | Ortografia: quase igual · Sem nomes: SVM com letras **0,839** |
+| 5 | Custo | NB 11 s a treinar · SVM 34 s; os dois baratos |
+| 6 | Explicabilidade: o que pesa em cada autor | Pontuação e grafia antiga no SVM; palavras de cada obra no NB |
 
-## 3. Passo 3: n-gramas de caracteres
+Ficheiros: [`classificacao.py`](classificacao.py) e `resultados_passo1.txt` a `resultados_passo6.txt`. As folhas dos passos 1 e 2 têm mais pormenor.
 
-**O que muda:** em vez de palavras inteiras, o TF-IDF conta pedaços de 2 a 4 letras dentro de cada palavra: `TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=5)`. Por exemplo, «disse,» dá « d», «di», «dis», «iss», «sse», «se,»…
-- Apanha terminações («-mente», «-ava», «-ção»), formas verbais preferidas e a pontuação colada às palavras, sem precisar que a palavra exata apareça no treino.
-- É a representação mais usada em estilometria, e é a que a divisão de tarefas pede ao colega das representações («TF-IDF de palavras e n-gramas de caracteres»).
-- `min_df=5` deixa de fora os n-gramas que aparecem em menos de 5 excertos. Ficam cerca de 35 000 atributos.
+---
 
-| Classificador | Palavras (passo 2) | Caracteres (passo 3) |
+## Passo 1 · Baseline e primeira avaliação honesta
+
+- **Baseline:** dizer sempre «Eça» dá 44 % de exatidão e F1-macro de 0,12. A exatidão engana (T6b, «sempre não spam»).
+- **Divisão por obra** (`LeaveOneGroupOut`): o modelo treina com 14 obras e prevê a 15.ª, 15 vezes. A divisão aleatória dá 0,99 porque há pedaços do mesmo livro no treino e no teste. É a «fuga de dados» do *Text Mining II*.
+- **Pesos por autor** (`class_weight="balanced"`): o Eça tem 44 % dos excertos. Sem pesos o modelo diz quase sempre «Eça» (0,26); com pesos, 0,59.
+
+## Passo 2 · Os três classificadores do T6b
+
+Mesma representação (TF-IDF de palavras), um hiperparâmetro escolhido em 4 valores para cada um:
+
+| Regressão logística | SVM linear | Naive Bayes |
 |---|---|---|
-| Regressão logística | 0,612 | 0,702 |
-| SVM linear | 0,636 | 0,736 |
-| Naive Bayes | 0,755 | 0,655 |
+| 0,612 | 0,636 | **0,755** |
 
-O que os resultados dizem:
-- Os caracteres ajudam a regressão logística e o SVM (+0,09 e +0,10) e prejudicam o Naive Bayes (−0,10). Uma hipótese: os n-gramas de caracteres sobrepõem-se (cada letra entra em vários), e isso choca com a suposição «ingénua» do NB de que os atributos são independentes. É só uma hipótese.
-- Com caracteres, o C melhor é 100, mas entre 10 e 100 a diferença é mínima (0,734 contra 0,736 no SVM). O resultado não depende de afinar muito o C.
-- No SVM de caracteres, o Eça (F1 0,92) e o Fialho (0,81) ficam muito bem. O Camilo continua o mais difícil (0,50): 168 excertos do Júlio Dinis são atribuídos ao Camilo.
-- *A Brazileira de Prazins* (25 %) e *Lendas e Narrativas II* (42 %) continuam a ser as obras mais difíceis, agora com as duas representações.
+O alpha do Naive Bayes é a **suavização de Laplace** das aulas. Com o valor por omissão (alpha = 1) o NB diz sempre «Eça»: com TF-IDF os valores são pequenos e o «+1» em 63 000 palavras apaga o texto real. Com alpha = 0,01 funciona.
 
-**Mudança no código:** a função `prever_por_obra_varios` faz a validação por obra à mão. Em cada volta ajusta o TF-IDF uma só vez, só com as obras de treino, e treina os 12 classificadores da grelha com ele. Dá os mesmos resultados que o `cross_val_predict` (o passo 2 deu exatamente os mesmos números) e é muito mais rápido. Também mostra o que a validação cruzada faz por dentro: `for treino, teste in LeaveOneGroupOut().split(...)`.
+## Passo 3 · Representações melhores
 
-## 4. Passo 4: robustez
+Duas mudanças, as duas da matéria:
+- **Bigramas de palavras** (`ngram_range=(1, 2), min_df=2`), como no baseline do Colab 2: «o_conego», «padre_prior»…
+- **Pedaços de 2 a 4 letras** (`analyzer="char_wb"`): apanham terminações, grafia e pontuação («d'um», «...», «oiro»).
+- Nas duas, **`sublinear_tf=True`**: conta 1 + log(tf) em vez de tf, para uma palavra repetida 10 vezes não valer 10 vezes mais. É o mesmo «log» da fórmula do TF-IDF.
 
-Pega no melhor modelo de cada representação (Naive Bayes com palavras e SVM com caracteres) e repete a validação por obra com o texto alterado de duas formas:
-
-| Modelo | Original (`text`) | Ortografia normalizada (`text_norm`) | Sem nomes próprios |
+| | Regressão logística | SVM linear | Naive Bayes |
 |---|---|---|---|
-| Naive Bayes (palavras) | 0,755 | 0,748 | 0,768 |
-| SVM linear (caracteres) | 0,736 | 0,744 | **0,800** |
+| Palavras (passo 2) | 0,612 | 0,636 | 0,755 |
+| Palavras e bigramas | 0,687 | 0,697 | **0,809** |
+| Pedaços de letras | 0,733 | **0,763** | 0,695 |
 
-**Ortografia normalizada.** O `text_norm` do Manuel aproxima a grafia antiga da atual («phrase» → «frase», «elle» → «ele»). As diferenças são menores do que 0,01. Logo, o modelo não está a reconhecer a grafia de cada edição, que era um dos riscos da nossa pergunta de investigação.
+O Naive Bayes gosta de palavras; o SVM e a regressão logística gostam de letras. Uma hipótese para o NB piorar com letras: os pedaços sobrepõem-se e o NB supõe que os atributos são independentes.
 
-**Sem nomes próprios.** A função `tirar_nomes` troca por `NOME` todas as palavras com maiúscula que não começam frase (`NOME_PROPRIO`, uma expressão regular, como no T4 e no Colab §2). Foram trocadas 49 998 palavras, 4,2 % do total. As mais trocadas são «D.», «Deus», «Jorge», «S.», «Luiza», «Bertha», «Henrique» e «Lisboa».
-- Os dois modelos **melhoram** sem nomes, e o SVM de caracteres sobe 0,064.
-- A explicação mais simples: os nomes das personagens do treino nunca aparecem numa obra nova, por isso são ruído que atrapalha. Os modelos não estavam a «fazer batota» com os nomes.
-- **Limitação:** a regra é simples. Também troca palavras que não são nomes («Deus», «Senhor») e deixa passar nomes no início da frase. Se o colega da extração de nomes fizer uma versão com o spaCy (T4/T5), a experiência deve ser repetida com ela, e os números podem mudar.
+**No código:** `prever_por_obra_varios` faz a validação por obra «à mão». Em cada volta ajusta o TF-IDF uma vez e treina os 12 classificadores com ele. Dá os mesmos números do `cross_val_predict` e é muito mais rápido.
 
-## 5. Passo 5: custo computacional
+## Passo 4 · Robustez
 
-Cada finalista é treinado com os 2829 excertos de desenvolvimento e prevê os mesmos excertos. Os tempos dependem do computador, por isso o que interessa é a comparação entre os dois.
+| Modelo | Original | Ortografia normalizada | Sem nomes |
+|---|---|---|---|
+| Naive Bayes (palavras e bigramas) | 0,809 · 14/15 obras | 0,801 · 14/15 | 0,797 · 14/15 |
+| **SVM linear (letras)** | 0,763 · 14/15 | 0,765 · 14/15 | **0,839 · 15/15** |
 
-| Modelo | Treino | Previsão (por 1000 excertos) | Pico de memória no treino | Tamanho do modelo | Atributos |
+«14/15 obras»: cada obra inteira vai para o autor mais previsto nos seus excertos (votação).
+
+- **Ortografia normalizada** (`text_norm`): muda menos de 0,01. O modelo não está a reconhecer a grafia de cada edição.
+- **Sem nomes:** o SVM com letras sobe muito; o NB fica quase igual. Os nomes das personagens de outras obras não ajudam numa obra nova, só fazem ruído.
+
+**Como se tiram os nomes** (`lista_nomes` e `tirar_nomes`, com expressões regulares como no T4 e no Colab):
+1. Junta as palavras que aparecem com maiúscula **a meio da frase** pelo menos 2 vezes e **quase nunca em minúscula**. São 1545: Jorge, Deus, Luiza, Bertha, Lisboa…
+2. Troca por `NOME` todas as vezes que aparecem, também no início da frase e depois de «D.».
+3. Ficam de fora palavras comuns que às vezes levam maiúscula («Senhor», «Casa»), porque também aparecem muito em minúscula.
+
+A primeira versão (só maiúsculas a meio da frase) deixava escapar nomes; foi o passo 6 que o mostrou. Se o colega da extração fizer uma lista com o spaCy, pode substituir esta.
+
+## Passo 5 · Custo
+
+| Modelo | Treino | Previsão (1000 excertos) | Memória no treino | Tamanho | Atributos |
 |---|---|---|---|---|---|
-| Naive Bayes (palavras) | 2,9 s | 0,26 s | 30 MB | 6,5 MB | 63 105 |
-| SVM linear (caracteres) | 34,6 s | 2,6 s | 171 MB | 2,0 MB | 34 977 |
+| Naive Bayes (palavras e bigramas) | 11 s | 0,7 s | 154 MB | 16 MB | 155 602 |
+| SVM linear (letras) | 34 s | 2,7 s | 171 MB | 2 MB | 34 977 |
 
-- O SVM de caracteres é cerca de 12 vezes mais lento a treinar e 10 vezes mais lento a prever, e usa quase 6 vezes mais memória. Gerar os n-gramas de caracteres é o que custa.
-- Mesmo assim, são segundos. Para 20 livros nada disto é um problema, mas para milhões de documentos o NB seria muito mais barato.
-- O ficheiro do NB é maior porque guarda uma probabilidade por palavra para cada autor (63 000 palavras × 5 autores).
-- Como se mede: `time.perf_counter()` para os tempos, `tracemalloc` para o pico de memória e `pickle.dumps` para o tamanho do modelo guardado.
+O SVM é 3 vezes mais lento a treinar e 4 vezes a prever. Para 20 livros, os dois são baratos. Medido com `time.perf_counter`, `tracemalloc` e `pickle`. Os tempos dependem do computador.
 
-## 6. O teste final (preparado, **não corrido**)
+## Passo 6 · O que pesa em cada autor (explicabilidade, *Text Mining II*)
 
-**Modelo proposto:** SVM linear com n-gramas de caracteres (C = 100), sem nomes próprios, treinado com os 2829 excertos de desenvolvimento. Foi o melhor no desenvolvimento (0,800). Está fixado no topo do script (`MODELO_FINAL`, `VERSAO_FINAL`) **antes** de se olhar para o teste.
+Os atributos com mais peso, depois de treinar com todos os excertos sem nomes:
 
-**Antes de correr, o grupo tem de aprovar este modelo.** Depois corre-se uma única vez, com todos:
+| Autor | SVM com letras (estilo) | Naive Bayes com palavras (assunto) |
+|---|---|---|
+| Eça | `...`, `!`, `d'um`, `:` | conego, titi, snr, parocho |
+| Camilo | `sah` (sahir), `18` (datas), `pai` | corregedor, vigario, ex.ª, ferrador |
+| Júlio Dinis | `'est`, `'ell`, `d'es` (apóstrofos) | herbanario, morgadinha, baroneza |
+| Fialho | `oiro`, `bocc`, `marq` | esculptor, marçano, atelier |
+| Herculano | `dell`, `daqu`, `sanct`, `-lo` | godos, lagrymas, juncto, infiéis |
+
+- O **SVM** apanha **estilo**: pontuação (reticências e exclamações no Eça), contrações com apóstrofo (Júlio Dinis) e grafia antiga (Herculano).
+- O **NB** apanha sobretudo o **assunto** de cada obra (cónegos, corregedores, godos). Isso explica porque perde para o SVM quando se tiram os nomes.
+- Foi por aqui que vimos que a primeira regra para tirar nomes falhava: no NB apareciam «alexandre», «simão» e «bertha».
+
+## O modelo final e o teste
+
+**Modelo:** SVM linear, pedaços de 2 a 4 letras com `sublinear_tf`, C = 1, sem nomes, treinado com os 2829 excertos. Está fixado no código (`MODELO_FINAL`, `VERSAO_FINAL`) antes de se ver o teste.
+
+**O grupo tem de o aprovar.** Depois, uma vez, com todos:
 
 ```
 python classificacao.py teste
 ```
 
 O que sai em `reports/classificacao_teste.txt`:
-- exatidão e F1-macro do modelo final e do baseline;
-- **intervalo de 95 % do F1-macro por bootstrap**: reamostra os excertos de teste com reposição 1000 vezes, calcula o F1-macro em cada uma e fica com os percentis 2,5 e 97,5;
-- F1 por autor, matriz de confusão e exatidão em cada uma das 5 obras de teste.
+- o F1-macro e a exatidão do modelo e do baseline;
+- o intervalo de 95 % por **bootstrap** (1000 reamostragens dos excertos);
+- o F1 por autor e a matriz de confusão;
+- em cada obra, a exatidão e o autor escolhido por votação.
 
-Sai também `reports/previsoes_teste.csv`, com cada excerto, o autor verdadeiro e o previsto. É daí que saem os ≥ 30 casos para a análise de falhas.
+Sai também `reports/previsoes_teste.csv`, a base da análise de falhas.
 
-**Cuidados a escrever no artigo:**
-1. O número do teste será provavelmente mais baixo do que 0,800, porque o modelo foi escolhido entre muitas comparações no desenvolvimento.
-2. O intervalo do bootstrap é otimista: os excertos da mesma obra não são independentes, e há só uma obra de teste por autor. Uma obra «estranha» pode mudar muito o resultado.
-3. Depois de ver o teste, não se muda o modelo. Se correr mal, explica-se porquê; não se escolhe outro.
+**Cuidados para o artigo:**
+1. O teste deve dar menos do que 0,839, porque escolhemos o modelo entre muitas comparações.
+2. O bootstrap é otimista: excertos da mesma obra parecem-se, e há só uma obra de teste por autor.
+3. Depois de ver o teste, não se muda o modelo.
 
-O código foi verificado numa divisão **falsa** (5 obras de desenvolvimento a fazer de teste, sem tocar nas obras de teste reais) e funciona.
+O código do teste foi experimentado só numa divisão falsa (5 obras de desenvolvimento a fazer de teste).
 
-## 7. O que é das aulas e o que é extra
+## Perguntas prováveis da professora
 
-| Das aulas | Onde |
-|---|---|
-| TF-IDF, n-gramas | T4, T6b, Colab §5 e §6 |
-| `make_pipeline`, regressão logística | Colab §8 |
-| Naive Bayes, SVM, regressão logística | T6b |
-| Suavização de Laplace (alpha do NB) | T4, Colab §6 |
-| Matriz de confusão, precisão, recall, F1; exatidão engana com classes desequilibradas | T4, T6b |
-| Expressões regulares (tirar nomes) | T4, Colab §2 |
-| `train_test_split`, `accuracy_score` | Colab, desafio 7 |
-| Variação linguística e normalização | T4, Colab §3 |
+**Porque não usaram a divisão aleatória das aulas?** Dá 0,99 porque o modelo reconhece o livro, não o autor. Por obra é o número honesto.
 
-| Extra | Porque é preciso |
-|---|---|
-| Validação cruzada por obra (`LeaveOneGroupOut`) | O enunciado pede validação cruzada, e só por obra os números são honestos. |
-| F1-macro, `DummyClassifier`, `class_weight`, `fit_prior=False` | O enunciado pede F1-macro e baseline, e o corpus é desequilibrado. |
-| Escolha de um hiperparâmetro em 4 valores | O NB por omissão não funciona; a mesma oportunidade para os três. |
-| n-gramas de caracteres (`analyzer="char_wb"`) | Previsto na divisão de tarefas; é só um parâmetro do `TfidfVectorizer`. |
-| `tracemalloc`, `perf_counter`, `pickle` | O enunciado pede o custo computacional. |
-| Bootstrap | O enunciado pede incerteza nos resultados de teste. |
+**Porque o F1-macro e não a exatidão?** Dizer sempre «Eça» já dá 44 %. O F1-macro dá o mesmo peso aos 5 autores.
 
-## 8. Perguntas prováveis da professora
+**Porque é que o NB com os valores por omissão falha?** A suavização de Laplace (+1) apaga os valores pequenos do TF-IDF. Com alpha = 0,01 funciona.
 
-**Porque é que os n-gramas de caracteres funcionam melhor do que as palavras no SVM?**
-Apanham pedaços de palavras (terminações, formas verbais, pontuação) que se repetem mesmo em obras com assuntos diferentes. As palavras inteiras dependem mais do assunto de cada livro.
+**O que faz o `sublinear_tf`?** Usa 1 + log(tf): uma palavra repetida muitas vezes num excerto não domina.
 
-**E porque é que o Naive Bayes piora com caracteres?**
-A nossa hipótese é que os n-gramas de caracteres se sobrepõem muito, e o NB supõe que os atributos são independentes. Não o provámos.
+**Tirar os nomes melhorou. Não é estranho?** Não. Numa obra nova as personagens são outras, por isso os nomes do treino só fazem ruído.
 
-**Tirar os nomes melhorou o modelo. Isso não é estranho?**
-Não. Numa obra nova, as personagens são outras, por isso os nomes do treino não ajudam a reconhecer o autor e só acrescentam ruído. Isto mostra que o modelo não depende dos nomes.
+**Como sabem que o modelo apanha estilo?** Pelos pesos do passo 6: no SVM pesam pontuação, apóstrofos e grafia antiga, e não nomes nem assuntos. E normalizar a ortografia quase não muda nada.
 
-**A regra para tirar nomes não apanha coisas que não são nomes?**
-Apanha (por exemplo «Deus» e «Senhor») e falha nomes no início das frases. É uma primeira versão. Com a extração do spaCy do colega, a experiência repete-se.
+**Como escolheram o modelo final?** O melhor F1-macro no desenvolvimento, fixado antes de abrir o teste e aprovado pelo grupo.
 
-**A normalização da ortografia mudou alguma coisa?**
-Menos de 0,01 de F1-macro. Os modelos não estão a usar a grafia da edição para reconhecer o autor.
+**O intervalo de confiança é fiável?** É otimista, pelas razões acima. Dizemos isso no artigo.
 
-**Como escolheram o modelo final?**
-O melhor F1-macro no desenvolvimento, fixado no código antes de abrir o teste e aprovado pelo grupo. O teste corre uma vez.
+## O que é das aulas e o que é extra
 
-**O intervalo de confiança é fiável?**
-É otimista, porque os excertos da mesma obra estão correlacionados e há só uma obra de teste por autor. Dizemos isso no artigo.
+**Das aulas:** TF-IDF e n-gramas (T4, T6b, Colab §5, Colab 2), `make_pipeline` e regressão logística (Colab §8), NB, SVM e regressão logística (T6b), suavização de Laplace (T4), matriz de confusão, precisão, recall e F1 (T4, T6b), expressões regulares (T4, Colab §2), fuga de dados, F1 macro e por classe, pesos por termo e tabela de erros (*Text Mining II*).
 
-**Qual é o custo?**
-O NB de palavras treina em 3 segundos; o SVM de caracteres em 35, com 6 vezes mais memória. Para este corpus as duas opções são baratas.
+**Extra, e porquê:** validação por obra (o enunciado pede validação cruzada), `DummyClassifier` e F1-macro (pedidos no enunciado), `class_weight`/`fit_prior=False` (corpus desequilibrado), grelha de 4 valores (o NB por omissão não funciona), `char_wb` e `sublinear_tf` (um parâmetro do `TfidfVectorizer` cada), `tracemalloc` e `pickle` (custo pedido), bootstrap (incerteza pedida).
 
-## 9. Como correr e fazer o commit
-
-Os passos 1 e 2 já foram confirmados no teu computador. Para os novos:
+## Como correr e fazer o commit
 
 ```
-python classificacao.py 3 4 5
+python classificacao.py
 ```
 
-- Aqui os passos 3 e 4 demoraram cerca de 20 minutos ao todo; no teu computador pode passar dos 30. Vai mostrando o progresso. Não o pares a meio.
-- `python classificacao.py`, sem números, corre tudo de 1 a 5.
-- Confirma que os números batem com esta folha (os tempos do passo 5 vão ser diferentes, o resto não).
+- Corre os passos 1 a 6. Aqui demorou cerca de 30 minutos; no teu computador pode chegar a 45. Vai mostrando o progresso. Não o pares.
+- Os passos 1 e 2 dão os mesmos números de antes. Confirma os outros com esta folha (os tempos do passo 5 mudam, o resto não).
+- `python classificacao.py 4 6` corre só os passos que escolheres.
 
 Depois:
 
 ```
 git pull
-git add classificacao.py reports/classificacao_passo1.txt reports/classificacao_passo2.txt reports/classificacao_passo3.txt reports/classificacao_passo4.txt reports/classificacao_passo5.txt
-git commit -m "Classificação: n-gramas de caracteres, robustez, custo e teste final preparado"
+git add classificacao.py reports/classificacao_passo*.txt
+git commit -m "Classificação: representações melhores, robustez, custo, explicabilidade e teste final preparado"
 git push
 ```
 
-**Não corras `python classificacao.py teste`.** Isso fica para o grupo, uma vez, até 30/11.
+**Não corras `python classificacao.py teste`.**
 
-Linha para o registo de IA do Manuel: «03/11, classificação passos 3 a 5 e teste final preparado, Claude: código e folha de estudo; o grupo correu-o e confirmou os números».
-
-## 10. O que fica para o grupo
-
-1. **Aprovar o modelo final** (SVM de caracteres, sem nomes) antes de correr o teste.
-2. **Combinar com o colega da extração de nomes** e repetir o passo 4 com a extração do spaCy, se ficar pronta antes do teste. Se o modelo final mudar por causa disso, tem de ser antes do teste.
-3. **Correr o teste final juntos**, uma vez, e usar `previsoes_teste.csv` na análise de falhas.
+Linha para o registo de IA do Manuel: «03/11, classificação completa e teste preparado, Claude: código e folha de estudo; o grupo correu-o e confirmou os números; a explicabilidade mostrou que a 1.ª regra para tirar nomes falhava».
