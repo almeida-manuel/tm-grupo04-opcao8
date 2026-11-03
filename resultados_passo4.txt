@@ -1,0 +1,6 @@
+Sem nomes próprios: 49998 palavras com maiúscula a meio da frase trocadas por NOME (4.2% das palavras).
+
+F1-macro na validação por obra (exatidão entre parênteses):
+                              original    normalizada      sem nomes
+Naive Bayes (palavras)   0.755 (0.795)  0.748 (0.791)  0.768 (0.815)
+SVM linear (caracteres)  0.736 (0.790)  0.744 (0.800)  0.800 (0.843)

@@ -1,20 +1,34 @@
 """Atribuição de autoria: classificação.
 
 Passo 1: baseline e TF-IDF + regressão logística, avaliados por obra.
-Passo 2: os três classificadores do T6b (regressão logística, SVM linear e Naive Bayes)
-com a mesma representação, cada um com o seu hiperparâmetro escolhido na validação por obra.
+Passo 2: os três classificadores do T6b (regressão logística, SVM linear e Naive Bayes) com TF-IDF
+         de palavras, cada um com o seu hiperparâmetro escolhido na validação por obra.
+Passo 3: a mesma comparação com TF-IDF de n-gramas de caracteres.
+Passo 4: robustez do melhor modelo de cada representação: ortografia normalizada e sem nomes próprios.
+Passo 5: custo computacional (tempo de treino e de previsão, memória e tamanho do modelo).
 
-Usa só os excertos de desenvolvimento. As 5 obras de teste ficam guardadas para o fim.
+Os passos 1 a 5 usam só os excertos de desenvolvimento. As 5 obras de teste ficam guardadas para o
+fim e só são usadas com `python classificacao.py teste`, uma única vez, com o grupo.
+
 Correr na pasta do repositório, depois de `python corpus.py all`:
 
-    python classificacao.py
+    python classificacao.py          # passos 1 a 5 (demora: o passo 3 e o 4 são os mais lentos)
+    python classificacao.py 4 5      # só os passos indicados
+    python classificacao.py teste    # avaliação final nas obras de teste -> reports/classificacao_teste.txt
 
-Escreve reports/classificacao_passo1.txt e reports/classificacao_passo2.txt.
+Cada passo escreve reports/classificacao_passo<n>.txt.
 """
+import pickle
+import re
+import sys
+import time
+import tracemalloc
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import sklearn
+from sklearn.base import clone
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -29,25 +43,77 @@ N_JOBS = 1  # 1 = uma volta de cada vez; -1 usa todos os núcleos (mais rápido,
 EXCERTOS = Path("data/processed/excerpts.jsonl")
 RELATORIOS = Path("reports")
 
-# Passo 2: o hiperparâmetro de cada classificador e os valores a experimentar
+# Passos 2 e 3: o hiperparâmetro de cada classificador e os valores a experimentar
 GRELHA = {
     "Regressão logística": ("C", [0.1, 1, 10, 100]),
     "SVM linear": ("C", [0.1, 1, 10, 100]),
     "Naive Bayes": ("alpha", [1, 0.1, 0.01, 0.001]),
 }
 
+# Passos 4 e 5: o melhor modelo de cada representação nos passos 2 e 3 (representação, classificador, valor).
+# Se o corpus mudar, correr de novo os passos 2 e 3 e atualizar esta lista.
+FINALISTAS = [("palavras", "Naive Bayes", 0.01), ("caracteres", "SVM linear", 100)]
 
-# ---------- dados e avaliação (comuns aos dois passos) ----------
+# Avaliação final: o melhor modelo no desenvolvimento (passos 2 a 4), fixado ANTES de ver o teste.
+# Tem de ser aprovado pelo grupo antes de correr `python classificacao.py teste`.
+MODELO_FINAL = ("caracteres", "SVM linear", 100)
+VERSAO_FINAL = "sem nomes"
 
-def carregar_desenvolvimento(caminho=EXCERTOS):
-    """Lê os excertos e fica só com os de desenvolvimento."""
-    df = pd.read_json(caminho, lines=True)
+# Palavra com maiúscula que não começa frase: nomes de personagens e de lugares (e alguns títulos)
+NOME_PROPRIO = re.compile(r"(?<=[^.!?:\-\"\s]\s)[A-ZÀ-Ý]\w*")
+
+
+# ---------- dados, representações e avaliação (comuns a todos os passos) ----------
+
+def carregar(caminho=EXCERTOS):
+    return pd.read_json(caminho, lines=True)
+
+
+def desenvolvimento(df):
+    """Fica só com os excertos de desenvolvimento."""
     return df[df["split"] == "desenvolvimento"].reset_index(drop=True)
 
 
 def tfidf_palavras():
-    """TF-IDF de palavras, igual em todos os modelos; aceita palavras de 1 letra (a, o, e, é)."""
+    """TF-IDF de palavras; aceita palavras de 1 letra (a, o, e, é)."""
     return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b")
+
+
+def tfidf_caracteres():
+    """TF-IDF de n-gramas de 2 a 4 caracteres dentro de cada palavra (com os espaços à volta).
+
+    min_df=5: só entram n-gramas que aparecem em pelo menos 5 excertos, para o vocabulário não explodir.
+    """
+    return TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=5)
+
+
+REPRESENTACOES = {"palavras": tfidf_palavras, "caracteres": tfidf_caracteres}
+
+
+def classificador(nome, valor):
+    """Os três classificadores do T6b, nenhum a favorecer o autor com mais excertos."""
+    if nome == "Regressão logística":
+        return LogisticRegression(C=valor, max_iter=1000, class_weight="balanced")
+    if nome == "SVM linear":
+        return LinearSVC(C=valor, class_weight="balanced")
+    return MultinomialNB(alpha=valor, fit_prior=False)  # fit_prior=False: os 5 autores à partida iguais
+
+
+def modelo(representacao, nome, valor):
+    return make_pipeline(REPRESENTACOES[representacao](), classificador(nome, valor))
+
+
+def tirar_nomes(texto):
+    return NOME_PROPRIO.sub("NOME", texto)
+
+
+VERSOES = {"original": "text", "normalizada": "text_norm", "sem nomes": "text"}
+
+
+def versao_texto(df, versao):
+    """O texto dos excertos na versão pedida: original, ortografia normalizada ou sem nomes próprios."""
+    textos = df[VERSOES[versao]]
+    return textos.map(tirar_nomes) if versao == "sem nomes" else textos
 
 
 def prever_por_obra(modelo, textos, autores, obras):
@@ -55,10 +121,34 @@ def prever_por_obra(modelo, textos, autores, obras):
     return cross_val_predict(modelo, textos, autores, groups=obras, cv=LeaveOneGroupOut(), n_jobs=N_JOBS)
 
 
+def prever_por_obra_varios(representacao, classificadores, textos, autores, obras):
+    """O mesmo que prever_por_obra, para vários classificadores com a mesma representação.
+
+    Em cada volta o TF-IDF é ajustado uma só vez (só com as obras de treino) e usado por todos
+    os classificadores. Dá os mesmos resultados e é muito mais rápido.
+    """
+    previsoes = {chave: np.empty(len(textos), dtype=object) for chave in classificadores}
+    for treino, teste in LeaveOneGroupOut().split(textos, autores, groups=obras):
+        tfidf = representacao()
+        X_treino = tfidf.fit_transform(textos.iloc[treino])
+        X_teste = tfidf.transform(textos.iloc[teste])
+        for chave, clf in classificadores.items():
+            previsoes[chave][teste] = clone(clf).fit(X_treino, autores.iloc[treino]).predict(X_teste)
+    return previsoes
+
+
 def resumo(nome, verdadeiros, previstos):
     exatidao = accuracy_score(verdadeiros, previstos)
     f1_macro = f1_score(verdadeiros, previstos, average="macro")
     return f"{nome:<44} exatidão = {exatidao:.3f}   F1-macro = {f1_macro:.3f}"
+
+
+def metricas(verdadeiros, previstos, autores):
+    """Exatidão, F1-macro e F1 de cada autor, numa linha de tabela."""
+    linha = {"exatidão": accuracy_score(verdadeiros, previstos),
+             "F1-macro": f1_score(verdadeiros, previstos, average="macro")}
+    linha.update(zip(autores, f1_score(verdadeiros, previstos, average=None, labels=autores)))
+    return linha
 
 
 def matriz_confusao(verdadeiros, previstos, autores):
@@ -72,7 +162,7 @@ def guardar(nome_ficheiro, linhas):
     (RELATORIOS / nome_ficheiro).write_text(texto + "\n", encoding="utf-8")
 
 
-# ---------- passo 1 ----------
+# ---------- passo 1: baseline e primeiro classificador ----------
 
 def modelo_tfidf_lr(pesos=None):
     """O pipeline do Colab (§8): TF-IDF seguido de regressão logística.
@@ -123,45 +213,28 @@ def passo1(df):
     guardar("classificacao_passo1.txt", linhas)
 
 
-# ---------- passo 2 ----------
+# ---------- passos 2 e 3: comparar os três classificadores com uma representação ----------
 
-def classificador(nome, valor):
-    """Os três classificadores do T6b, nenhum a favorecer o autor com mais excertos."""
-    if nome == "Regressão logística":
-        return LogisticRegression(C=valor, max_iter=1000, class_weight="balanced")
-    if nome == "SVM linear":
-        return LinearSVC(C=valor, class_weight="balanced")
-    return MultinomialNB(alpha=valor, fit_prior=False)  # fit_prior=False: os 5 autores à partida iguais
-
-
-def metricas(verdadeiros, previstos, autores):
-    """Exatidão, F1-macro e F1 de cada autor, numa linha da tabela."""
-    linha = {"exatidão": accuracy_score(verdadeiros, previstos),
-             "F1-macro": f1_score(verdadeiros, previstos, average="macro")}
-    linha.update(zip(autores, f1_score(verdadeiros, previstos, average=None, labels=autores)))
-    return linha
-
-
-def passo2(df):
+def comparar(df, representacao, passo):
+    """Escolhe o hiperparâmetro de cada classificador e compara-os, todos com a mesma representação."""
     X, y, obras = df["text"], df["author_key"], df["work_id"]
     autores = sorted(y.unique())
-    linhas = ["Escolha do hiperparâmetro de cada classificador (F1-macro na validação por obra):"]
 
-    print("passo 2 · baseline...", flush=True)
+    print(f"passo {passo} · baseline...", flush=True)
     previsoes = {"Baseline": prever_por_obra(DummyClassifier(strategy="most_frequent"), X, y, obras)}
 
+    print(f"passo {passo} · os 3 classificadores com TF-IDF de {representacao} (15 voltas)...", flush=True)
+    candidatos = {(nome, valor): classificador(nome, valor)
+                  for nome, (_, valores) in GRELHA.items() for valor in valores}
+    prev_candidatos = prever_por_obra_varios(REPRESENTACOES[representacao], candidatos, X, y, obras)
+    f1_candidatos = {chave: f1_score(y, prev, average="macro") for chave, prev in prev_candidatos.items()}
+
+    linhas = [f"TF-IDF de {representacao}. Escolha do hiperparâmetro (F1-macro na validação por obra):"]
     for nome, (parametro, valores) in GRELHA.items():
-        print(f"passo 2 · {nome}...", flush=True)
-        f1_por_valor, prev_por_valor = {}, {}
-        for valor in valores:
-            print(f"    {parametro}={valor}", flush=True)
-            modelo = make_pipeline(tfidf_palavras(), classificador(nome, valor))
-            prev_por_valor[valor] = prever_por_obra(modelo, X, y, obras)
-            f1_por_valor[valor] = f1_score(y, prev_por_valor[valor], average="macro")
-        melhor = max(f1_por_valor, key=f1_por_valor.get)
-        tentativas = "   ".join(f"{parametro}={v}: {f:.3f}" for v, f in f1_por_valor.items())
+        melhor = max(valores, key=lambda v: f1_candidatos[(nome, v)])
+        tentativas = "   ".join(f"{parametro}={v}: {f1_candidatos[(nome, v)]:.3f}" for v in valores)
         linhas.append(f"  {nome:<20} {tentativas}   -> escolhido {parametro}={melhor}")
-        previsoes[f"{nome} ({parametro}={melhor})"] = prev_por_valor[melhor]
+        previsoes[f"{nome} ({parametro}={melhor})"] = prev_candidatos[(nome, melhor)]
 
     tabela = pd.DataFrame({nome: metricas(y, prev, autores) for nome, prev in previsoes.items()}).T
     classificadores = [nome for nome in previsoes if nome != "Baseline"]
@@ -180,13 +253,127 @@ def passo2(df):
         "Exatidão em cada obra deixada de fora:",
         por_obra.round(3).to_string(),
     ]
-    guardar("classificacao_passo2.txt", linhas)
+    guardar(f"classificacao_passo{passo}.txt", linhas)
+
+
+# ---------- passo 4: robustez ----------
+
+def passo4(df, finalistas=FINALISTAS):
+    """Repete a validação por obra dos finalistas com o texto alterado de duas formas."""
+    y, obras = df["author_key"], df["work_id"]
+    trocas = df["text"].str.count(NOME_PROPRIO.pattern).sum()
+    linhas = [f"Sem nomes próprios: {trocas} palavras com maiúscula a meio da frase trocadas por NOME "
+              f"({trocas / df['n_words'].sum():.1%} das palavras).", "",
+              "F1-macro na validação por obra (exatidão entre parênteses):"]
+    tabela = {}
+    for representacao, nome, valor in finalistas:
+        rotulo = f"{nome} ({representacao})"
+        tabela[rotulo] = {}
+        for versao in VERSOES:
+            print(f"passo 4 · {rotulo} · {versao}...", flush=True)
+            prev = prever_por_obra(modelo(representacao, nome, valor), versao_texto(df, versao), y, obras)
+            tabela[rotulo][versao] = f"{f1_score(y, prev, average='macro'):.3f} ({accuracy_score(y, prev):.3f})"
+    linhas.append(pd.DataFrame(tabela).T.to_string())
+    guardar("classificacao_passo4.txt", linhas)
+
+
+# ---------- passo 5: custo computacional ----------
+
+def medir(mod, textos_treino, autores_treino, textos_prever):
+    """Tempo de treino, tempo de previsão por 1000 excertos, pico de memória no treino e tamanho do modelo."""
+    tracemalloc.start()
+    inicio = time.perf_counter()
+    mod.fit(textos_treino, autores_treino)
+    treino = time.perf_counter() - inicio
+    _, pico = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    inicio = time.perf_counter()
+    mod.predict(textos_prever)
+    previsao = time.perf_counter() - inicio
+    return {"treino (s)": round(treino, 2),
+            "previsão por 1000 excertos (s)": round(previsao / len(textos_prever) * 1000, 2),
+            "pico de memória no treino (MB)": round(pico / 1e6, 1),
+            "tamanho do modelo (MB)": round(len(pickle.dumps(mod)) / 1e6, 1),
+            "n.º de atributos": len(mod[0].vocabulary_)}
+
+
+def passo5(df, finalistas=FINALISTAS):
+    """Treina cada finalista com os 2829 excertos de desenvolvimento e mede o custo."""
+    tabela = {}
+    for representacao, nome, valor in finalistas:
+        print(f"passo 5 · {nome} ({representacao})...", flush=True)
+        tabela[f"{nome} ({representacao})"] = medir(modelo(representacao, nome, valor),
+                                                     df["text"], df["author_key"], df["text"])
+    linhas = ["Treino com os 2829 excertos de desenvolvimento; previsão dos mesmos excertos.",
+              "Os tempos dependem do computador: comparar os modelos entre si, não os valores absolutos.", "",
+              pd.DataFrame(tabela).T.to_string()]
+    guardar("classificacao_passo5.txt", linhas)
+
+
+# ---------- avaliação final: só no fim, uma vez, com o grupo ----------
+
+def intervalo_bootstrap(verdadeiros, previstos, repeticoes=1000):
+    """Intervalo de 95 % do F1-macro, reamostrando os excertos de teste com reposição."""
+    rng = np.random.default_rng(SEMENTE)
+    verdadeiros, previstos = np.asarray(verdadeiros), np.asarray(previstos)
+    valores = []
+    for _ in range(repeticoes):
+        idx = rng.integers(0, len(verdadeiros), len(verdadeiros))
+        valores.append(f1_score(verdadeiros[idx], previstos[idx], average="macro"))
+    return np.percentile(valores, [2.5, 97.5])
+
+
+def avaliacao_final(df_todos):
+    dev = desenvolvimento(df_todos)
+    teste = df_todos[df_todos["split"] == "teste"].reset_index(drop=True)
+    representacao, nome, valor = MODELO_FINAL
+    autores = sorted(dev["author_key"].unique())
+
+    mod = modelo(representacao, nome, valor).fit(versao_texto(dev, VERSAO_FINAL), dev["author_key"])
+    prev = mod.predict(versao_texto(teste, VERSAO_FINAL))
+    base = DummyClassifier(strategy="most_frequent").fit(dev["text"], dev["author_key"])
+    prev_base = base.predict(teste["text"])
+    baixo, alto = intervalo_bootstrap(teste["author_key"], prev)
+    por_obra = teste.assign(certo=prev == teste["author_key"]).groupby(["author_key", "work_title"])["certo"].mean()
+
+    linhas = [
+        f"Modelo final: {nome} ({representacao}, {valor}), texto {VERSAO_FINAL}",
+        f"Treino: {len(dev)} excertos de desenvolvimento. Teste: {len(teste)} excertos de "
+        f"{teste['work_id'].nunique()} obras nunca vistas.", "",
+        resumo("Baseline (autor mais frequente)", teste["author_key"], prev_base),
+        resumo("Modelo final", teste["author_key"], prev),
+        f"Intervalo de 95 % do F1-macro (bootstrap de 1000 reamostragens dos excertos): [{baixo:.3f}, {alto:.3f}]",
+        "Atenção: os excertos da mesma obra não são independentes (há 1 obra por autor), por isso a "
+        "incerteza real é maior do que este intervalo.", "",
+        classification_report(teste["author_key"], prev, digits=3),
+        "Matriz de confusão (linhas = verdadeiro, colunas = previsto):",
+        matriz_confusao(teste["author_key"], prev, autores).to_string(), "",
+        "Exatidão em cada obra de teste:",
+        por_obra.round(3).to_string(),
+    ]
+    guardar("classificacao_teste.txt", linhas)
+    pd.DataFrame({"excerpt_id": teste["excerpt_id"], "autor": teste["author_key"], "previsto": prev}).to_csv(
+        RELATORIOS / "previsoes_teste.csv", index=False)
+
+
+PASSOS = {
+    "1": passo1,
+    "2": lambda df: comparar(df, "palavras", passo=2),
+    "3": lambda df: comparar(df, "caracteres", passo=3),
+    "4": passo4,
+    "5": passo5,
+}
 
 
 def main():
-    df = carregar_desenvolvimento()
-    passo1(df)
-    passo2(df)
+    df_todos = carregar()
+    pedidos = sys.argv[1:] or list(PASSOS)
+    if pedidos == ["teste"]:
+        avaliacao_final(df_todos)
+        return
+    df = desenvolvimento(df_todos)
+    for passo in pedidos:
+        PASSOS[passo](df)
 
 
 if __name__ == "__main__":

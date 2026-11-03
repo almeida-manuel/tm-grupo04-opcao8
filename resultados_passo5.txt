@@ -1,0 +1,6 @@
+Treino com os 2829 excertos de desenvolvimento; previsão dos mesmos excertos.
+Os tempos dependem do computador: comparar os modelos entre si, não os valores absolutos.
+
+                         treino (s)  previsão por 1000 excertos (s)  pico de memória no treino (MB)  tamanho do modelo (MB)  n.º de atributos
+Naive Bayes (palavras)         2.89                            0.26                            30.2                     6.5           63105.0
+SVM linear (caracteres)       34.62                            2.59                           170.7                     2.0           34977.0
