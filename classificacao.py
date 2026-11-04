@@ -21,25 +21,20 @@ Correr na pasta do repositório, depois de `python corpus.py all`:
 
 Cada passo escreve reports/classificacao_passo<n>.txt.
 """
-import pickle
-import re
-import sys
-import time
-import tracemalloc
+import pickle, re, sys, time, tracemalloc
 from collections import Counter
+from collections.abc import Iterable, Callable, Mapping, Sequence
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-import sklearn
-from sklearn.base import clone
+import numpy as np, pandas as pd, sklearn
+from sklearn.base import clone, BaseEstimator
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
 from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict, train_test_split
 from sklearn.naive_bayes import MultinomialNB
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import make_pipeline, Pipeline
 from sklearn.svm import LinearSVC
 
 SEMENTE = 20261031
@@ -71,21 +66,21 @@ MINUSCULA = re.compile(r"\b[a-zà-ý]\w*")
 
 # ---------- dados, representações e avaliação (comuns a todos os passos) ----------
 
-def carregar(caminho=EXCERTOS):
+def carregar(caminho: Path = EXCERTOS) -> pd.DataFrame:
     return pd.read_json(caminho, lines=True)
 
 
-def desenvolvimento(df):
+def desenvolvimento(df: pd.DataFrame) -> pd.DataFrame:
     """Fica só com os excertos de desenvolvimento."""
     return df[df["split"] == "desenvolvimento"].reset_index(drop=True)
 
 
-def tfidf_palavras():
+def tfidf_palavras() -> TfidfVectorizer:
     """TF-IDF de palavras; aceita palavras de 1 letra (a, o, e, é)."""
     return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b")
 
 
-def tfidf_palavras_bigramas():
+def tfidf_palavras_bigramas() -> TfidfVectorizer:
     """Palavras e pares de palavras seguidas, como no baseline do Colab 2 (ngram_range=(1, 2), min_df=2).
 
     sublinear_tf=True usa 1 + log(tf) em vez de tf: uma palavra repetida 10 vezes não vale 10 vezes mais.
@@ -93,7 +88,7 @@ def tfidf_palavras_bigramas():
     return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), min_df=2, sublinear_tf=True)
 
 
-def tfidf_caracteres():
+def tfidf_caracteres() -> TfidfVectorizer:
     """TF-IDF de n-gramas de 2 a 4 caracteres dentro de cada palavra (com os espaços à volta).
 
     min_df=5: só entram n-gramas que aparecem em pelo menos 5 excertos, para o vocabulário não explodir.
@@ -105,7 +100,7 @@ REPRESENTACOES = {"palavras": tfidf_palavras, "palavras e bigramas": tfidf_palav
                   "caracteres": tfidf_caracteres}
 
 
-def classificador(nome, valor):
+def classificador(nome: str, valor: float) -> BaseEstimator:
     """Os três classificadores do T6b, nenhum a favorecer o autor com mais excertos."""
     if nome == "Regressão logística":
         return LogisticRegression(C=valor, max_iter=1000, class_weight="balanced")
@@ -114,11 +109,11 @@ def classificador(nome, valor):
     return MultinomialNB(alpha=valor, fit_prior=False)  # fit_prior=False: os 5 autores à partida iguais
 
 
-def modelo(representacao, nome, valor):
+def modelo(representacao: str, nome: str, valor: float) -> Pipeline:
     return make_pipeline(REPRESENTACOES[representacao](), classificador(nome, valor))
 
 
-def lista_nomes(textos):
+def lista_nomes(textos: Iterable[str]) -> Set[str]:
     """Nomes próprios dos textos: palavras que aparecem com maiúscula a meio da frase (pelo menos 2 vezes)
     e quase nunca em minúscula (menos de 1 vez em 10).
 
@@ -130,7 +125,7 @@ def lista_nomes(textos):
     return {p for p, n in maiusculas.items() if n >= 2 and len(p) > 1 and minusculas[p.lower()] < n / 10}
 
 
-def tirar_nomes(texto, nomes):
+def tirar_nomes(texto: str, nomes: Set[str]) -> str:
     """Troca por NOME todas as ocorrências dos nomes, também no início das frases e depois de «D.»."""
     return MAIUSCULA.sub(lambda m: "NOME" if m.group() in nomes else m.group(), texto)
 
@@ -138,7 +133,7 @@ def tirar_nomes(texto, nomes):
 VERSOES = {"original": "text", "normalizada": "text_norm", "sem nomes": "text"}
 
 
-def versao_texto(df, versao):
+def versao_texto(df: pd.DataFrame, versao: str) -> pd.Series:
     """O texto dos excertos na versão pedida: original, ortografia normalizada ou sem nomes próprios."""
     textos = df[VERSOES[versao]]
     if versao == "sem nomes":
@@ -147,12 +142,18 @@ def versao_texto(df, versao):
     return textos
 
 
-def prever_por_obra(modelo, textos, autores, obras):
+def prever_por_obra(modelo: BaseEstimator, textos: pd.Series, autores. pd.Series, obras: pd.Series) -> np.ndarray:
     """Cada volta deixa uma obra inteira de fora e prevê-a; devolve as previsões das 15 voltas juntas."""
     return cross_val_predict(modelo, textos, autores, groups=obras, cv=LeaveOneGroupOut(), n_jobs=N_JOBS)
 
 
-def prever_por_obra_varios(representacao, classificadores, textos, autores, obras):
+def prever_por_obra_varios(
+         representacao: Callable[[], TfidfVectorizer], 
+         classificadores: Mapping[str, BaseEstimator],
+         textos: pd.Series, 
+         autores pd.Series,
+         obras: pd.Series
+         ) -> dict[str, np.ndarray]:
     """O mesmo que prever_por_obra, para vários classificadores com a mesma representação.
 
     Em cada volta o TF-IDF é ajustado uma só vez (só com as obras de treino) e usado por todos
@@ -168,13 +169,21 @@ def prever_por_obra_varios(representacao, classificadores, textos, autores, obra
     return previsoes
 
 
-def resumo(nome, verdadeiros, previstos):
+def resumo(
+         nome: str, 
+         verdadeiros: Sequence[str] | np.ndarray, 
+         previstos: Sequence[str] |np.ndarray
+         ) -> str:
     exatidao = accuracy_score(verdadeiros, previstos)
     f1_macro = f1_score(verdadeiros, previstos, average="macro")
     return f"{nome:<44} exatidão = {exatidao:.3f}   F1-macro = {f1_macro:.3f}"
 
 
-def metricas(verdadeiros, previstos, autores):
+def metricas(        
+    verdadeiros: Sequence[str] | np.ndarray,
+    previstos: Sequence[str] | np.ndarray,
+    autores: Sequence[str],
+    ) -> dict[str, float]:
     """Exatidão, F1-macro e F1 de cada autor, numa linha de tabela."""
     linha = {"exatidão": accuracy_score(verdadeiros, previstos),
              "F1-macro": f1_score(verdadeiros, previstos, average="macro")}
@@ -182,7 +191,7 @@ def metricas(verdadeiros, previstos, autores):
     return linha
 
 
-def votacao_por_obra(df, previstos):
+def votacao_por_obra(df: pd.DataFrame, previstos: np.ndarray) -> pd.DataFrame:
     """Para cada obra: exatidão dos excertos e o autor previsto na maioria deles (votação)."""
     d = df.assign(previsto=previstos, certo=previstos == df["author_key"])
     tabela = d.groupby(["author_key", "work_title"]).agg(
@@ -191,11 +200,15 @@ def votacao_por_obra(df, previstos):
     return tabela
 
 
-def matriz_confusao(verdadeiros, previstos, autores):
+def matriz_confusao(
+    verdadeiros: Sequence[str] | np.ndarray,
+    previstos: Sequence[str] | np.ndarray,
+    autores: Sequence[str],
+    ) -> pd.DataFrame:
     return pd.DataFrame(confusion_matrix(verdadeiros, previstos, labels=autores), index=autores, columns=autores)
 
 
-def guardar(nome_ficheiro, linhas):
+def guardar(nome_ficheiro: str, linhas: Sequence[str]) -> None:
     texto = "\n".join(linhas)
     print("\n" + texto + "\n")
     RELATORIOS.mkdir(exist_ok=True)
@@ -204,7 +217,7 @@ def guardar(nome_ficheiro, linhas):
 
 # ---------- passo 1: baseline e primeiro classificador ----------
 
-def modelo_tfidf_lr(pesos=None):
+def modelo_tfidf_lr(pesos: str | Mapping[str, float] | None = None) -> Pipeline:
     """O pipeline do Colab (§8): TF-IDF seguido de regressão logística.
 
     pesos="balanced" dá a cada autor o mesmo peso total no treino, por mais excertos que tenha.
@@ -212,7 +225,7 @@ def modelo_tfidf_lr(pesos=None):
     return make_pipeline(tfidf_palavras(), LogisticRegression(max_iter=1000, class_weight=pesos))
 
 
-def passo1(df):
+def passo1(df: pd.DataFrame) -> None:
     X, y, obras = df["text"], df["author_key"], df["work_id"]
     autores = sorted(y.unique())
     linhas = [f"scikit-learn {sklearn.__version__} | pandas {pd.__version__}",
@@ -255,7 +268,7 @@ def passo1(df):
 
 # ---------- passos 2 e 3: comparar os três classificadores com uma representação ----------
 
-def comparar(df, representacao, passo, ficheiro):
+def comparar(df: pd.DataFrame, representacao: str, passo: int | str, ficheiro: str) -> None:
     """Escolhe o hiperparâmetro de cada classificador e compara-os, todos com a mesma representação."""
     X, y, obras = df["text"], df["author_key"], df["work_id"]
     autores = sorted(y.unique())
@@ -298,7 +311,7 @@ def comparar(df, representacao, passo, ficheiro):
 
 # ---------- passo 4: robustez ----------
 
-def passo4(df, finalistas=FINALISTAS):
+def passo4(df: pd.DataFrame, finalistas: Sequence[tuple[str, str, float]] = FINALISTAS) -> None:
     """Repete a validação por obra dos finalistas com o texto alterado de duas formas."""
     y, obras = df["author_key"], df["work_id"]
     nomes = lista_nomes(df["text"])
@@ -397,7 +410,7 @@ def intervalo_bootstrap(verdadeiros, previstos, repeticoes=1000):
     return np.percentile(valores, [2.5, 97.5])
 
 
-def avaliacao_final(df_todos):
+def avaliacao_final(df_todos: pd.DataFrame) -> None:
     dev = desenvolvimento(df_todos)
     teste = df_todos[df_todos["split"] == "teste"].reset_index(drop=True)
     representacao, nome, valor = MODELO_FINAL
