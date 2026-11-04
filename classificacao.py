@@ -113,7 +113,7 @@ def modelo(representacao: str, nome: str, valor: float) -> Pipeline:
     return make_pipeline(REPRESENTACOES[representacao](), classificador(nome, valor))
 
 
-def lista_nomes(textos: Iterable[str]) -> Set[str]:
+def lista_nomes(textos: Iterable[str]) -> set[str]:
     """Nomes próprios dos textos: palavras que aparecem com maiúscula a meio da frase (pelo menos 2 vezes)
     e quase nunca em minúscula (menos de 1 vez em 10).
 
@@ -125,7 +125,7 @@ def lista_nomes(textos: Iterable[str]) -> Set[str]:
     return {p for p, n in maiusculas.items() if n >= 2 and len(p) > 1 and minusculas[p.lower()] < n / 10}
 
 
-def tirar_nomes(texto: str, nomes: Set[str]) -> str:
+def tirar_nomes(texto: str, nomes: set[str]) -> str:
     """Troca por NOME todas as ocorrências dos nomes, também no início das frases e depois de «D.»."""
     return MAIUSCULA.sub(lambda m: "NOME" if m.group() in nomes else m.group(), texto)
 
@@ -142,7 +142,7 @@ def versao_texto(df: pd.DataFrame, versao: str) -> pd.Series:
     return textos
 
 
-def prever_por_obra(modelo: BaseEstimator, textos: pd.Series, autores. pd.Series, obras: pd.Series) -> np.ndarray:
+def prever_por_obra(modelo: BaseEstimator, textos: pd.Series, autores: pd.Series, obras: pd.Series) -> np.ndarray:
     """Cada volta deixa uma obra inteira de fora e prevê-a; devolve as previsões das 15 voltas juntas."""
     return cross_val_predict(modelo, textos, autores, groups=obras, cv=LeaveOneGroupOut(), n_jobs=N_JOBS)
 
@@ -151,7 +151,7 @@ def prever_por_obra_varios(
          representacao: Callable[[], TfidfVectorizer], 
          classificadores: Mapping[str, BaseEstimator],
          textos: pd.Series, 
-         autores pd.Series,
+         autores: pd.Series,
          obras: pd.Series
          ) -> dict[str, np.ndarray]:
     """O mesmo que prever_por_obra, para vários classificadores com a mesma representação.

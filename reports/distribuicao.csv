@@ -1,0 +1,11 @@
+autor,conjunto,obras,excertos,pct_excertos,palavras,mediana_palavras_excerto
+Eça de Queirós,desenvolvimento,6,1248,44.1,525263,416.0
+Camilo Castelo Branco,desenvolvimento,3,362,12.8,152046,417.0
+Júlio Dinis,desenvolvimento,2,679,24.0,285391,413.0
+Alexandre Herculano,desenvolvimento,2,261,9.2,109904,421.0
+Fialho de Almeida,desenvolvimento,2,279,9.9,117966,419.0
+Eça de Queirós,teste,1,500,41.4,211753,419.0
+Camilo Castelo Branco,teste,1,115,9.5,48959,423.0
+Júlio Dinis,teste,1,282,23.4,118366,415.0
+Alexandre Herculano,teste,1,129,10.7,54300,421.0
+Fialho de Almeida,teste,1,181,15.0,75861,417.0

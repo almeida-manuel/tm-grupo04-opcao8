@@ -34,6 +34,19 @@ O que acontece:
    os excertos cortados a meio da frase (máximo 1%), os ebooks com quebras de linha duplicadas e as marcas
    tipográficas da transcrição que sobrem (as duas últimas devem ser 0).
 
+## Caracterização do corpus
+
+`python caracterizacao.py` (ou `make caracterizacao`), depois de `build`. Escreve:
+
+- `reports/distribuicao.csv` e `reports/figuras/distribuicao.png` — obras, excertos e palavras por autor e conjunto
+  (distribuição dos rótulos e desequilíbrio);
+- `reports/figuras/zipf.png` — frequência pela posição no ranking, em escala log-log, com a reta ideal 1/r;
+- `reports/caracterizacao.txt` — resumo: comprimento dos excertos, desequilíbrio, declive de Zipf em `text` e
+  `text_norm` (global e por autor), formas mais frequentes, cabeça (fatia dos tokens nas formas mais frequentes) e
+  cauda (hapax).
+
+As contagens usam os dois conjuntos; o que olha para as palavras (Zipf, cabeça e cauda) usa só o desenvolvimento.
+
 ## O que o grupo tem de fazer depois da primeira execução
 
 1. Ler `reports/primeiros_ultimos.txt`: se o início de uma obra ainda tiver capa, índice, prefácio ou notas,
@@ -64,7 +77,8 @@ atualizar os ebooks: se `reports/` mudar depois de uma nova descarga, ver o que 
 
 ## Testes
 
-`pytest -q` (limpeza, normalização, segmentação e configuração; usam texto sintético, não precisam de rede).
+`pytest -q` (limpeza, normalização, segmentação, configuração e medidas da caracterização; usam texto sintético,
+não precisam de rede).
 
 ## Materiais de apoio
 

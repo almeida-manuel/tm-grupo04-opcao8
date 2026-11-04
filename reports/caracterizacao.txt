@@ -1,0 +1,19 @@
+Caracterização do corpus (gerado por caracterizacao.py)
+
+1) Documentos e rótulos (distribuicao.csv, figuras/distribuicao.png)
+Excertos: 4036 (desenvolvimento 2829, teste 1207) em 20 obras (15 + 5)
+Palavras por excerto: mínimo 203, mediana 417, máximo 500 (alvo 400)
+Desequilíbrio no desenvolvimento: Eça de Queirós 1248 excertos (44.1%), Alexandre Herculano 261 (9.2%); razão 4.8
+Responder sempre 'Eça de Queirós' acerta 44.1% dos excertos de desenvolvimento, mas tem F1-macro 12.2%
+
+2) Lei de Zipf, só desenvolvimento (figuras/zipf.png; declive log-log nas 5000 formas mais frequentes)
+              tokens  vocabulário  declive
+text         1243495        63105    -1.02
+text_norm    1232871        62328    -1.02
+Declive por autor (text): Eça de Queirós -1.02; Camilo Castelo Branco -1.07; Júlio Dinis -1.11; Alexandre Herculano -0.97; Fialho de Almeida -0.94
+
+3) Cabeça e cauda (text, desenvolvimento)
+20 formas mais frequentes: a, o, de, e, que, se, um, do, da, com, não, os, d, uma, para, as, em, lhe, é, por
+As 10 mais frequentes ocupam 23.2% dos tokens; as 100 mais frequentes (0.2% do vocabulário) ocupam 47.8%
+Frequência 1 (hapax): 26942 formas, 42.7% do vocabulário e 2.2% dos tokens
+Frequência <= 2: 36507 formas, 57.9% do vocabulário

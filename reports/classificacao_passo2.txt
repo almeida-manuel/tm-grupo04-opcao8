@@ -1,0 +1,38 @@
+TF-IDF de palavras. Escolha do hiperparâmetro (F1-macro na validação por obra):
+  Regressão logística  C=0.1: 0.542   C=1: 0.592   C=10: 0.612   C=100: 0.608   -> escolhido C=10
+  SVM linear           C=0.1: 0.587   C=1: 0.636   C=10: 0.635   C=100: 0.632   -> escolhido C=1
+  Naive Bayes          alpha=1: 0.122   alpha=0.1: 0.308   alpha=0.01: 0.755   alpha=0.001: 0.617   -> escolhido alpha=0.01
+
+Comparação (validação por obra; F1 de cada autor nas últimas 5 colunas):
+                            exatidão  F1-macro  camilo  dinis    eca  fialho  herculano
+Baseline                       0.441     0.122   0.000  0.000  0.612   0.000      0.000
+Regressão logística (C=10)     0.675     0.612   0.407  0.627  0.799   0.565      0.662
+SVM linear (C=1)               0.702     0.636   0.419  0.657  0.815   0.583      0.704
+Naive Bayes (alpha=0.01)       0.795     0.755   0.595  0.793  0.867   0.722      0.800
+
+Matriz de confusão do melhor, Naive Bayes (alpha=0.01) (linhas = verdadeiro, colunas = previsto):
+           camilo  dinis   eca  fialho  herculano
+camilo        231     26    95       8          2
+dinis         102    493    62      12         10
+eca            44     33  1149       2         20
+fialho          2      7    90     179          1
+herculano      35      6     8      16        196
+
+Exatidão em cada obra deixada de fora:
+                                         Regressão logística (C=10)  SVM linear (C=1)  Naive Bayes (alpha=0.01)
+author_key work_title                                                                                          
+camilo     A Brazileira de Prazins                            0.077             0.108                     0.269
+           Amor de Perdição                                   0.473             0.500                     0.821
+           O Bem e o Mal                                      0.617             0.508                     0.867
+dinis      A Morgadinha dos Cannaviaes                        0.478             0.574                     0.661
+           Os Fidalgos da Casa Mourisca                       0.647             0.620                     0.793
+eca        A Cidade e as Serras                               0.938             0.975                     0.994
+           A Illustre Casa de Ramires                         0.911             0.940                     0.851
+           A Relíquia                                         0.876             0.964                     0.984
+           O Crime do Padre Amaro                             0.804             0.880                     0.856
+           O Mandarim                                         0.935             0.978                     1.000
+           O Primo Bazilio                                    0.668             0.704                     0.960
+fialho     A Cidade do Vicio                                  0.744             0.647                     0.647
+           Aves Migradoras                                    0.675             0.642                     0.634
+herculano  Eurico, o Presbytero                               0.959             0.959                     1.000
+           Lendas e Narrativas II                             0.290             0.370                     0.529

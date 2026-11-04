@@ -17,10 +17,10 @@ Todos os números são de desenvolvimento (2829 excertos, 15 obras). As 5 obras 
 | 2 | Os 3 classificadores do T6b com palavras | Naive Bayes 0,755 (o melhor) |
 | 3 | Representações melhores: bigramas e pedaços de letras, com `sublinear_tf` | Naive Bayes com bigramas **0,809** · SVM com letras 0,763 |
 | 4 | Robustez: ortografia normalizada e sem nomes | Ortografia: quase igual · Sem nomes: SVM com letras **0,839** |
-| 5 | Custo | NB 11 s a treinar · SVM 34 s; os dois baratos |
+| 5 | Custo | NB 7 s a treinar · SVM 63 s; os dois baratos |
 | 6 | Explicabilidade: o que pesa em cada autor | Pontuação e grafia antiga no SVM; palavras de cada obra no NB |
 
-Ficheiros: [`classificacao.py`](classificacao.py) e `resultados_passo1.txt` a `resultados_passo6.txt`. As folhas dos passos 1 e 2 têm mais pormenor.
+Ficheiros: [`classificacao.py`](../classificacao.py) e, em `reports/`, `classificacao_passo1.txt` a `classificacao_passo6.txt` (o passo 3 em dois: `_palavras_bigramas` e `_caracteres`). Todos gerados de uma vez com a mesma versão do código, a 04-11. As folhas dos passos 1 e 2 têm mais pormenor.
 
 ---
 
@@ -67,6 +67,7 @@ O Naive Bayes gosta de palavras; o SVM e a regressão logística gostam de letra
 «14/15 obras»: cada obra inteira vai para o autor mais previsto nos seus excertos (votação).
 
 - **Ortografia normalizada** (`text_norm`): muda menos de 0,01. O modelo não está a reconhecer a grafia de cada edição.
+  > **Em discussão no grupo (04-11):** esta conclusão não está provada. A normalização tira os apóstrofos e as consoantes dobradas, mas deixa outras pistas da edição (`-ct-` em «sancto», `í` em «ía», mais frequentes no Herculano) e transforma «d'um» em «dum» sem apagar a diferença. O passo 6 mostra o SVM a usar grafia antiga.
 - **Sem nomes:** o SVM com letras sobe muito; o NB fica quase igual. Os nomes das personagens de outras obras não ajudam numa obra nova, só fazem ruído.
 
 **Como se tiram os nomes** (`lista_nomes` e `tirar_nomes`, com expressões regulares como no T4 e no Colab):
@@ -80,10 +81,10 @@ A primeira versão (só maiúsculas a meio da frase) deixava escapar nomes; foi 
 
 | Modelo | Treino | Previsão (1000 excertos) | Memória no treino | Tamanho | Atributos |
 |---|---|---|---|---|---|
-| Naive Bayes (palavras e bigramas) | 11 s | 0,7 s | 154 MB | 16 MB | 155 602 |
-| SVM linear (letras) | 34 s | 2,7 s | 171 MB | 2 MB | 34 977 |
+| Naive Bayes (palavras e bigramas) | 7,1 s | 0,55 s | 161 MB | 16 MB | 155 602 |
+| SVM linear (letras) | 63 s | 7,6 s | 171 MB | 2 MB | 34 977 |
 
-O SVM é 3 vezes mais lento a treinar e 4 vezes a prever. Para 20 livros, os dois são baratos. Medido com `time.perf_counter`, `tracemalloc` e `pickle`. Os tempos dependem do computador.
+Medido no computador do Manuel a 04-11 (`reports/classificacao_passo5.txt`). No do David, os tempos foram NB 11 s e SVM 34 s a treinar, e 0,7 s e 2,7 s a prever: os tempos dependem do computador, mas o SVM é sempre várias vezes mais lento (3 a 9 vezes a treinar). A memória, o tamanho e os atributos não mudam. Para 20 livros, os dois são baratos. Medido com `time.perf_counter`, `tracemalloc` e `pickle`. Os 6 passos completos demoraram 30 minutos.
 
 ## Passo 6 · O que pesa em cada autor (explicabilidade, *Text Mining II*)
 
@@ -138,7 +139,7 @@ O código do teste foi experimentado só numa divisão falsa (5 obras de desenvo
 
 **Tirar os nomes melhorou. Não é estranho?** Não. Numa obra nova as personagens são outras, por isso os nomes do treino só fazem ruído.
 
-**Como sabem que o modelo apanha estilo?** Pelos pesos do passo 6: no SVM pesam pontuação, apóstrofos e grafia antiga, e não nomes nem assuntos. E normalizar a ortografia quase não muda nada.
+**Como sabem que o modelo apanha estilo?** Pelos pesos do passo 6: no SVM pesam pontuação, apóstrofos e grafia antiga, e não nomes nem assuntos. E normalizar a ortografia quase não muda nada. *(Resposta em discussão no grupo: apóstrofos e grafia antiga podem ser da edição e não do autor; ver o passo 4.)*
 
 **Como escolheram o modelo final?** O melhor F1-macro no desenvolvimento, fixado antes de abrir o teste e aprovado pelo grupo.
 
@@ -171,4 +172,4 @@ git push
 
 **Não corras `python classificacao.py teste`.**
 
-Linha para o registo de IA do Manuel: «03/11, classificação completa e teste preparado, Claude: código e folha de estudo; o grupo correu-o e confirmou os números; a explicabilidade mostrou que a 1.ª regra para tirar nomes falhava».
+Uso de IA nesta tarefa: registado no registo de IA do grupo (03-11 e 04-11).

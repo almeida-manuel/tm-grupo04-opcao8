@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Opção 8 (atribuição de autoria) — caracterização do corpus: rótulos, comprimento e lei de Zipf.
+
+Uso:
+    python caracterizacao.py   # lê data/processed/excerpts.jsonl -> reports/ e reports/figuras/
+
+As contagens (obras, excertos, palavras) descrevem os dois conjuntos, para mostrar a composição do teste.
+O que olha para as palavras (Zipf, formas mais frequentes, hapax) usa só o desenvolvimento: as decisões
+tiradas destes números (ex.: tamanho do vocabulário) não podem ter visto o teste.
+"""
+from __future__ import annotations
+
+import sys
+from collections import Counter
+
+import matplotlib
+
+matplotlib.use("Agg")  # grava as figuras sem abrir janelas
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+import corpus as c  # noqa: E402
+
+FIGURAS = c.REPORTS / "figuras"
+# duas primeiras cores de uma paleta validada para daltonismo; o texto fica sempre a preto ou cinzento
+AZUL, LARANJA, PRETO, CINZA, GRELHA = "#2a78d6", "#eb6834", "#0b0b0b", "#52514e", "#e4e3df"
+plt.rcParams.update({
+    "font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": CINZA,
+    "axes.labelcolor": PRETO, "xtick.color": CINZA, "ytick.color": CINZA, "legend.frameon": False,
+})
+
+
+# --------------------------------------------------------------------------- medidas
+def contar(textos) -> Counter:
+    """Frequência de cada forma (tokens de corpus.py: \\w+ em minúsculas)."""
+    return Counter(t for x in textos for t in c.tokens(x))
+
+
+def cobertura(cnt: Counter, k: int) -> float:
+    """Percentagem dos tokens ocupada pelas k formas mais frequentes (a cabeça da curva de Zipf)."""
+    return 100 * sum(f for _, f in cnt.most_common(k)) / sum(cnt.values())
+
+
+def hapax(cnt: Counter) -> int:
+    """Número de formas que aparecem uma só vez (a cauda longa)."""
+    return sum(f == 1 for f in cnt.values())
+
+
+def pt(x: float, casas: int = 1) -> str:
+    """Número com vírgula decimal, para as figuras do artigo."""
+    return f"{x:.{casas}f}".replace(".", ",")
+
+
+def distribuicao(df: pd.DataFrame) -> pd.DataFrame:
+    """Obras, excertos e palavras por autor e conjunto; pct_excertos é a fatia do autor dentro do conjunto."""
+    d = (df.groupby(["author", "split"], sort=False)
+           .agg(obras=("work_id", "nunique"), excertos=("excerpt_id", "size"),
+                palavras=("n_words", "sum"), mediana_palavras_excerto=("n_words", "median"))
+           .reset_index().rename(columns={"author": "autor", "split": "conjunto"}))
+    d["pct_excertos"] = (100 * d.excertos / d.groupby("conjunto").excertos.transform("sum")).round(1)
+    d = d.sort_values("conjunto", kind="stable")  # desenvolvimento e depois teste, com os autores pela ordem do yaml
+    return d[["autor", "conjunto", "obras", "excertos", "pct_excertos", "palavras", "mediana_palavras_excerto"]]
+
+
+# --------------------------------------------------------------------------- figuras
+def figura_distribuicao(d: pd.DataFrame) -> None:
+    t = d.pivot(index="autor", columns="conjunto", values="excertos").sort_values("desenvolvimento")
+    y, h = np.arange(len(t)), 0.38
+    fig, ax = plt.subplots(figsize=(4.8, 2.6))
+    for desvio, conjunto, cor in [(h / 2, "desenvolvimento", AZUL), (-h / 2, "teste", LARANJA)]:
+        barras = ax.barh(y + desvio, t[conjunto], height=h, color=cor, edgecolor="white", linewidth=1,
+                         label=conjunto.capitalize())
+        ax.bar_label(barras, padding=2, fontsize=8, color=CINZA)
+    ax.set_yticks(y, t.index)
+    ax.set_xlabel("Excertos")
+    ax.xaxis.grid(True, color=GRELHA, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(loc="lower right")
+    fig.tight_layout()
+    fig.savefig(FIGURAS / "distribuicao.png", dpi=200)
+    plt.close(fig)
+
+
+def figura_zipf(cnt: Counter, declive: float) -> None:
+    freqs = np.array(sorted(cnt.values(), reverse=True), dtype=float)
+    r = np.arange(1, len(freqs) + 1)
+    fig, ax = plt.subplots(figsize=(4.8, 3.2))
+    ax.loglog(r, freqs, color=AZUL, linewidth=2, label=f"Desenvolvimento (declive ajustado {pt(declive, 2)})")
+    ax.loglog(r, freqs[0] / r, color=CINZA, linewidth=1, linestyle="--", label="Zipf ideal: f(r) = f(1) / r")
+    seta = {"arrowstyle": "-", "color": CINZA, "linewidth": 0.8}
+    ax.annotate(f"{', '.join(w for w, _ in cnt.most_common(5))}...\n"  # cabeça: as formas mais frequentes
+                f"10 formas = {pt(cobertura(cnt, 10))}% dos tokens",
+                xy=(3, freqs[2]), xytext=(1.15, 150), fontsize=8, color=PRETO, arrowprops=seta)
+    n1 = hapax(cnt)  # cauda: o patamar de frequência 1 à direita
+    ax.annotate(f"{n1} formas com frequência 1\n({pt(100 * n1 / len(cnt))}% do vocabulário)",
+                xy=(np.sqrt((len(cnt) - n1 + 1) * len(cnt)), 1), xytext=(2, 3), fontsize=8, color=PRETO,
+                arrowprops=seta)
+    ax.set_xlabel("Posição no ranking (r)")
+    ax.set_ylabel("Frequência f(r)")
+    ax.grid(True, which="major", color=GRELHA, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper right", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(FIGURAS / "zipf.png", dpi=200)
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------- principal
+def main() -> int:
+    f = c.OUT / "excerpts.jsonl"
+    if not f.exists():
+        sys.exit("Falta data/processed/excerpts.jsonl: corram primeiro 'python corpus.py build'.")
+    df = pd.read_json(f, lines=True)
+    dev = df[df.split == "desenvolvimento"]
+    FIGURAS.mkdir(parents=True, exist_ok=True)
+
+    # 1) documentos e rótulos, nos dois conjuntos
+    d = distribuicao(df)
+    d.to_csv(c.REPORTS / "distribuicao.csv", index=False, lineterminator="\n")
+    figura_distribuicao(d)
+    obras = df.groupby("split").work_id.nunique()
+    dd = d[d.conjunto == "desenvolvimento"].sort_values("excertos", ascending=False)
+    maior, menor = dd.iloc[0], dd.iloc[-1]
+    p = maior.excertos / dd.excertos.sum()
+    # sempre a classe maioritária: precisão p e cobertura 1 nessa classe, F1 = 0 nas outras
+    f1_macro = 2 * p / (1 + p) / len(dd)
+    linhas = [
+        "Caracterização do corpus (gerado por caracterizacao.py)",
+        "",
+        "1) Documentos e rótulos (distribuicao.csv, figuras/distribuicao.png)",
+        f"Excertos: {len(df)} (desenvolvimento {len(dev)}, teste {len(df) - len(dev)}) em {df.work_id.nunique()} "
+        f"obras ({obras['desenvolvimento']} + {obras['teste']})",
+        f"Palavras por excerto: mínimo {df.n_words.min()}, mediana {df.n_words.median():.0f}, "
+        f"máximo {df.n_words.max()} (alvo 400)",
+        f"Desequilíbrio no desenvolvimento: {maior.autor} {maior.excertos} excertos ({maior.pct_excertos}%), "
+        f"{menor.autor} {menor.excertos} ({menor.pct_excertos}%); razão {maior.excertos / menor.excertos:.1f}",
+        f"Responder sempre '{maior.autor}' acerta {100 * p:.1f}% dos excertos de desenvolvimento, "
+        f"mas tem F1-macro {100 * f1_macro:.1f}%",
+        "",
+    ]
+
+    # 2) lei de Zipf, só no desenvolvimento, com e sem a ortografia da edição
+    cnt, cnt_norm = contar(dev.text), contar(dev.text_norm)
+    declive = c.zipf_slope(cnt)
+    linhas += [
+        "2) Lei de Zipf, só desenvolvimento (figuras/zipf.png; declive log-log nas 5000 formas mais frequentes)",
+        f"{'':<10}{'tokens':>10}{'vocabulário':>13}{'declive':>9}",
+        f"{'text':<10}{sum(cnt.values()):>10}{len(cnt):>13}{declive:>9.2f}",
+        f"{'text_norm':<10}{sum(cnt_norm.values()):>10}{len(cnt_norm):>13}{c.zipf_slope(cnt_norm):>9.2f}",
+        "Declive por autor (text): " + "; ".join(
+            f"{a} {c.zipf_slope(contar(g.text)):.2f}" for a, g in dev.groupby("author", sort=False)),
+        "",
+    ]
+    figura_zipf(cnt, declive)
+
+    # 3) cabeça e cauda: as palavras funcionais dominam o texto, as raras dominam o vocabulário
+    n1, n2 = hapax(cnt), sum(f <= 2 for f in cnt.values())
+    linhas += [
+        "3) Cabeça e cauda (text, desenvolvimento)",
+        "20 formas mais frequentes: " + ", ".join(w for w, _ in cnt.most_common(20)),
+        f"As 10 mais frequentes ocupam {cobertura(cnt, 10):.1f}% dos tokens; as 100 mais frequentes "
+        f"({100 * 100 / len(cnt):.1f}% do vocabulário) ocupam {cobertura(cnt, 100):.1f}%",
+        f"Frequência 1 (hapax): {n1} formas, {100 * n1 / len(cnt):.1f}% do vocabulário e "
+        f"{100 * n1 / sum(cnt.values()):.1f}% dos tokens",
+        f"Frequência <= 2: {n2} formas, {100 * n2 / len(cnt):.1f}% do vocabulário",
+    ]
+
+    texto = "\n".join(linhas) + "\n"
+    (c.REPORTS / "caracterizacao.txt").write_text(texto, encoding="utf-8", newline="\n")
+    print(texto + f"\nEscrito em {c.REPORTS}/ (caracterizacao.txt, distribuicao.csv, figuras/).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

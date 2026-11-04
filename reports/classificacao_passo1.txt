@@ -1,0 +1,46 @@
+scikit-learn 1.9.1 | pandas 3.0.6
+Excertos de desenvolvimento: 2829 de 15 obras
+
+Baseline (autor mais frequente), por obra    exatidão = 0.441   F1-macro = 0.122
+TF-IDF + reg. logística, por obra            exatidão = 0.493   F1-macro = 0.261
+TF-IDF + reg. logística com pesos, por obra  exatidão = 0.650   F1-macro = 0.592
+TF-IDF + reg. logística com pesos, aleatória exatidão = 0.989   F1-macro = 0.988
+
+Por autor (TF-IDF + regressão logística com pesos, por obra):
+              precision    recall  f1-score   support
+
+      camilo      0.398     0.373     0.385       362
+       dinis      0.698     0.542     0.610       679
+         eca      0.786     0.776     0.781      1248
+      fialho      0.417     0.738     0.533       279
+   herculano      0.684     0.621     0.651       261
+
+    accuracy                          0.650      2829
+   macro avg      0.597     0.610     0.592      2829
+weighted avg      0.669     0.650     0.653      2829
+
+Matriz de confusão (linhas = autor verdadeiro, colunas = autor previsto):
+           camilo  dinis  eca  fialho  herculano
+camilo        135     69   99      35         24
+dinis         121    368   81      74         35
+eca            58     64  968     143         15
+fialho          2      8   62     206          1
+herculano      23     18   22      36        162
+
+Exatidão em cada obra deixada de fora:
+author_key  work_title                  
+camilo      A Brazileira de Prazins         0.085
+            Amor de Perdição                0.455
+            O Bem e o Mal                   0.608
+dinis       A Morgadinha dos Cannaviaes     0.420
+            Os Fidalgos da Casa Mourisca    0.668
+eca         A Cidade e as Serras            0.876
+            A Illustre Casa de Ramires      0.855
+            A Relíquia                      0.756
+            O Crime do Padre Amaro          0.764
+            O Mandarim                      0.848
+            O Primo Bazilio                 0.661
+fialho      A Cidade do Vicio               0.782
+            Aves Migradoras                 0.683
+herculano   Eurico, o Presbytero            0.959
+            Lendas e Narrativas II          0.319
