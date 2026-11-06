@@ -4,6 +4,10 @@
 #   Escolhida por sorteio (random.Random(20261031), uma obra por autor, pela ordem desta lista),
 #   antes de qualquer modelo. Só se altera antes de haver resultados, e a alteração fica no git.
 # kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
+# published: ano da 1.ª publicação em livro (confirmado pelo grupo a 06-11-2026).
+# edition / edition_year: edição transcrita no ebook, lida na folha de rosto ou no cólofon
+#   (null = o ebook não indica o ano). Fontes e dúvidas em docs/fontes_dados.md.
+#   Os três campos são informativos: o corpus.py não os usa.
 # start_marker / end_marker (opcionais): expressões regulares com a primeira e a última frase da obra,
 #   para cortar capas, índices e notas. Ambas ficam dentro da obra e cada uma tem de aparecer uma só vez
 #   no ebook. Copiar o texto de data/raw/<id>.txt: os travessões variam entre -- e —.
@@ -20,43 +24,43 @@ authors:
   - name: Eça de Queirós
     key: eca
     works:
-      - {id: 42942, title: "O Primo Bazilio", kind: novel, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'E\s+foram\s+tomar\s+Xerez\s+á\s+_?Taverna\s+Ingleza_?\.'}
-      - {id: 31971, title: "O Crime do Padre Amaro", kind: novel, start_marker: 'Foi\s+no\s+domingo\s+de\s+Paschoa\s+que\s+se\s+soube\s+em\s+Leiria', end_marker: 'patria\s+para\s+sempre\s+passada,\s+memoria\s+quasi\s+perdida!'}
-      - {id: 40409, title: "Os Maias", kind: novel, test: true, start_marker: 'A\s+casa\s+que\s+os\s+Maias\s+vieram\s+habitar\s+em\s+Lisboa', end_marker: 'sob\s+a\s+primeira\s+claridade\s+do\s+luar\s+que\s+subia\.'}
+      - {id: 42942, title: "O Primo Bazilio", kind: novel, published: 1878, edition: "2.ª ed., revista; Porto: Chardron", edition_year: 1878, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'E\s+foram\s+tomar\s+Xerez\s+á\s+_?Taverna\s+Ingleza_?\.'}
+      - {id: 31971, title: "O Crime do Padre Amaro", kind: novel, published: 1875, edition: "3.ª ed., inteiramente refundida; Porto: Chardron", edition_year: 1889, start_marker: 'Foi\s+no\s+domingo\s+de\s+Paschoa\s+que\s+se\s+soube\s+em\s+Leiria', end_marker: 'patria\s+para\s+sempre\s+passada,\s+memoria\s+quasi\s+perdida!'}
+      - {id: 40409, title: "Os Maias", kind: novel, published: 1888, edition: "Porto: Chardron", edition_year: 1888, test: true, start_marker: 'A\s+casa\s+que\s+os\s+Maias\s+vieram\s+habitar\s+em\s+Lisboa', end_marker: 'sob\s+a\s+primeira\s+claridade\s+do\s+luar\s+que\s+subia\.'}
       #confirmar a remoção dos volumes 1 e 2 de "Os Maias"
-      - {id: 17515, title: "A Relíquia", kind: novel, start_marker: 'Decidi\s+compôr,\s+nos\s+vagares\s+d''este\s+verão,', end_marker: 'através\s+da\s+universal\s+illusão,\s+Sciencias\s+e\s+Religiões.'}
+      - {id: 17515, title: "A Relíquia", kind: novel, published: 1887, edition: "Porto: Typ. de A. J. da Silva Teixeira (cólofon)", edition_year: 1887, start_marker: 'Decidi\s+compôr,\s+nos\s+vagares\s+d''este\s+verão,', end_marker: 'através\s+da\s+universal\s+illusão,\s+Sciencias\s+e\s+Religiões.'}
       #confirmar capitulo e ***
-      - {id: 23145, title: "A Illustre Casa de Ramires", kind: novel, start_marker: 'Desde\s+as\s+quatro\s+horas\s+da\s+tarde,\s+no\s+calor\s+e\s+silencio\s+do\s+domingo', end_marker: 'tão\s+cheia\s+de\s+graça\s+amoravel,\s+que\s+sempre\s+bemdita\s+fosse\s+entre\s+as\s+terras.'}
-      - {id: 18220, title: "A Cidade e as Serras", kind: novel, start_marker: 'O\s+meu\s+amigo\s+Jacintho\s+nasceu\s+n''um\s+palacio,', end_marker: 'para\s+o\s+Castello\s+da\s+Gran-Ventura!'}
-      - {id: 16384, title: "O Mandarim", kind: novel, start_marker: 'Eu\s+chamo-me\s+Theodoro', end_marker: 'meu\s+semelhante\s+e\s+meu\s+irmão!'}
+      - {id: 23145, title: "A Illustre Casa de Ramires", kind: novel, published: 1900, edition: "Porto: Livraria Chardron, de Lello & Irmão", edition_year: 1900, start_marker: 'Desde\s+as\s+quatro\s+horas\s+da\s+tarde,\s+no\s+calor\s+e\s+silencio\s+do\s+domingo', end_marker: 'tão\s+cheia\s+de\s+graça\s+amoravel,\s+que\s+sempre\s+bemdita\s+fosse\s+entre\s+as\s+terras.'}
+      - {id: 18220, title: "A Cidade e as Serras", kind: novel, published: 1901, edition: "Porto: Livraria Chardron, de Lello & Irmão", edition_year: 1901, start_marker: 'O\s+meu\s+amigo\s+Jacintho\s+nasceu\s+n''um\s+palacio,', end_marker: 'para\s+o\s+Castello\s+da\s+Gran-Ventura!'}
+      - {id: 16384, title: "O Mandarim", kind: novel, published: 1880, edition: "Porto e Braga: Chardron", edition_year: 1880, start_marker: 'Eu\s+chamo-me\s+Theodoro', end_marker: 'meu\s+semelhante\s+e\s+meu\s+irmão!'}
       #confirmar capitulos I II III
 
   - name: Camilo Castelo Branco
     key: camilo
     works:
-      - {id: 16425, title: "Amor de Perdição", kind: novel, start_marker: 'Domingos\s+José\s+Correia\s+Botelho\s+de\s+Mesquita\s+e\s+Menezes,\s+fidalgo\s+de\s+linhagem,', end_marker: 'Eram,\s+como\s+sabem,\s+a\s+correspondencia\s+de\s+Thereza\s+e\s+Simão.'}
-      - {id: 17927, title: "A Queda d'um Anjo", kind: novel, test: true, start_marker: 'Calisto\s+Eloy\s+de\s+Silos\s+e\s+Benevides\s+de\s+Barbuda,\s+morgado', end_marker: 'mais\s+vantajoso\s+que\s+o\s+do\s+anno\s+passado.'}
-      - {id: 68905, title: "A Brazileira de Prazins", kind: novel, start_marker: 'Martha\s+era\s+filha\s+de\s+um\s+lavrador\s+mediano', end_marker: 'que\s+os\s+egoistas\s+e\s+os\s+papagaios\s+viviam\s+cento\s+e\s+cincoenta\s+annos.'}
-      - {id: 62624, title: "O Bem e o Mal", kind: novel, start_marker: 'Apresento\s+o\s+sr\.\s+Ladislau\s+Tiberio', end_marker: 'As\s+demazias\s+da\s+dignidade\s+são\s+uma\s+impertinencia.'}
+      - {id: 16425, title: "Amor de Perdição", kind: novel, published: 1862, edition: "Porto: N. Moré", edition_year: 1862, start_marker: 'Domingos\s+José\s+Correia\s+Botelho\s+de\s+Mesquita\s+e\s+Menezes,\s+fidalgo\s+de\s+linhagem,', end_marker: 'Eram,\s+como\s+sabem,\s+a\s+correspondencia\s+de\s+Thereza\s+e\s+Simão.'}
+      - {id: 17927, title: "A Queda d'um Anjo", kind: novel, published: 1866, edition: "Lisboa: Livraria de Campos Junior", edition_year: 1866, test: true, start_marker: 'Calisto\s+Eloy\s+de\s+Silos\s+e\s+Benevides\s+de\s+Barbuda,\s+morgado', end_marker: 'mais\s+vantajoso\s+que\s+o\s+do\s+anno\s+passado.'}
+      - {id: 68905, title: "A Brazileira de Prazins", kind: novel, published: 1882, edition: "conforme a 1.ª, revista pelo autor; Porto: Livraria Lello (Colecção Lusitânia)", edition_year: null, start_marker: 'Martha\s+era\s+filha\s+de\s+um\s+lavrador\s+mediano', end_marker: 'que\s+os\s+egoistas\s+e\s+os\s+papagaios\s+viviam\s+cento\s+e\s+cincoenta\s+annos.'}
+      - {id: 62624, title: "O Bem e o Mal", kind: novel, published: 1863, edition: "6.ª ed.; Lisboa: Parceria António Maria Pereira", edition_year: 1910, start_marker: 'Apresento\s+o\s+sr\.\s+Ladislau\s+Tiberio', end_marker: 'As\s+demazias\s+da\s+dignidade\s+são\s+uma\s+impertinencia.'}
 
   - name: Júlio Dinis
     key: dinis
     works:
-      - {id: 29120, title: "A Morgadinha dos Cannaviaes", kind: novel, start_marker: 'Ao\s+cair\s+de\s+uma\s+tarde\s+de\s+dezembro', end_marker: 'conhecida\s+pelo\s+nome\s+de\s+«Morgadinha\s+dos\s+Cannaviaes».'}
-      - {id: 16428, title: "Os Fidalgos da Casa Mourisca", kind: novel, start_marker: 'A\s+tradição\s+popular\s+em\s+Portugal', end_marker: 'encerrasse\s+um\s+fermento\s+de\s+felicidade.'}
-      - {id: 16443, title: "Uma Família Ingleza", kind: novel, test: true, start_marker: 'Entre\s+os\s+subditos\s+da\s+rainha\s+Victoria', end_marker: 'palavras\s+inintelligiveis,\s+saiu\s+para\s+não\s+voltar.'}
+      - {id: 29120, title: "A Morgadinha dos Cannaviaes", kind: novel, published: 1868, edition: "17.ª ed.; Lisboa: J. Rodrigues & C.ª", edition_year: 1920, start_marker: 'Ao\s+cair\s+de\s+uma\s+tarde\s+de\s+dezembro', end_marker: 'conhecida\s+pelo\s+nome\s+de\s+«Morgadinha\s+dos\s+Cannaviaes».'}
+      - {id: 16428, title: "Os Fidalgos da Casa Mourisca", kind: novel, published: 1871, edition: "Porto: Typographia do Jornal do Porto", edition_year: 1871, start_marker: 'A\s+tradição\s+popular\s+em\s+Portugal', end_marker: 'encerrasse\s+um\s+fermento\s+de\s+felicidade.'}
+      - {id: 16443, title: "Uma Família Ingleza", kind: novel, published: 1868, edition: "3.ª ed.; Porto: A. R. da Cruz Coutinho", edition_year: 1875, test: true, start_marker: 'Entre\s+os\s+subditos\s+da\s+rainha\s+Victoria', end_marker: 'palavras\s+inintelligiveis,\s+saiu\s+para\s+não\s+voltar.'}
 
   - name: Alexandre Herculano
     key: herculano
     works:
-      - {id: 45966, title: "Eurico, o Presbytero", kind: novel, start_marker: 'A\s+raça\s+dos\s+wisigodos\s+conquistadora', end_marker: 'sangue\s+a\s+dourada\s+vermelhidão\s+da\s+aurora.'}
-      - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, test: true, start_marker: 'O\s+guadamellato\s+é\s+uma\s+ribeira', end_marker: '"Olhem\s+que\s+foi\s+forte\s+perda!"'}
-      - {id: 17005, title: "Lendas e Narrativas II", kind: collection, start_marker: 'Vós\s+os\s+que\s+não\s+crêdes\s+em\s+bruxas', end_marker: 'poucas\s+horas\s+aportámos\s+a\s+Granville.'}
+      - {id: 45966, title: "Eurico, o Presbytero", kind: novel, published: 1844, edition: "5.ª ed.; Lisboa: Imprensa Nacional", edition_year: 1864, start_marker: 'A\s+raça\s+dos\s+wisigodos\s+conquistadora', end_marker: 'sangue\s+a\s+dourada\s+vermelhidão\s+da\s+aurora.'}
+      - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, published: 1851, edition: "2.ª ed. (nota do transcritor)", edition_year: 1858, test: true, start_marker: 'O\s+guadamellato\s+é\s+uma\s+ribeira', end_marker: '"Olhem\s+que\s+foi\s+forte\s+perda!"'}
+      - {id: 17005, title: "Lendas e Narrativas II", kind: collection, published: 1851, edition: "o ebook não indica", edition_year: null, start_marker: 'Vós\s+os\s+que\s+não\s+crêdes\s+em\s+bruxas', end_marker: 'poucas\s+horas\s+aportámos\s+a\s+Granville.'}
 
   - name: Fialho de Almeida
     key: fialho 
     works:
-      - {id: 70819, title: "Contos", kind: collection, test: true, start_marker: 'A\s+taberna\s+do\s+_?Pescada_?\s+ficava\s+mesmo', end_marker: 'verdugo\s+que\s+se\s+chama:\s+o\s+Pensamento.'}
-      - {id: 63080, title: "A Cidade do Vicio", kind: collection, start_marker: 'Insupportavel,\s+em\s+Lisboa', end_marker: 'É\s+preciso\s+estar\s+lá\s+d’aqui\s+a\s+uma\s+hora...'}
-      - {id: 22622, title: "Aves Migradoras", kind: collection, start_marker: '--Mas\s+tu\s+és\s+minha\s+amiga', end_marker: 'n''um\s+lago\s+cerulo\s+de\s+promessas\s+d''amor.'}   # contos (Fiction / Short stories) 
+      - {id: 70819, title: "Contos", kind: collection, published: 1881, edition: "Porto e Braga: Chardron", edition_year: 1881, test: true, start_marker: 'A\s+taberna\s+do\s+_?Pescada_?\s+ficava\s+mesmo', end_marker: 'verdugo\s+que\s+se\s+chama:\s+o\s+Pensamento.'}
+      - {id: 63080, title: "A Cidade do Vicio", kind: collection, published: 1882, edition: "Porto: Ernesto Chardron", edition_year: 1882, start_marker: 'Insupportavel,\s+em\s+Lisboa', end_marker: 'É\s+preciso\s+estar\s+lá\s+d’aqui\s+a\s+uma\s+hora...'}
+      - {id: 22622, title: "Aves Migradoras", kind: collection, published: 1921, edition: "4.º milhar; Lisboa: Livraria Clássica Editora", edition_year: 1922, start_marker: '--Mas\s+tu\s+és\s+minha\s+amiga', end_marker: 'n''um\s+lago\s+cerulo\s+de\s+promessas\s+d''amor.'}   # contos (Fiction / Short stories) 
  
