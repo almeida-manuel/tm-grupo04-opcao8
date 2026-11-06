@@ -17,3 +17,9 @@ Declive por autor (text): Eça de Queirós -1.02; Camilo Castelo Branco -1.07; J
 As 10 mais frequentes ocupam 23.2% dos tokens; as 100 mais frequentes (0.2% do vocabulário) ocupam 47.8%
 Frequência 1 (hapax): 26942 formas, 42.7% do vocabulário e 2.2% dos tokens
 Frequência <= 2: 36507 formas, 57.9% do vocabulário
+
+4) Obras, período e ortografia (tabela_obras.csv, tabela_obras.tex)
+1.ª publicação: de 1844 a 1921; edições transcritas: de 1858 a 1922 (2 sem ano no ebook)
+Edições posteriores à reforma ortográfica de 1911: A Morgadinha dos Cannaviaes (1920), Aves Migradoras (1922)
+Formas antigas por mil palavras, por obra: de 44.2 a 69.1 em text; de 0.6 a 1.9 em text_norm
+Obras por tipo: Eça de Queirós (romance 7); Camilo Castelo Branco (romance 4); Júlio Dinis (romance 3); Alexandre Herculano (contos 2, romance 1); Fialho de Almeida (contos 3)

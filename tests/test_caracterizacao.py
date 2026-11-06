@@ -33,5 +33,19 @@ def test_distribuicao_por_autor_e_conjunto():
     assert list(car.distribuicao(df).conjunto) == ["desenvolvimento", "desenvolvimento", "teste"]
 
 
+def test_tabela_obras_usa_o_yaml_e_marca_o_teste():
+    cfg = {"authors": [{"name": "Eça", "works": [
+        {"id": 1, "title": "Os Maias", "kind": "novel", "test": True, "published": 1888, "edition_year": 1888},
+        {"id": 2, "title": "Lendas", "kind": "collection", "published": 1851, "edition_year": None}]}]}
+    df = pd.DataFrame({"work_id": [1, 1, 2], "n_words": [400, 410, 420],
+                       "text": ["elle disse", "a sciencia", "o rei"], "text_norm": ["ele disse", "a ciencia", "o rei"]})
+    t = car.tabela_obras(df, cfg)
+    assert list(t.excertos) == [2, 1] and list(t.tipo) == ["romance", "contos"]
+    assert t.loc[0, "antigas_por_mil"] > 0 and t.loc[0, "antigas_por_mil_norm"] == 0
+    tex = car.latex_obras(t)
+    assert r"Os Maias$^\dagger$" in tex and "Lendas &" in tex  # só a obra de teste leva †
+    assert "& s.d. &" in tex and "Total (2 obras) & & & & 3 &" in tex
+
+
 def test_pt_usa_virgula_decimal():
     assert car.pt(-1.024, 2) == "-1,02"

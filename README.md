@@ -43,9 +43,18 @@ O que acontece:
 - `reports/figuras/zipf.png` — frequência pela posição no ranking, em escala log-log, com a reta ideal 1/r;
 - `reports/caracterizacao.txt` — resumo: comprimento dos excertos, desequilíbrio, declive de Zipf em `text` e
   `text_norm` (global e por autor), formas mais frequentes, cabeça (fatia dos tokens nas formas mais frequentes) e
-  cauda (hapax).
+  cauda (hapax), período das edições e grafia antiga por obra;
+- `reports/tabela_obras.csv` e `reports/tabela_obras.tex` — uma linha por obra: tipo, 1.ª publicação, ano da edição
+  transcrita, excertos e formas da grafia antiga por mil palavras. O `.tex` entra diretamente no artigo.
 
 As contagens usam os dois conjuntos; o que olha para as palavras (Zipf, cabeça e cauda) usa só o desenvolvimento.
+As datas vêm dos campos `published`, `edition` e `edition_year` do `corpus.yaml` (informativos: o `corpus.py` não os
+usa). As fontes e as dúvidas por confirmar estão em `docs/fontes_dados.md`.
+
+## Artigo
+
+O artigo (LaTeX, modelo LNCS da Springer) está em `artigo/`: ver `artigo/LEIA-ME.md` para compilar. As tabelas e
+figuras são lidas de `reports/`, por isso basta correr outra vez os scripts para as atualizar.
 
 ## O que o grupo tem de fazer depois da primeira execução
 

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Opção 8 (atribuição de autoria) — caracterização do corpus: rótulos, comprimento e lei de Zipf.
+"""Opção 8 (atribuição de autoria) — caracterização do corpus: rótulos, comprimento, lei de Zipf e obras.
 
 Uso:
-    python caracterizacao.py   # lê data/processed/excerpts.jsonl -> reports/ e reports/figuras/
+    python caracterizacao.py   # lê data/processed/excerpts.jsonl e corpus.yaml -> reports/ e reports/figuras/
 
+A tabela das obras (reports/tabela_obras.tex) entra diretamente no artigo, com \\input.
 As contagens (obras, excertos, palavras) descrevem os dois conjuntos, para mostrar a composição do teste.
 O que olha para as palavras (Zipf, formas mais frequentes, hapax) usa só o desenvolvimento: as decisões
 tiradas destes números (ex.: tamanho do vocabulário) não podem ter visto o teste.
@@ -61,6 +62,41 @@ def distribuicao(df: pd.DataFrame) -> pd.DataFrame:
     d["pct_excertos"] = (100 * d.excertos / d.groupby("conjunto").excertos.transform("sum")).round(1)
     d = d.sort_values("conjunto", kind="stable")  # desenvolvimento e depois teste, com os autores pela ordem do yaml
     return d[["autor", "conjunto", "obras", "excertos", "pct_excertos", "palavras", "mediana_palavras_excerto"]]
+
+
+TIPOS = {"novel": "romance", "collection": "contos"}
+
+
+def tabela_obras(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Uma linha por obra: tipo e datas (do corpus.yaml), excertos e formas antigas por mil palavras."""
+    linhas = []
+    for a, w in c.iter_works(cfg):
+        sub = df[df.work_id == w["id"]]
+        linhas.append({
+            "autor": a["name"], "obra": w["title"], "tipo": TIPOS.get(w.get("kind"), "?"),
+            "conjunto": "teste" if w.get("test") else "desenvolvimento",
+            "publicacao": w.get("published"), "edicao": w.get("edition_year"),
+            "excertos": len(sub), "palavras": int(sub.n_words.sum()),
+            "antigas_por_mil": round(c.archaic_rate(" ".join(sub.text)), 1),
+            "antigas_por_mil_norm": round(c.archaic_rate(" ".join(sub.text_norm)), 1),
+        })
+    return pd.DataFrame(linhas).astype({"publicacao": "Int64", "edicao": "Int64"})  # Int64 aceita anos em falta
+
+
+def latex_obras(t: pd.DataFrame) -> str:
+    """A tabela das obras em LaTeX (booktabs), agrupada por autor; † marca as obras de teste."""
+    linhas = [r"\begin{tabular}{llrrrr}", r"\toprule",
+              r"Obra & Tipo & 1.ª publ. & Edição & Excertos & Grafia antiga (\textperthousand) \\", r"\midrule"]
+    for autor, g in t.groupby("autor", sort=False):
+        linhas.append(rf"\multicolumn{{6}}{{l}}{{\textit{{{autor}}}}} \\")
+        for r in g.itertuples():
+            teste = r"$^\dagger$" if r.conjunto == "teste" else ""
+            edicao = "s.d." if pd.isna(r.edicao) else str(r.edicao)
+            linhas.append(rf"\quad {r.obra}{teste} & {r.tipo} & {r.publicacao} & {edicao} & {r.excertos} & "
+                          rf"{pt(r.antigas_por_mil)} \\")
+    linhas += [r"\midrule", rf"Total ({len(t)} obras) & & & & {t.excertos.sum()} & \\", r"\bottomrule",
+               r"\end{tabular}"]
+    return "\n".join(linhas) + "\n"
 
 
 # --------------------------------------------------------------------------- figuras
@@ -164,11 +200,30 @@ def main() -> int:
         f"Frequência 1 (hapax): {n1} formas, {100 * n1 / len(cnt):.1f}% do vocabulário e "
         f"{100 * n1 / sum(cnt.values()):.1f}% dos tokens",
         f"Frequência <= 2: {n2} formas, {100 * n2 / len(cnt):.1f}% do vocabulário",
+        "",
+    ]
+
+    # 4) obras, período e ortografia das edições (datas do corpus.yaml; fontes em docs/fontes_dados.md)
+    t = tabela_obras(df, c.load_config())
+    t.to_csv(c.REPORTS / "tabela_obras.csv", index=False, lineterminator="\n")
+    (c.REPORTS / "tabela_obras.tex").write_text(latex_obras(t), encoding="utf-8", newline="\n")
+    ed = t.dropna(subset=["edicao"])
+    depois_1911 = ed[ed.edicao > 1911]
+    linhas += [
+        "4) Obras, período e ortografia (tabela_obras.csv, tabela_obras.tex)",
+        f"1.ª publicação: de {t.publicacao.min()} a {t.publicacao.max()}; edições transcritas: de "
+        f"{ed.edicao.min()} a {ed.edicao.max()} ({t.edicao.isna().sum()} sem ano no ebook)",
+        "Edições posteriores à reforma ortográfica de 1911: "
+        + ", ".join(f"{r.obra} ({r.edicao})" for r in depois_1911.itertuples()),
+        f"Formas antigas por mil palavras, por obra: de {t.antigas_por_mil.min()} a {t.antigas_por_mil.max()} em text; "
+        f"de {t.antigas_por_mil_norm.min()} a {t.antigas_por_mil_norm.max()} em text_norm",
+        "Obras por tipo: " + "; ".join(f"{a} ({', '.join(f'{k} {n}' for k, n in g.tipo.value_counts().items())})"
+                                       for a, g in t.groupby("autor", sort=False)),
     ]
 
     texto = "\n".join(linhas) + "\n"
     (c.REPORTS / "caracterizacao.txt").write_text(texto, encoding="utf-8", newline="\n")
-    print(texto + f"\nEscrito em {c.REPORTS}/ (caracterizacao.txt, distribuicao.csv, figuras/).")
+    print(texto + f"\nEscrito em {c.REPORTS}/ (caracterizacao.txt, distribuicao.csv, tabela_obras.*, figuras/).")
     return 0
 
 

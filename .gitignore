@@ -9,3 +9,14 @@ __pycache__/
 # Notas de trabalho locais (não fazem parte da entrega)
 CLAUDE.md
 docs/registo_uso_ia.md
+
+# LaTeX: ficheiros gerados ao compilar o artigo (o PDF da entrega compila-se a partir de artigo/)
+artigo/*.aux
+artigo/*.log
+artigo/*.out
+artigo/*.bbl
+artigo/*.blg
+artigo/*.fls
+artigo/*.fdb_latexmk
+artigo/*.synctex.gz
+artigo/artigo.pdf

@@ -1,0 +1,21 @@
+autor,obra,tipo,conjunto,publicacao,edicao,excertos,palavras,antigas_por_mil,antigas_por_mil_norm
+Eça de Queirós,O Primo Bazilio,romance,desenvolvimento,1878,1878,274,115017,55.6,1.8
+Eça de Queirós,O Crime do Padre Amaro,romance,desenvolvimento,1875,1889,326,137492,60.0,1.8
+Eça de Queirós,Os Maias,romance,teste,1888,1888,500,211753,64.2,1.2
+Eça de Queirós,A Relíquia,romance,desenvolvimento,1887,1887,193,81795,57.3,1.0
+Eça de Queirós,A Illustre Casa de Ramires,romance,desenvolvimento,1900,1900,248,104043,55.2,0.9
+Eça de Queirós,A Cidade e as Serras,romance,desenvolvimento,1901,1901,161,67650,69.1,0.7
+Eça de Queirós,O Mandarim,romance,desenvolvimento,1880,1880,46,19266,61.4,1.3
+Camilo Castelo Branco,Amor de Perdição,romance,desenvolvimento,1862,1862,112,46848,55.9,1.6
+Camilo Castelo Branco,A Queda d'um Anjo,romance,teste,1866,1866,115,48959,53.4,1.4
+Camilo Castelo Branco,A Brazileira de Prazins,romance,desenvolvimento,1882,,130,54761,50.4,1.6
+Camilo Castelo Branco,O Bem e o Mal,romance,desenvolvimento,1863,1910,120,50437,46.3,1.5
+Júlio Dinis,A Morgadinha dos Cannaviaes,romance,desenvolvimento,1868,1920,345,145303,50.2,1.3
+Júlio Dinis,Os Fidalgos da Casa Mourisca,romance,desenvolvimento,1871,1871,334,140088,57.3,1.3
+Júlio Dinis,Uma Família Ingleza,romance,teste,1868,1875,282,118366,63.8,0.8
+Alexandre Herculano,"Eurico, o Presbytero",romance,desenvolvimento,1844,1864,123,51890,51.0,0.7
+Alexandre Herculano,Lendas e Narrativas I,contos,teste,1851,1858,129,54300,47.5,0.6
+Alexandre Herculano,Lendas e Narrativas II,contos,desenvolvimento,1851,,138,58014,44.2,0.9
+Fialho de Almeida,Contos,contos,teste,1881,1881,181,75861,50.8,1.1
+Fialho de Almeida,A Cidade do Vicio,contos,desenvolvimento,1882,1882,156,65770,59.0,0.9
+Fialho de Almeida,Aves Migradoras,contos,desenvolvimento,1921,1922,123,52196,64.4,1.9

@@ -1,0 +1,74 @@
+% Artigo do Grupo 04, Opção 8 (atribuição de autoria literária). Modelo LNCS da Springer (ver LEIA-ME.md).
+% Regras do enunciado: até 25 páginas sem referências; não alterar margens, tipos de letra nem espaçamentos.
+% As tabelas e figuras vêm de ../reports/, gerados pelos scripts: não as copiar à mão para aqui.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{color}
+\renewcommand\UrlFont{\color{blue}\rmfamily}  % estilo dos endereços pedido pela Springer
+\graphicspath{{../reports/figuras/}}
+
+\begin{document}
+\renewcommand{\abstractname}{Resumo.}
+\renewcommand{\keywordname}{{\bfseries Palavras-chave:}}
+
+\title{Atribuição de autoria em prosa portuguesa oitocentista}  % A FAZER: título final
+\titlerunning{Atribuição de autoria em prosa oitocentista}
+\author{Grupo 04}  % A FAZER: nomes dos elementos, separados por \and
+\authorrunning{Grupo 04}
+\institute{Universidade do Minho, Braga, Portugal}
+\maketitle
+
+\begin{abstract}
+% A FAZER: 150 a 250 palavras.
+\keywords{atribuição de autoria \and estilometria \and português \and text mining}  % A FAZER: 3 a 5
+\end{abstract}
+
+\section{Introdução}
+% A FAZER: o problema da organização do cenário (uma biblioteca que quer apoiar a identificação de textos de
+% autoria incerta), a pergunta de investigação, como se saberá se foi respondida, e as contribuições.
+
+\section{Trabalho relacionado}
+% A FAZER: pelo menos 8 referências científicas, comentadas criticamente e não apenas enumeradas.
+
+\input{seccoes/dados}
+
+\section{Metodologia}\label{sec:metodologia}
+% A FAZER: pré-processamento (com o efeito no vocabulário), representações (TF-IDF e alternativa),
+% modelos e extração de informação, com as decisões tomadas e as alternativas postas de lado.
+
+\section{Configuração experimental}
+% A FAZER: divisão por obra, validação cruzada, baseline, métricas e hiperparâmetros.
+
+\section{Resultados}
+% A FAZER: tarefa supervisionada face à baseline, ablação, tarefa não supervisionada e extração de
+% informação, em tabelas e gráficos com a incerteza das medições.
+
+\section{Discussão}
+% A FAZER: análise de pelo menos 30 falhas por categorias, resposta à pergunta da organização com pelo menos
+% três conclusões acionáveis, e custo computacional.
+
+\section{Considerações éticas e limitações}
+% A FAZER: RGPD, enviesamentos do corpus e dos modelos, riscos de utilização indevida e nível de risco segundo
+% o Regulamento (UE) 2024/1689.
+
+\section{Conclusões e trabalho futuro}
+% A FAZER
+
+% Referências no estilo numérico da Springer, todas verificadas. Ativar quando houver \cite no texto:
+% \bibliographystyle{splncs04}
+% \bibliography{referencias}
+
+\appendix
+\section{Avaliação pelos pares}
+% A FAZER: delta de cada elemento (número de estudante, nome, DELTA); a soma dos deltas tem de ser 0.
+
+\section{Declaração de utilização de assistentes de IA}
+% A FAZER: ferramentas, para quê, e um caso concreto em que o assistente errou e como o grupo deu por isso
+% (base: o registo de uso de IA do grupo).
+
+\end{document}
