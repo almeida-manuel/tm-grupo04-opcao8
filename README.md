@@ -51,6 +51,20 @@ As contagens usam os dois conjuntos; o que olha para as palavras (Zipf, cabeça 
 As datas vêm dos campos `published`, `edition` e `edition_year` do `corpus.yaml` (informativos: o `corpus.py` não os
 usa). As fontes e as dúvidas por confirmar estão em `docs/fontes_dados.md`.
 
+## Pré-processamento
+
+`python preprocessamento.py` (ou `make preprocessamento`), depois de `build`. Não muda o corpus nem os modelos:
+mede, só no desenvolvimento, o que cada decisão faz ao vocabulário (tokenização, minúsculas, acentos, normalização
+ortográfica, stopwords, stemming) e dá exemplos. Escreve:
+
+- `reports/preprocessamento.txt` — vocabulário por passo, origem do token `d`, contrações e hífenes, junções feitas
+  pelos acentos e pela normalização, stopwords que a grafia antiga esconde, palavras funcionais e pontuação por autor;
+- `reports/tabela_vocabulario.csv` e `reports/tabela_vocabulario.tex` — formas e tokens de cada passo em `text` e
+  `text_norm`; o `.tex` entra no artigo.
+
+A lista de stopwords do português e o stemmer RSLP são os do NLTK. Na primeira execução, os dados do NLTK são
+descarregados para `data/nltk_data/`.
+
 ## Artigo
 
 O artigo (LaTeX, modelo LNCS da Springer) está em `artigo/`: ver `artigo/LEIA-ME.md` para compilar. As tabelas e
@@ -86,8 +100,8 @@ atualizar os ebooks: se `reports/` mudar depois de uma nova descarga, ver o que 
 
 ## Testes
 
-`pytest -q` (limpeza, normalização, segmentação, configuração e medidas da caracterização; usam texto sintético,
-não precisam de rede).
+`pytest -q` (limpeza, normalização, segmentação, configuração, medidas da caracterização e do pré-processamento;
+usam texto sintético, não precisam de rede).
 
 ## Materiais de apoio
 

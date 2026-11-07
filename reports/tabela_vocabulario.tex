@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{\texttt{text}} & \multicolumn{2}{c}{\texttt{text\_norm}} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Passo & Formas & Var.\ (\%) & Formas & Var.\ (\%) & Tokens (\%) \\
+\midrule
+Separar por espaços & 148\,432 & +135,2 & 146\,330 & +134,8 & 95,7 \\
+Palavras com maiúsculas & 70\,248 & +11,3 & 69\,497 & +11,5 & 100,0 \\
+Minúsculas (referência) & 63\,105 & --- & 62\,328 & --- & 100,0 \\
+\multicolumn{6}{l}{\textit{Variantes da referência}} \\
+\quad Contrações juntas (d'elle) & 64\,245 & +1,8 & 62\,432 & +0,2 & 98,7 \\
+\quad Sem acentos & 61\,143 & $-$3,1 & 60\,346 & $-$3,2 & 100,0 \\
+\quad Sem stopwords & 62\,927 & $-$0,3 & 62\,143 & $-$0,3 & 57,0 \\
+\quad Stemming (RSLP) & 23\,129 & $-$63,3 & 22\,436 & $-$64,0 & 100,0 \\
+\quad Sem stopwords + stemming & 23\,087 & $-$63,4 & 22\,396 & $-$64,1 & 57,0 \\
+\bottomrule
+\end{tabular}

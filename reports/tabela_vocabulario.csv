@@ -1,0 +1,17 @@
+passo,versao,formas,tokens,var_formas_pct,tokens_pct
+Separar por espaços,text,148432,1190570,135.2,95.7
+Palavras com maiúsculas,text,70248,1243495,11.3,100.0
+Minúsculas (referência),text,63105,1243495,0.0,100.0
+Contrações juntas (d'elle),text,64245,1227099,1.8,98.7
+Sem acentos,text,61143,1243495,-3.1,100.0
+Sem stopwords,text,62927,709356,-0.3,57.0
+Stemming (RSLP),text,23129,1243495,-63.3,100.0
+Sem stopwords + stemming,text,23087,709356,-63.4,57.0
+Separar por espaços,text_norm,146330,1194752,134.8,96.9
+Palavras com maiúsculas,text_norm,69497,1232871,11.5,100.0
+Minúsculas (referência),text_norm,62328,1232871,0.0,100.0
+Contrações juntas (d'elle),text_norm,62432,1231281,0.2,99.9
+Sem acentos,text_norm,60346,1232871,-3.2,100.0
+Sem stopwords,text_norm,62143,688372,-0.3,55.8
+Stemming (RSLP),text_norm,22436,1232871,-64.0,100.0
+Sem stopwords + stemming,text_norm,22396,688372,-64.1,55.8

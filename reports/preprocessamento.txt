@@ -1,0 +1,96 @@
+Pré-processamento: efeito de cada decisão no vocabulário (gerado por preprocessamento.py)
+Só desenvolvimento: 2829 excertos. Formas = palavras diferentes (vocabulário); tokens = ocorrências.
+
+1) Vocabulário por passo (tabela_vocabulario.csv e .tex). Referência: \w+ em minúsculas, como na
+   classificação. As duas primeiras linhas são passos anteriores; as outras mudam uma coisa de cada vez.
+   var = variação do vocabulário face à referência (%); tokens = tokens que ficam (% da referência).
+   Separar por espaços dá menos tokens porque disse-lhe e d'elle ficam inteiros.
+                            formas_text  var_text  formas_norm  var_norm  tokens_text  tokens_norm
+passo                                                                                             
+Separar por espaços              148432     135.2       146330     134.8         95.7         96.9
+Palavras com maiúsculas           70248      11.3        69497      11.5        100.0        100.0
+Minúsculas (referência)           63105       0.0        62328       0.0        100.0        100.0
+Contrações juntas (d'elle)        64245       1.8        62432       0.2         98.7         99.9
+Sem acentos                       61143      -3.1        60346      -3.2        100.0        100.0
+Sem stopwords                     62927      -0.3        62143      -0.3         57.0         55.8
+Stemming (RSLP)                   23129     -63.3        22436     -64.0        100.0        100.0
+Sem stopwords + stemming          23087     -63.4        22396     -64.1         57.0         55.8
+
+2) Tokenização
+Separar por espaços deixa a pontuação colada: «elle» aparece em 27 formas diferentes (elle, elle,, Elle, elle., elle!, elle?, Elle,, elle;, ...).
+\w+ separa a pontuação, os pronomes ligados por hífen e as contrações com apóstrofo. Hífen: 24342 ocorrências em text (disse-lhe 210, ergueu-se 153, el-rei 135, parece-me 110, ha-de 104, sentou-se 103);
+  disse-lhe -> disse + lhe: o pronome fica como palavra funcional.
+Contrações com apóstrofo em text: 16332 ocorrências, 1347 formas (n'um 1449, d'um 1154, n'uma 1140, d'uma 881, d'ella 566, d'elle 533, d'esta 320, d'aquella 313).
+  Em text_norm sobram 1538 (lh'o 191, p'ra 179, lh'a 114, outr'ora 105, m'o 95): a normalização junta as de d' e n' (d'elle -> dele, n'um -> num, d'amor -> de amor).
+Token «d» em text: 12219 = 9972 de elisões (d'elle) + 2244 da abreviatura «D.» (Dom, Dona) + 3 outros; em text_norm: 2247 (2244 de «D.»).
+Formas com algarismos: 483 tokens (0.04% da referência em text).
+
+3) Minúsculas e acentos (text)
+Minúsculas: 70248 -> 63105 formas (ex.: Elle 465 + elle 3997 -> elle 4462).
+Tirar os acentos: 63105 -> 61143 formas, mas junta palavras diferentes. Junções que mudam mais tokens (forma: ocorrências):
+  e 38450 / é 7620 / ê 3 / è 2
+  a 46832 / á 5581 / ª 306 / à 60 / â 1
+  esta 1700 / está 1656
+  as 10366 / ás 1568 / às 12 / ªs 1 / ᵃˢ 1
+  nos 2775 / nós 557
+  fôra 483 / fóra 428 / fora 43
+  o 42647 / ó 356 / º 9
+  póde 480 / pôde 159 / pode 133
+  da 14832 / dá 252
+  que 38047 / quê 215 / què 1
+
+4) Normalização ortográfica, palavra a palavra (text -> regras de text_norm)
+Formas que as regras mudam: 5612 (8.9% do vocabulário), 51658 tokens (4.2%).
+Mais frequentes: elle -> ele 4462, ella -> ela 3474, aquella -> aquela 1390, aquelle -> aquele 1310, annos -> anos 868, alli -> ali 824, bertha -> berta 774, elles -> eles 660, jacintho -> jacinto 482, thomé -> tomé 443
+A mesma palavra com duas grafias em text (diferenças entre edições ou dentro da mesma edição):
+  fallar 433 / falar 123
+  valle 150 / vale 70
+  alli 824 / ali 68
+  pena 131 / penna 65
+  acrescentou 129 / accrescentou 61
+  commigo 145 / comigo 59
+
+5) Stopwords (lista do NLTK para o português: 207 palavras, na grafia atual)
+Só 178 formas de text estão na lista (0.3% do vocabulário), mas apagam 43.0% dos tokens em text e 44.2% em text_norm: as palavras funcionais são poucas formas e quase metade do texto.
+Na grafia antiga escapam 12855 tokens (1.0%): elle 4462, ella 3474, aquella 1390, aquelle 1310, elles 660, aquelles 394, aquellas 373, ellas 359.
+Tokens apagados pela lista, por autor (%), em text e text_norm:
+           text  text_norm  diferenca
+autor                                
+Eça        41.5       42.9        1.3
+Camilo     44.4       45.4        1.0
+Dinis      45.7       46.8        1.1
+Herculano  43.6       44.7        1.1
+Fialho     40.3       41.5        1.3
+A lista também apaga palavras com sentido (não, nem, só, muito, mais).
+Palavras da lista que mais variam entre autores (por mil tokens, text_norm; razão = máximo / mínimo):
+         Eça  Camilo  Dinis  Herculano  Fialho  razao
+palavra                                              
+num     1.75    0.69   0.27       0.50    2.17   8.13
+isso    0.61    0.89   2.21       0.89    0.39   5.72
+muito   3.32    2.44   2.30       0.62    1.35   5.38
+minha   1.41    2.61   1.86       0.76    0.74   3.52
+está    1.34    1.99   1.58       0.65    0.61   3.27
+é       5.46    6.59   9.22       4.70    2.87   3.21
+ela     2.62    2.62   1.86       0.86    2.34   3.07
+meu     2.14    2.75   1.95       0.90    1.03   3.06
+eu      3.99    5.60   5.60       1.93    1.96   2.90
+tem     1.08    1.46   1.57       0.69    0.58   2.72
+
+6) Stemming (RSLP do NLTK)
+text_norm: 62328 -> 22436 formas. Junta flexões (pessoa, tempo, número, género), que também são estilo. Radicais que juntam mais tokens:
+  est: está, estava, esta, este, estou, estas, estar, estes, estavam, estado
+  com: com, como, comer, comia, comida, come, comendo, comido, comidas, coma
+  do: do, dos, doer, doara, doem
+  da: da, das
+  pel: pela, pelo, pelos, pelas, pele, peles, pelado, pelada, pelava, pelens
+Em text, a grafia antiga continua separada: das 5612 formas que a normalização muda, 5612 ficam com radical diferente do da forma normalizada, porque a diferença está no radical (elle -> ell / ele -> ele, ella -> ell / ela -> ela, aquella -> aquell / aquela -> aquel, aquelle -> aquell / aquele -> aquel).
+
+7) Pontuação por mil palavras, por autor (text). As palavras (\w+) perdem-na; os n-gramas de
+   caracteres (char_wb) mantêm-na. Parte é da edição (tipografia), não só do autor.
+           vírgula  ponto e vírgula  dois pontos  exclamação  interrogação  reticências  travessão
+autor                                                                                             
+Eça          114.9              6.8         10.8        22.1           6.2         13.5       23.6
+Camilo        89.2              7.8          6.4         9.8           6.6          5.7       26.8
+Dinis         83.8              8.0          3.2         9.0          10.2          7.6       27.5
+Herculano     90.9              7.8          8.5         7.0           3.9          1.7        6.8
+Fialho       123.2              4.2          2.9         8.2           3.2          4.1       11.6
