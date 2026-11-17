@@ -129,12 +129,12 @@ class ClusterComparison:
         '''
         if not self.labels:
             raise RuntimeError('Call fit() first.')
-        rows: Dict[str, Dict[str, float]] = {}
+        rows: Dict[str, Dict[str, float | int]] = {}
         for name, lab in self.labels.items():
             mask = lab != -1
             n_clusters = len(set(lab[mask]))
             row = {'Clusters': n_clusters,
-                   'Noise (%)': round(100 * (1 - mask.mean()), 1),
+                   'Noise (%)': int(round(100 * (1 - mask.mean()))),
                    'Silhouette': np.nan, 'Calinski-Harabasz': np.nan}
             if n_clusters >= 2:
                 Xm, lm = self.X[mask], lab[mask]
@@ -144,6 +144,9 @@ class ClusterComparison:
         self.results = (pd.DataFrame(rows).T
                         .sort_values('Silhouette', ascending=False, na_position='last')
                         .round(3))
+        self.results[['Clusters', 'Noise (%)']] = (
+            self.results[['Clusters', 'Noise (%)']].astype('int64')
+        )
         return self.results
 
     def visualize(self, figsize_per_plot: Tuple[float, float] = (5, 4.5)
