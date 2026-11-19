@@ -1,16 +1,23 @@
-Os 15 atributos com mais peso em cada autor (treino com os 2829 excertos, sem nomes próprios).
+Os 15 atributos com mais peso em cada autor (treino com os 2829 excertos, texto normalizada sem nomes).
 Nos n-gramas de caracteres, «_» marca o espaço no início ou no fim de uma palavra.
 
 Naive Bayes (palavras e bigramas):
-  camilo     villa_cova · o_vigario · ex_ª · corregedor · o_academico · sr_ª · ferrador · tenente_coronel · arreeiro · prelada · o_ferrador · padre_rocha · ao_pai · do_corregedor · de_calvos
-  dinis      herbanario · d_victoria · casa_mourisca · a_morgadinha · morgadinha · o_herbanario · joãozinho · sr_joãozinho · exc_ª · fôrça · do_herbanario · o_cancella · p_reira · reira · baroneza
-  eca        snr_a · o_conego · joanneira · s_joanneira · titi · senhor_parocho · meu_principe · d_felicidade · a_titi · villa_clara · escrevente · 202 · da_titi · conego · conego_dias
-  fialho     o_esculptor · marçano · de_oiro · o_marçano · amigo_flores · rabeca · esculptor · carrilhão · alfim · frenetica · o_desenterrado · espaduas · atelier · embalde · bem_bom
-  herculano  padre_prior · lagrymas · juncto · godos · delles · infiéis · naquelle · irman · ía · dos_godos · neste · delle · cavalleiro_negro · manhan · amir
+  camilo     de_nelas · vila_cova · o_vigario · ex_ª · corregedor · o_academico · sr_ª · ferrador · tenente_coronel · arreeiro · prelada · o_ferrador · padre_rocha · ao_pai · do_corregedor
+  dinis      herbanario · d_victoria · casa_mourisca · a_morgadinha · morgadinha · o_herbanario · joãozinho · sr_joãozinho · exc_ª · fôrça · do_herbanario · o_cancela · p_reira · reira · baroneza
+  eca        snr_a · o_conego · joaneira · s_joaneira · titi · senhor_parocho · meu_principe · d_felicidade · a_titi · vila_clara · escrevente · 202 · da_titi · conego · conego_dias
+  fialho     o_esculptor · marçano · o_marçano · amigo_flores · rabeca · esculptor · carrilhão · alfim · o_desenterrado · espaduas · embalde · atelier · bem_bom · dramaturgo · festejado_zzz
+  herculano  padre_prior · juncto · godos · infiéis · irman · ía · dos_godos · cavaleiro_negro · manhan · amir · perpetua_rosa · gardingo · mosselemanos · íam · dos_arabes
 
 SVM linear (caracteres):
-  camilo     ai_ · viga · _1 · pai_ · dant · gari · mat · _sah · sah · 18 · cart · _18 · dre_ · sahi · dre
-  dinis      'est · _is · fala · 'ell · 'e · act · 'es · _poi · 'el · eanç · d'es · _ist · morg · _vae · d'e
-  eca        .. · _d'u · d'u · d'um · ..._ · .._ · ... · e!_ · 'um · 'u · :_ · o!_ · !_ · e! · a!_
-  fialho     oir · marq · bocc · quez · sem_ · _art · oiro · arq · arqu · oid · gran · _peq · peq · pequ · endo
-  herculano  _nes · dell · _í · ía · _daq · daq · daqu · anct · nct · sanc · ous · _ía · -lo · prio · olei
+  camilo     ai_ · viga · _1 · pai_ · dant · gari · _ano · mat · _sah · sah · 18 · _18 · cart · dre_ · dre
+  dinis      _is · act · eanç · _ist · morg · _poi · _vae · ouri · deia · _iss · uris · orga · _mou · sta_ · _ain
+  eca        .. · _dum · dum · ..._ · .._ · ... · dum_ · :_ · !_ · o!_ · o.. · o... · a: · a!_ · a:_
+  fialho     oir · marq · quez · _art · sem_ · boca · arq · arqu · oiro · oid · _boc · gran · _peq · peq · pequ
+  herculano  _í · ía · anct · sanc · nct · _ía · -lo · ous · olei · prio · ía_ · rior · dous · ncto · _ía_
+
+SVM linear (palavras funcionais):
+  camilo     de · do · que · sua · quando · o · se · seu · ao · fosse · ser · você · lhe · tiver · há
+  dinis      que · mais · não · se · lhe · isso · para · já · esta · estas · por · isto · quem · qual · este
+  eca        com · mas · uma · um · o · às · muito · depois · seu · numa · eu · nosso · na · a · num
+  fialho     de · e · sem · em · mesmo · tiveram · num · estiveram · numa · fosse · na · essa · aquilo · haver · por
+  herculano  fora · se · do · dos · vos · e · houvera · houveram · estejam · o · você · ao · qual · que · foram

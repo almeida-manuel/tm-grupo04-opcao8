@@ -1,6 +1,11 @@
-Treino com os 2829 excertos de desenvolvimento; previsão dos mesmos excertos.
+Treino com os 2829 excertos de desenvolvimento (texto normalizada sem nomes); previsão dos mesmos excertos.
 Os tempos dependem do computador: comparar os modelos entre si, não os valores absolutos.
 
                                    treino (s)  previsão por 1000 excertos (s)  pico de memória no treino (MB)  tamanho do modelo (MB)  n.º de atributos
-Naive Bayes (palavras e bigramas)        7.09                            0.55                           161.4                    16.4          155602.0
-SVM linear (caracteres)                 63.13                            7.61                           171.1                     2.0           34977.0
+Naive Bayes (palavras e bigramas)        2.14                            0.55                           156.1                    15.7          149741.0
+SVM linear (caracteres)                  7.17                            2.00                           164.0                     1.9           32296.0
+SVM linear (palavras funcionais)         0.57                            0.18                             2.9                     0.0             207.0
+SVM linear (embeddings)                  1.50                            0.01                            28.4                     0.1             768.0
+
+Embeddings (neuralmind/bert-base-portuguese-cased): calcular os vetores demora 774 s por 1000 excertos (medido em 100 excertos, 286 pedaços, sem os vetores guardados).
+O BERTimbau ocupa 436 MB em memória; não entra no tamanho dos modelos da tabela.

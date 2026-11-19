@@ -1,0 +1,6 @@
+Embeddings (gerado por embeddings.py): neuralmind/bert-base-portuguese-cased, média dos vetores das palavras (768 dimensões).
+torch 2.15.0+cpu | transformers 5.23.0 | sentence-transformers 6.3.0 | CPU com 4 threads
+Texto: normalizada sem nomes. Excertos de desenvolvimento calculados: 2829; pedaços de até 200 palavras: 8192 (2.90 por excerto).
+Pedaços com mais de 512 pedaços de palavra (cortados pelo BERT): 0.
+Tempo de cálculo: 2571 s (908.8 s por 1000 excertos).
+O tempo depende do computador; é o custo principal desta representação (os classificadores são rápidos).
