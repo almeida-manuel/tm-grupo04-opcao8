@@ -1,4 +1,4 @@
-.PHONY: corpus caracterizacao preprocessamento test
+.PHONY: corpus caracterizacao preprocessamento classificacao test
 
 corpus:
 	python corpus.py all
@@ -8,6 +8,9 @@ caracterizacao:
 
 preprocessamento:
 	python preprocessamento.py
+
+classificacao:
+	python classificacao.py
 
 test:
 	pytest -q

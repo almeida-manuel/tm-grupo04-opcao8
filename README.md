@@ -65,6 +65,28 @@ ortográfica, stopwords, stemming) e dá exemplos. Escreve:
 A lista de stopwords do português e o stemmer RSLP são os do NLTK. Na primeira execução, os dados do NLTK são
 descarregados para `data/nltk_data/`.
 
+## Classificação
+
+`python classificacao.py` (ou `make classificacao`), depois de `build`; `python classificacao.py 4 5` corre só os
+passos indicados. Usa só os excertos de desenvolvimento, com validação por obra: cada volta deixa uma obra inteira de
+fora e prevê-a. Escreve `reports/classificacao_passo<n>.txt`:
+
+1. baseline e regressão logística no texto original (o efeito da divisão aleatória e dos pesos por autor);
+2. e 3. regressão logística, SVM linear e Naive Bayes com TF-IDF de palavras, de palavras e bigramas, de n-gramas de
+   caracteres e só de palavras funcionais, cada um com o seu hiperparâmetro escolhido na validação por obra;
+4. ablação: os finalistas com cada versão do texto (original, normalizada, sem nomes, sem acentos);
+5. custo computacional; 6. atributos com mais peso em cada autor; 7. embeddings do BERTimbau.
+
+Os passos 2 a 7 usam a versão principal do texto: ortografia normalizada e nomes próprios trocados por `ZZZ`. Os
+resultados têm um intervalo de 95 % calculado reamostrando obras (bootstrap por obra).
+
+Os embeddings (`embeddings.py`) usam o BERTimbau (`neuralmind/bert-base-portuguese-cased`), descarregado na primeira
+execução (cerca de 450 MB). Os vetores ficam em `data/processed/embeddings/` e são calculados na primeira vez que o
+passo 7 precisa deles (demora: ver o passo 5); `python embeddings.py` calcula-os à parte e mede o tempo.
+
+O teste final, `python classificacao.py teste`, só corre depois de o grupo fixar os modelos em `MODELOS_TESTE` e pôr
+`TESTE_APROVADO = True` no `classificacao.py`. Corre-se uma única vez.
+
 ## Artigo
 
 O artigo (LaTeX, modelo LNCS da Springer) está em `artigo/`: ver `artigo/LEIA-ME.md` para compilar. As tabelas e
@@ -100,8 +122,8 @@ atualizar os ebooks: se `reports/` mudar depois de uma nova descarga, ver o que 
 
 ## Testes
 
-`pytest -q` (limpeza, normalização, segmentação, configuração, medidas da caracterização e do pré-processamento;
-usam texto sintético, não precisam de rede).
+`pytest -q` (limpeza, normalização, segmentação, configuração, medidas da caracterização e do pré-processamento,
+versões do texto e intervalos da classificação; usam texto sintético, não precisam de rede).
 
 ## Materiais de apoio
 
