@@ -6,6 +6,7 @@
 - **Texto usado:** ortografia normalizada e nomes próprios trocados por `ZZZ` (decisão do grupo, 18-11). O modelo tem de reconhecer o autor, não a grafia da edição nem as personagens.
 - **Melhor modelo:** SVM linear com pedaços de 2 a 4 letras. **F1-macro 0,827** [0,756; 0,893].
 - **Representação alternativa:** embeddings do BERTimbau, **0,823** [0,744; 0,894]. Praticamente empatados, mas o BERT é centenas de vezes mais caro.
+- **Resiste às pistas (passo 4):** tirar os nomes sobe as letras de 0,763 para 0,841; tirar a grafia da edição custa 0,014; tirar os acentos não muda quase nada.
 - **Como avaliámos:** cada obra é prevista por um modelo que nunca a viu. Com a divisão aleatória das aulas dava 0,99, mas era batota (o modelo reconhecia o livro).
 - **O teste final está preparado, bloqueado no código e não foi corrido.** Corre uma vez, com o grupo, depois de aprovado.
 
@@ -18,12 +19,12 @@ Todos os números são de desenvolvimento (2829 excertos, 15 obras). As 5 obras 
 | 1 | Baseline e regressão logística no texto original, como no Colab | Baseline 0,12 · com pesos por autor 0,59 · divisão aleatória 0,99 (enganador) |
 | 2 | Os 3 classificadores do T6b com palavras | Naive Bayes 0,767 |
 | 3 | Mais representações: bigramas, pedaços de letras e só palavras funcionais | **SVM com letras 0,827** · NB com bigramas 0,794 · palavras funcionais 0,551 |
-| 4 | Ablação: as 5 versões do texto | **Por correr** (cerca de 3 horas) |
+| 4 | Ablação: as 5 versões do texto | Letras: original 0,763 · **sem nomes 0,841** · principal 0,827 · sem acentos 0,824 |
 | 5 | Custo | Letras: 7 s a treinar · BERT: 774 s por 1000 excertos só para os vetores |
 | 6 | Explicabilidade: o que pesa em cada autor | Pontuação e grafia nas letras; «houvera», «vos», «você» nas palavras funcionais |
 | 7 | Embeddings do BERTimbau | SVM 0,823 |
 
-Ficheiros: [`classificacao.py`](../classificacao.py), [`embeddings.py`](../embeddings.py) e, em `reports/`, `classificacao_passo1.txt` a `classificacao_passo7_embeddings.txt` (o passo 3 em três: `_palavras_bigramas`, `_caracteres` e `_funcionais`). Os passos 2, 3, 5, 6 e 7 foram gerados a 18-11 com o código atual. O `classificacao_passo4.txt` que está no repositório ainda é **o antigo** (código de 04-11) até o passo 4 correr outra vez.
+Ficheiros: [`classificacao.py`](../classificacao.py), [`embeddings.py`](../embeddings.py) e, em `reports/`, `classificacao_passo1.txt` a `classificacao_passo7_embeddings.txt` (o passo 3 em três: `_palavras_bigramas`, `_caracteres` e `_funcionais`). Os passos 2, 3, 5, 6 e 7 foram gerados a 18-11 e o passo 4 a 19-11, todos com o código atual.
 
 ---
 
@@ -70,7 +71,7 @@ Para cada representação, cada classificador escolhe o seu hiperparâmetro na v
 - Os intervalos são largos (cerca de ±0,07): com 2 ou 3 obras por autor, uma obra difícil (*A Brazileira de Prazins*, *Lendas e Narrativas II*) pesa muito. A diferença entre letras (0,827) e embeddings (0,823) está muito dentro do intervalo: **empatados**.
 - **No teste**, há uma obra por autor, por isso reamostram-se os excertos (`intervalos_bootstrap`), para a exatidão, o F1-macro e o F1 de cada autor. É otimista e dizemos isso no artigo.
 
-## Passo 4 · Ablação (por correr)
+## Passo 4 · Ablação: o modelo resiste sem nomes, sem a grafia e sem acentos?
 
 Os finalistas (NB com bigramas, SVM com letras, SVM com embeddings) com 5 versões do mesmo texto:
 
@@ -84,7 +85,27 @@ Os finalistas (NB com bigramas, SVM com letras, SVM com embeddings) com 5 versõ
 
 Se o resultado se aguentar sem nomes, sem a grafia e sem os acentos, o modelo apanha estilo e não atalhos. É a segunda metade da pergunta de investigação. As palavras funcionais ficam de fora: a lista está na grafia atual e com acentos.
 
-Demora cerca de 3 horas, quase tudo a calcular os vetores do BERT para as outras 4 versões: `python classificacao.py 4`, com o computador sem suspensão.
+**Resultados** (F1-macro · obras inteiras certas por votação; os intervalos estão no relatório e andam por ±0,07):
+
+| Versão | NB (bigramas) | SVM (letras) | SVM (embeddings) |
+|---|---|---|---|
+| original | **0,809** · 14/15 | 0,763 · 14/15 | 0,810 · 15/15 |
+| normalizada | 0,801 · 14/15 | 0,765 · 14/15 | 0,799 · 15/15 |
+| sem nomes | 0,799 · 14/15 | **0,841** · 15/15 | **0,832** · 15/15 |
+| normalizada sem nomes (**principal**) | 0,794 · 14/15 | 0,827 · 15/15 | 0,823 · 15/15 |
+| normalizada sem nomes nem acentos | 0,795 · 14/15 | 0,824 · 15/15 | 0,826 · 15/15 |
+
+O que se lê:
+- **Os nomes atrapalham as letras e o BERT.** Tirá-los sobe as letras de 0,763 para 0,841 (e de 14 para 15 obras certas) e o BERT de 0,810 para 0,832. Hipótese: numa obra nova as personagens são outras, por isso os nomes aprendidos não servem e os novos são ruído.
+- **O NB quase não muda** (0,794 a 0,809, sempre 14/15). Apanha sobretudo o assunto (passo 6), e com nomes dá só mais 0,01.
+- **A grafia da edição vale pouco.** Depois de tirar os nomes, normalizar custa 0,014 nas letras e 0,009 no BERT. É o valor do atalho que decidimos não usar.
+- **Os acentos não seguram o resultado.** Sem acentos, til e cedilha, as letras dão 0,824 (contra 0,827) e o BERT 0,826 (contra 0,823). A suspeita do «í» do Herculano (passo 6) não se confirma no F1-macro.
+- **Cuidado:** as diferenças são pequenas ao lado dos intervalos. Só a dos nomes nas letras (+0,078) é do mesmo tamanho; o resto é «quase igual».
+- **A versão principal não é a que dá mais** (sem nomes, sem normalizar, dá 0,841), mas a decisão 1 mantém-se: os 0,014 a mais vêm da grafia da edição. Na versão principal, o melhor continua a ser o SVM com letras, por isso os `MODELOS_TESTE` não mudam.
+
+**Resposta à 2.ª metade da pergunta (no desenvolvimento):** a atribuição resiste à remoção dos nomes (até melhora) e da ortografia da edição (perde cerca de 0,01).
+
+Demorou 2 h 20 min a 19-11 (`python classificacao.py 4`), quase tudo a calcular os vetores do BERT das outras 4 versões. Ficaram guardados, por isso voltar a correr é muito mais rápido.
 
 **Como se tiram os nomes** (`lista_nomes` e `tirar_nomes`, com expressões regulares como no T4 e no Colab):
 1. Junta as palavras que aparecem com maiúscula **a meio da frase** pelo menos 2 vezes e **quase nunca em minúscula**: Jorge, Deus, Luiza, Bertha, Lisboa…
@@ -118,7 +139,7 @@ Os atributos com mais peso, depois de treinar com os 2829 excertos (texto princi
 | Fialho | `oiro`, `marq`, `pequ` | de, sem, mesmo, numa | esculptor, marçano, atelier |
 | Herculano | `í`, `ía`, `anct`, `dous` | fora, vos, houvera, houveram | padre_prior, godos |
 
-- O **SVM com letras** apanha estilo (pontuação no Eça, datas no Camilo, «oiro» no Fialho), mas no Herculano o atributo mais forte é o **«í»**, que pode ser da edição. Por isso o passo 4 tem a versão sem acentos.
+- O **SVM com letras** apanha estilo (pontuação no Eça, datas no Camilo, «oiro» no Fialho), mas no Herculano o atributo mais forte é o **«í»**, que pode ser da edição. Por isso o passo 4 tem a versão sem acentos, e nela o F1-macro quase não muda (0,824 contra 0,827).
 - As **palavras funcionais** dão o estilo mais «puro»: o mais-que-perfeito «houvera» e o «vos» no Herculano, o «você» no Camilo.
 - O **NB com bigramas** apanha sobretudo o **assunto** de cada obra (cónegos, corregedores, godos), que não ajuda numa obra nova.
 
@@ -163,9 +184,11 @@ Sai também `reports/previsoes_teste.csv` (o autor previsto por cada modelo, exc
 
 **Porque o F1-macro e não a exatidão?** Dizer sempre «Eça» já dá 44 %. O F1-macro dá o mesmo peso aos 5 autores.
 
-**Porque usam o texto normalizado e sem nomes, se o original dava um pouco mais?** Porque a pergunta é se o modelo reconhece o autor. A grafia da edição e as personagens são atalhos; o original fica na ablação para se ver quanto valem.
+**Porque usam o texto normalizado, se sem normalizar dava mais (0,841 contra 0,827)?** Porque a pergunta é se o modelo reconhece o autor. Os 0,014 a mais vêm da grafia da edição (elle, sería), que é um atalho: uma biblioteca recebe textos de qualquer edição. As outras versões ficam na ablação para se ver quanto valem.
 
-**Como sabem que o modelo apanha estilo?** Pelo passo 6 (pontuação, datas, «oiro»; palavras funcionais com sinal real) e pelo passo 4, que testa o modelo sem nomes, sem a grafia e sem acentos. O «í» do Herculano é a pista mais suspeita, e a versão sem acentos mede-a.
+**Porque é que tirar os nomes melhora?** Numa obra nova as personagens são outras: os nomes aprendidos não servem e os novos são ruído. Nas letras, o F1 sobe de 0,763 para 0,841.
+
+**Como sabem que o modelo apanha estilo?** Pelo passo 6 (pontuação, datas, «oiro»; palavras funcionais com sinal real) e pelo passo 4: sem nomes o F1 sobe, sem a grafia da edição perde 0,014 e sem acentos fica quase igual. Se o modelo dependesse dos atalhos, cairia.
 
 **O BERT é melhor do que o TF-IDF?** Não: 0,823 contra 0,827, empatados dentro da incerteza. Erra em autores diferentes (melhor no Camilo, pior no Herculano) e é centenas de vezes mais caro.
 
@@ -191,9 +214,9 @@ python classificacao.py 2 3 5 6 7  # sem o passo 4, o mais demorado
 ```
 
 - Na 1.ª vez, os embeddings descarregam o BERTimbau (cerca de 450 MB) e calculam os vetores (cerca de 45 minutos). Depois ficam guardados.
-- Tempos aproximados no computador do Manuel: passos 2 e 3 cerca de 30 minutos; passo 4 cerca de 3 horas; passos 5 e 6 poucos minutos; passo 7 cerca de 10 minutos (com os vetores já calculados).
+- Tempos aproximados no computador do Manuel: passos 2 e 3 cerca de 30 minutos; passo 4 2 h 20 min na 1.ª vez (depois, com os vetores guardados, muito menos); passos 5 e 6 poucos minutos; passo 7 cerca de 10 minutos (com os vetores já calculados).
 - Os números são sempre os mesmos (sementes fixadas). Só os tempos do passo 5 mudam de computador para computador.
 
 **Não corras `python classificacao.py teste`** até o grupo aprovar.
 
-Uso de IA nesta tarefa: registado no registo de IA do grupo (03-11, 04-11 e 18-11).
+Uso de IA nesta tarefa: registado no registo de IA do grupo (03-11, 04-11, 18-11 e 19-11).

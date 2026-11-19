@@ -1,7 +1,19 @@
-Sem nomes próprios: 1545 nomes encontrados; 38965 palavras trocadas por NOME (3.3% das palavras).
-Os 30 mais frequentes: Jorge, Deus, Luiza, Henrique, Bertha, Gonçalo, Amaro, João, Amelia, Lisboa, Augusto, Mauricio, Luiz, Jacintho, Magdalena, Christina, Thomé, Sebastião, Juliana, Casimiro, Maria, Simão, Bazilio, Ramires, Thereza, Eduardo, Jesus, Anna, José, Julião
+Sem nomes próprios (text_norm): 1584 nomes encontrados; 39092 palavras trocadas por ZZZ (3.3% das palavras).
+Os 30 mais frequentes: Jorge, Deus, Luiza, Henrique, Berta, Gonçalo, Amaro, João, Amelia, Lisboa, Augusto, Mauricio, Luiz, Jacinto, Magdalena, Christina, Tomé, Sebastião, Juliana, Casimiro, Maria, Simão, Bazilio, Ramires, Tereza, Eduardo, Jesus, Ana, José, Julião
+Sem acentos: tira também o til e a cedilha (é -> e, ã -> a, ç -> c).
 
-F1-macro na validação por obra (exatidão entre parênteses) · obras inteiras certas por votação:
-                                                original            normalizada              sem nomes
-Naive Bayes (palavras e bigramas)  0.809 (0.854) · 14/15  0.801 (0.849) · 14/15  0.797 (0.847) · 14/15
-SVM linear (caracteres)            0.763 (0.812) · 14/15  0.765 (0.817) · 14/15  0.839 (0.876) · 15/15
+F1-macro na validação por obra [intervalo de 95 %, reamostrando obras] · obras inteiras certas por votação:
+                                  Naive Bayes (palavras e bigramas)       SVM linear (caracteres)       SVM linear (embeddings)
+original                               0.809 [0.739, 0.872] · 14/15  0.763 [0.694, 0.830] · 14/15  0.810 [0.721, 0.893] · 15/15
+normalizada                            0.801 [0.723, 0.872] · 14/15  0.765 [0.679, 0.843] · 14/15  0.799 [0.709, 0.881] · 15/15
+sem nomes                              0.799 [0.728, 0.861] · 14/15  0.841 [0.781, 0.899] · 15/15  0.832 [0.750, 0.903] · 15/15
+normalizada sem nomes                  0.794 [0.718, 0.864] · 14/15  0.827 [0.756, 0.893] · 15/15  0.823 [0.744, 0.894] · 15/15
+normalizada sem nomes nem acentos      0.795 [0.716, 0.866] · 14/15  0.824 [0.741, 0.900] · 15/15  0.826 [0.752, 0.892] · 15/15
+
+Exatidão (excertos certos):
+                                   Naive Bayes (palavras e bigramas)  SVM linear (caracteres)  SVM linear (embeddings)
+original                                                       0.854                    0.812                    0.858
+normalizada                                                    0.849                    0.817                    0.853
+sem nomes                                                      0.848                    0.877                    0.877
+normalizada sem nomes                                          0.845                    0.868                    0.873
+normalizada sem nomes nem acentos                              0.846                    0.868                    0.873
