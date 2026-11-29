@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import re
 import sys
 import time
 import unicodedata
+import urllib.parse
 from collections import Counter
 from pathlib import Path
 
@@ -32,6 +34,9 @@ URLS = [
     "https://www.gutenberg.org/cache/epub/{id}/pg{id}.txt",
     "https://www.gutenberg.org/files/{id}/{id}-0.txt",
     "https://www.gutenberg.org/files/{id}/{id}.txt",
+    # Espelho oficial do Gutenberg, para quando o gutenberg.org não responde (esteve em manutenção em novembro
+    # de 2026). Dá os mesmos ficheiros: o 16425 veio igual, byte a byte, ao descarregado do gutenberg.org.
+    "https://gutenberg.pglaf.org/cache/epub/{id}/pg{id}.txt",
 ]
 HEADERS = {"User-Agent": "UMinho-IIA-TM-Grupo04 (trabalho academico; contacto via Blackboard)"}
 PAUSE = 2.0  # segundos entre pedidos, para não sobrecarregar o servidor
@@ -87,6 +92,76 @@ def download(ebook_id: int) -> Path:
                 tried.append(f"{u} ({type(e).__name__})")
                 time.sleep(PAUSE * (attempt + 1))
     raise RuntimeError(f"ebook {ebook_id}: falhou. Tentativas: " + "; ".join(tried))
+
+
+# Wikisource em português (obras acrescentadas a 29-11-2026). Texto transcrito, como o do Gutenberg, mas quase
+# sempre com a ortografia já modernizada. Cada obra tem no corpus.yaml o campo `wikisource` (título da página) e
+# um id = 10 000 000 + número da página, para não coincidir com os números do Gutenberg.
+WIKISOURCE = "https://pt.wikisource.org/w/api.php"
+
+
+def _ws_html(pagina: str) -> str | None:
+    """HTML de uma página do Wikisource, pela API oficial (None se a página não existir)."""
+    params = {"action": "parse", "page": pagina, "prop": "text", "formatversion": 2, "format": "json", "redirects": 1}
+    for tentativa in range(6):
+        r = requests.get(WIKISOURCE, params=params, headers=HEADERS, timeout=60)
+        time.sleep(PAUSE)
+        if r.status_code == 429:  # demasiados pedidos: esperar o que o servidor pede e tentar de novo
+            time.sleep(int(r.headers.get("Retry-After", 30)) * (tentativa + 1))
+            continue
+        r.raise_for_status()
+        d = r.json()
+        return None if "error" in d else d["parse"]["text"]
+    raise RuntimeError(f"Wikisource '{pagina}': o servidor continua a recusar pedidos (429)")
+
+
+def _ws_paragrafos(pagina_html: str) -> list[str]:
+    """O texto dos parágrafos <p>: o cabeçalho do Wikisource, as notas e os números de página ficam de fora."""
+    h = re.sub(r'<sup[^>]*class="reference".*?</sup>', "", pagina_html, flags=re.S)  # chamadas de nota [1]
+    h = re.sub(r"<br\s*/?>", " ", h)
+    paras = []
+    for p in re.findall(r"<p>(.*?)</p>", h, flags=re.S):
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+        if t:
+            paras.append(t)
+    return paras
+
+
+def _ws_subpaginas(pagina_html: str, pagina: str) -> list[str]:
+    """Os capítulos ('<obra>/I', '<obra>/II', ...) pela ordem em que aparecem no índice da página da obra."""
+    alvo, vistos = pagina.replace(" ", "_") + "/", []
+    for href in re.findall(r'href="/wiki/([^"#?]+)"', pagina_html):
+        t = urllib.parse.unquote(href)
+        if t.startswith(alvo) and t not in vistos:
+            vistos.append(t)
+    return vistos
+
+
+def _ws_obra(pagina: str, nivel: int = 0) -> list[str]:
+    """Parágrafos da obra: os da própria página ou, se tiver capítulos, os dos capítulos (até 2 níveis)."""
+    h = _ws_html(pagina) or ""
+    subs = _ws_subpaginas(h, pagina) if nivel < 2 else []
+    if not subs:
+        return _ws_paragrafos(h)
+    return [p for s in subs for p in _ws_obra(s, nivel + 1)]
+
+
+def download_wikisource(work: dict, pasta: Path = RAW) -> Path:
+    """Descarrega uma obra do Wikisource (com cache): a versão para impressão do texto integral, se existir e
+    tiver texto; senão, capítulo a capítulo. Grava um parágrafo por linha, separados por uma linha em branco."""
+    dest = pasta / f"{work['id']}.txt"
+    if dest.exists() and dest.stat().st_size > 1000:
+        return dest
+    pagina = work["wikisource"]
+    h = _ws_html("Anexo:Imprimir/" + pagina)
+    paras = _ws_paragrafos(h) if h else []
+    if sum(len(p.split()) for p in paras) < 5000:  # sem versão para impressão, ou vazia
+        paras = _ws_obra(pagina)
+    if sum(len(p.split()) for p in paras) < 5000:
+        raise RuntimeError(f"Wikisource '{pagina}': texto insuficiente ({sum(len(p.split()) for p in paras)} palavras)")
+    pasta.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(("\n\n".join(paras) + "\n").encode("utf-8"))
+    return dest
 
 
 # --------------------------------------------------------------------------- limpeza
@@ -239,7 +314,7 @@ def segment(paragraphs: list[str], target: int = 400, max_words: int = 500, min_
 
 # --------------------------------------------------------------------------- construção
 def clean_work(raw_text: str, work: dict) -> list[str]:
-    t = strip_gutenberg(raw_text)
+    t = raw_text if work.get("wikisource") else strip_gutenberg(raw_text)  # o Wikisource não tem cabeçalho a tirar
     t = cut_markers(t, work.get("start_marker"), work.get("end_marker"))
     paras = [normalize_typography(p) for p in to_paragraphs(t)]
     return [p for p in paras if p]
@@ -377,7 +452,7 @@ def main(argv=None) -> int:
         falhas = []
         for _, w in iter_works(cfg):
             try:
-                p = download(w["id"])
+                p = download_wikisource(w) if w.get("wikisource") else download(w["id"])
                 print(f"ok  {w['id']:>6}  {w['title']}  ({p.stat().st_size // 1024} KB)")
             except RuntimeError as e:
                 falhas.append(str(e))

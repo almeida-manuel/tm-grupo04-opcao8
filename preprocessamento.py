@@ -29,7 +29,10 @@ import corpus as c
 NLTK_DADOS = c.ROOT / "data" / "nltk_data"
 PALAVRA = r"\w+"                  # a tokenização de corpus.py e de classificacao.py: d'elle -> d + elle
 COM_APOSTROFO = r"\w+(?:'\w+)*"  # a alternativa: d'elle fica uma só forma
-CURTOS = {"eca": "Eça", "camilo": "Camilo", "dinis": "Dinis", "herculano": "Herculano", "fialho": "Fialho"}
+CURTOS = {"eca": "Eça", "camilo": "Camilo", "dinis": "Dinis", "herculano": "Herculano", "fialho": "Fialho",
+          "machado": "Machado", "alencar": "Alencar", "pimentel": "Pimentel", "chagas": "Chagas", "osorio": "Osório",
+          "teixeira": "Teixeira", "julia": "Júlia", "aluisio": "Aluísio", "macedo": "Macedo", "bernardo": "Bernardo",
+          "lima": "Lima", "tavora": "Távora", "coelho": "Coelho Neto", "caminha": "Caminha"}
 PONTUACAO = {"vírgula": r",", "ponto e vírgula": r";", "dois pontos": r":", "exclamação": r"!",
              "interrogação": r"\?", "reticências": r"\.\.\.|…", "travessão": r"--"}
 REFERENCIA = "Minúsculas (referência)"

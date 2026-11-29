@@ -1,7 +1,10 @@
 # Grupo 04 — Opção 8: atribuição de autoria literária (Text Mining, IIA 2026/27)
 
-Corpus de ficção em prosa de cinco autores portugueses oitocentistas (Eça de Queirós, Camilo Castelo Branco,
-Júlio Dinis, Alexandre Herculano, Fialho de Almeida), obtido do Projeto Gutenberg. Os textos **não** estão
+Corpus de ficção em prosa de 19 autores de língua portuguesa (séc. XIX e início do XX), com 121 obras do Projeto
+Gutenberg e do Wikisource em português: 9 portugueses (Eça de Queirós, Camilo Castelo Branco, Júlio Dinis,
+Alexandre Herculano, Fialho de Almeida, Alberto Pimentel, Pinheiro Chagas, Ana de Castro Osório, Teixeira de
+Queirós) e 10 brasileiros (Machado de Assis, José de Alencar, Aluísio Azevedo, Joaquim Manuel de Macedo, Bernardo
+Guimarães, Lima Barreto, Franklin Távora, Coelho Neto, Adolfo Caminha, Júlia Lopes de Almeida). Os textos **não** estão
 no repositório: o script descarrega-os.
 
 ## Correr (Colab ou computador)
@@ -22,7 +25,9 @@ Passos separados: `python corpus.py download | build | report`.
 
 O que acontece:
 
-1. `download` — descarrega os 20 ebooks para `data/raw/` (cache; pausa de 2 s entre pedidos). Um ebook em cache
+1. `download` — descarrega as 121 obras para `data/raw/` (cache; pausa de 2 s entre pedidos). Se o gutenberg.org
+   não responder, usa o espelho oficial gutenberg.pglaf.org, que dá os mesmos ficheiros. As obras do Wikisource
+   (campo `wikisource` no `corpus.yaml`) vêm pela API oficial, capítulo a capítulo, só com os parágrafos do texto. Um ebook em cache
    com quebras de linha duplicadas volta a ser descarregado.
 2. `build` — remove cabeçalho/licença do Gutenberg, notas, números de página e títulos; junta as linhas dos
    parágrafos; uniformiza a tipografia da transcrição (itálicos, travessões, apóstrofos e aspas); normaliza a

@@ -157,3 +157,26 @@ def test_config_sem_ids_repetidos_e_um_teste_por_autor():
     assert len(ids) == len(set(ids))
     for a in cfg["authors"]:
         assert sum(bool(w.get("test")) for w in a["works"]) == 1, a["name"]
+
+
+WS_HTML = """<div class="headertemplate"><span>O Livro por Autor</span></div>
+<p>Primeiro par&#225;grafo,<sup class="reference"><a href="#n1">[1]</a></sup> com <i>it&#225;lico</i>.<br/>Linha seguinte.
+</p><p><span class="pagenum ws-pagenum" id="7"></span>Segundo   par&#225;grafo.</p><p> </p>
+<a href="/wiki/O_Livro/II">II</a> <a href="/wiki/O_Livro/I">I</a> <a href="/wiki/O_Livro/II">II</a>
+<a href="/wiki/Autor:Autor">Autor</a> <a href="/wiki/O_Livro_Outro">outro</a> <a href="/wiki/O_Livro/I#cap">I</a>"""
+
+
+def test_wikisource_paragrafos_sem_notas_nem_etiquetas():
+    ps = c._ws_paragrafos(WS_HTML)
+    assert ps == ["Primeiro parágrafo, com itálico. Linha seguinte.", "Segundo parágrafo."]
+
+
+def test_wikisource_capitulos_pela_ordem_do_indice_sem_repetir():
+    assert c._ws_subpaginas(WS_HTML, "O Livro") == ["O_Livro/II", "O_Livro/I"]
+
+
+def test_wikisource_sem_cabecalho_do_gutenberg():
+    texto = "Primeira linha\nde um parágrafo.\n\nSegundo parágrafo."
+    assert c.clean_work(texto, {"wikisource": "O Livro"}) == ["Primeira linha de um parágrafo.", "Segundo parágrafo."]
+    with pytest.raises(ValueError):  # sem o campo wikisource, procura o cabeçalho do Gutenberg
+        c.clean_work(texto, {})

@@ -3,6 +3,19 @@
 # test: true  -> obra inteira reservada para o teste final (NÃO usar em desenvolvimento).
 #   Escolhida por sorteio (random.Random(20261031), uma obra por autor, pela ordem desta lista),
 #   antes de qualquer modelo. Só se altera antes de haver resultados, e a alteração fica no git.
+# Alargamento de 28-11-2026 (recomendação dos docentes no checkpoint), antes de abrir o teste e de correr modelos
+#   com as obras novas: dois autores brasileiros, Machado de Assis e José de Alencar, com uma obra de teste cada,
+#   sorteada pela mesma regra com random.Random(20261128) (rng.choice, pela ordem desta lista: obras por ano da
+#   1.ª publicação); e 3 romances do Camilo, sorteados com random.Random(20261128).sample entre 15 elegíveis,
+#   todos no desenvolvimento (a obra de teste do Camilo não muda). Critérios e sorteio em docs/fontes_dados.md.
+# Alargamento de 29-11-2026 (pedido de pelo menos 100 obras), antes de correr modelos com as obras novas: o resto
+#   dos romances elegíveis do Camilo, mais 2 obras do Eça, 1 do Machado, 12 do Alencar, 1 do Júlio Dinis e 12 autores
+#   novos (4 portugueses e 8 brasileiros). Fontes: Gutenberg e Wikisource em português (campo `wikisource`; id =
+#   10 000 000 + número da página). Nas obras de 29-11 os marcadores tiram o que não é do autor (créditos, editora,
+#   catálogos, índices, erratas, notas de transcrição e de editores, prefácios de outros); os prefácios e as
+#   dedicatórias do próprio autor ficam. Obra de teste de cada autor novo: random.Random(20261129).choice, obras por
+#   ordem alfabética do título. `published: null` = por preencher. Critérios em docs/fontes_dados.md.
+# country: PT (Portugal) ou BR (Brasil), informativo.
 # kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
 # published: ano da 1.ª publicação em livro (confirmado pelo grupo a 06-11-2026).
 # edition / edition_year: edição transcrita no ebook, lida na folha de rosto ou no cólofon
@@ -23,6 +36,7 @@ settings:
 authors:
   - name: Eça de Queirós
     key: eca
+    country: PT
     works:
       - {id: 42942, title: "O Primo Bazilio", kind: novel, published: 1878, edition: "2.ª ed., revista; Porto: Chardron", edition_year: 1878, start_marker: 'Tinham\s+dado\s+onze\s+horas\s+no\s+_?cuco_?', end_marker: 'E\s+foram\s+tomar\s+Xerez\s+á\s+_?Taverna\s+Ingleza_?\.'}
       - {id: 31971, title: "O Crime do Padre Amaro", kind: novel, published: 1875, edition: "3.ª ed., inteiramente refundida; Porto: Chardron", edition_year: 1889, start_marker: 'Foi\s+no\s+domingo\s+de\s+Paschoa\s+que\s+se\s+soube\s+em\s+Leiria', end_marker: 'patria\s+para\s+sempre\s+passada,\s+memoria\s+quasi\s+perdida!'}
@@ -34,24 +48,51 @@ authors:
       - {id: 18220, title: "A Cidade e as Serras", kind: novel, published: 1901, edition: "Porto: Livraria Chardron, de Lello & Irmão", edition_year: 1901, start_marker: 'O\s+meu\s+amigo\s+Jacintho\s+nasceu\s+n''um\s+palacio,', end_marker: 'para\s+o\s+Castello\s+da\s+Gran-Ventura!'}
       - {id: 16384, title: "O Mandarim", kind: novel, published: 1880, edition: "Porto e Braga: Chardron", edition_year: 1880, start_marker: 'Eu\s+chamo-me\s+Theodoro', end_marker: 'meu\s+semelhante\s+e\s+meu\s+irmão!'}
       #confirmar capitulos I II III
+      # acrescentadas a 29-11-2026
+      - {id: 31347, title: "Contos", kind: collection, published: null, edition: "PORTO--Imprensa Moderna", edition_year: 1913, start_marker: 'Começou[\W_]+por[\W_]+me[\W_]+dizer[\W_]+que[\W_]+o', end_marker: 'e[\W_]+sorrindo[\W_]+Jesus[\W_]+disse[\W_]+à[\W_]+criança[^\w\s]*'}
+      - {id: 68986, title: "Prosas Barbaras", kind: collection, published: null, edition: "LIVRARIA CHARDRON", edition_year: 1903, start_marker: 'Na[\W_]+margem[\W_]+do[\W_]+papel[\W_]+marcado[\W_]+onde', end_marker: 'dos[\W_]+seus[\W_]+subiu[\W_]+para[\W_]+a[\W_]+Galilea[^\w\s]*'}
 
   - name: Camilo Castelo Branco
     key: camilo
+    country: PT
     works:
       - {id: 16425, title: "Amor de Perdição", kind: novel, published: 1862, edition: "Porto: N. Moré", edition_year: 1862, start_marker: 'Domingos\s+José\s+Correia\s+Botelho\s+de\s+Mesquita\s+e\s+Menezes,\s+fidalgo\s+de\s+linhagem,', end_marker: 'Eram,\s+como\s+sabem,\s+a\s+correspondencia\s+de\s+Thereza\s+e\s+Simão.'}
       - {id: 17927, title: "A Queda d'um Anjo", kind: novel, published: 1866, edition: "Lisboa: Livraria de Campos Junior", edition_year: 1866, test: true, start_marker: 'Calisto\s+Eloy\s+de\s+Silos\s+e\s+Benevides\s+de\s+Barbuda,\s+morgado', end_marker: 'mais\s+vantajoso\s+que\s+o\s+do\s+anno\s+passado.'}
       - {id: 68905, title: "A Brazileira de Prazins", kind: novel, published: 1882, edition: "conforme a 1.ª, revista pelo autor; Porto: Livraria Lello (Colecção Lusitânia)", edition_year: null, start_marker: 'Martha\s+era\s+filha\s+de\s+um\s+lavrador\s+mediano', end_marker: 'que\s+os\s+egoistas\s+e\s+os\s+papagaios\s+viviam\s+cento\s+e\s+cincoenta\s+annos.'}
       - {id: 62624, title: "O Bem e o Mal", kind: novel, published: 1863, edition: "6.ª ed.; Lisboa: Parceria António Maria Pereira", edition_year: 1910, start_marker: 'Apresento\s+o\s+sr\.\s+Ladislau\s+Tiberio', end_marker: 'As\s+demazias\s+da\s+dignidade\s+são\s+uma\s+impertinencia.'}
+      # acrescentados a 28-11-2026 (sorteio entre 15 romances elegíveis; ver docs/fontes_dados.md)
+      - {id: 22977, title: "Lagrimas Abençoadas", kind: novel, published: 1857, edition: "Lisboa: Parceria António Maria Pereira", edition_year: 1906, start_marker: 'Disseram[\W_]+muitos[\W_]+dos[\W_]+que[\W_]+estavam[\W_]+em', end_marker: 'apostolos[\W_]+a[\W_]+glorifica[\W_]+lo[\W_]+na[\W_]+terra[^\w\s]*'}
+      - {id: 29435, title: "O que fazem mulheres", kind: novel, published: 1858, edition: "Lisboa: Parceria António Maria Pereira", edition_year: 1907, start_marker: 'É[\W_]+uma[\W_]+historia[\W_]+que[\W_]+faz[\W_]+arripiar', end_marker: 'anjos[\W_]+a[\W_]+levem[\W_]+d[\W_]+este[\W_]+desterro[^\w\s]*'}
+      - {id: 33788, title: "Estrellas Propicias", kind: novel, published: 1863, edition: "Porto: Viuva Moré", edition_year: 1863, start_marker: 'Navegando[\W_]+contra[\W_]+a[\W_]+corrente[\W_]+do[\W_]+Lima', end_marker: 'grande[\W_]+democrata[\W_]+se[\W_]+está[\W_]+alli[\W_]+criando[^\w\s]*'}
+      # acrescentadas a 29-11-2026
+      - {id: 21406, title: "Novellas do Minho", kind: collection, published: null, edition: "Parceria ANTONIO MARIA PEREIRA", edition_year: 1903, start_marker: 'Isto[\W_]+de[\W_]+querer[\W_]+ter[\W_]+graça[\W_]+e', end_marker: 'notavel[\W_]+escriptor[\W_]+politico[\W_]+fallecido[\W_]+em[\W_]+1850[^\w\s]*'}
+      - {id: 23345, title: "A Gratidão", kind: novel, published: null, edition: null, edition_year: null, start_marker: 'Estavamos[\W_]+nos[\W_]+ultimos[\W_]+dias[\W_]+de[\W_]+Dezembro', end_marker: 'e[\W_]+reconhecido[\W_]+aos[\W_]+beneficios[\W_]+que[\W_]+recebera[^\w\s]*'}
+      - {id: 26017, title: "O Regicida", kind: novel, published: null, edition: "Livraria Editora de Mattos Moreira E Comp.ª", edition_year: 1874, start_marker: 'De[\W_]+lavra[\W_]+nossa[\W_]+n[\W_]+este[\W_]+romance', end_marker: 'mingua[\W_]+de[\W_]+legitimos[\W_]+abdicára[\W_]+no[\W_]+primo[^\w\s]*'}
+      - {id: 26025, title: "Carlota Angela", kind: novel, published: null, edition: "Em casa de A. R. da Cruz Coutinho--Editor", edition_year: 1874, start_marker: 'Norberto[\W_]+de[\W_]+Meirelles[\W_]+e[\W_]+sua[\W_]+mulher[\W_]+D', end_marker: 'vossa[\W_]+passagem[\W_]+na[\W_]+terra[\W_]+deixou[\W_]+vestigios[^\w\s]*'}
+      - {id: 26110, title: "O Olho de Vidro", kind: novel, published: null, edition: "TYPOGRAPHIA", edition_year: 1918, start_marker: 'O[\W_]+eminente[\W_]+bibliographo[\W_]+e[\W_]+meu[\W_]+prezado', end_marker: 'Veja[\W_]+Barbosa[\W_]+Biblioth[\W_]+Lusit[^\w\s]*'}
+      - {id: 26988, title: "Amor de Salvação", kind: novel, published: null, edition: "EM CASA DA VIUVA MORÉ--EDITORA", edition_year: 1864, start_marker: 'Peço[\W_]+licença[\W_]+para[\W_]+inscrever[\W_]+o[\W_]+seu', end_marker: 'o[\W_]+amor[\W_]+angelico[\W_]+dos[\W_]+nossos[\W_]+filhinhos[^\w\s]*'}
+      - {id: 27541, title: "Agulha em Palheiro", kind: novel, published: null, edition: "Parceria ANTONIO MARIA PEREIRA", edition_year: 1904, start_marker: 'Ao[\W_]+poeta[\W_]+das[\W_]+creanças[\W_]+das[\W_]+flores', end_marker: 'carta[\W_]+com[\W_]+atrazo[\W_]+de[\W_]+oito[\W_]+dias[^\w\s]*'}
+      - {id: 30176, title: "O Carrasco de Victor Hugo José Alves", kind: novel, published: null, edition: "Victor Hugo José Alves", edition_year: 1902, start_marker: 'Á[\W_]+volta[\W_]+de[\W_]+uma[\W_]+mesa[\W_]+do', end_marker: 'este[\W_]+paiz[\W_]+se[\W_]+não[\W_]+encontrarem[\W_]+mulatos[^\w\s]*'}
+      - {id: 30571, title: "Fanny", kind: novel, published: null, edition: "PARCERIA ANTONIO MARIA PEREIRA", edition_year: 1903, start_marker: 'A[\W_]+caza[\W_]+está[\W_]+situada[\W_]+de[\W_]+esguêlha', end_marker: 'aquella[\W_]+que[\W_]+eu[\W_]+amei[\W_]+de[\W_]+mais[^\w\s]*'}
+      - {id: 31694, title: "Estrellas Funestas", kind: novel, published: null, edition: "PARCERIA ANTONIO MARIA PEREIRA", edition_year: 1906, start_marker: 'Venho[\W_]+já[\W_]+a[\W_]+declarar[\W_]+que[\W_]+me', end_marker: 'escreve[\W_]+historia[\W_]+e[\W_]+não[\W_]+o[\W_]+romance[^\w\s]*'}
+      - {id: 63461, title: "O Romance d'um Homem Rico", kind: novel, published: null, edition: "LIVRARIA ELYSIO", edition_year: 1890, start_marker: 'Este[\W_]+foi[\W_]+o[\W_]+mais[\W_]+querido[\W_]+dos[\W_]+meus[\W_]+romances[\W_]+e', end_marker: 'segue[\W_]+se[\W_]+a[\W_]+primeira[\W_]+da[\W_]+santificação[^\w\s]*'}
+      - {id: 68932, title: "O Esqueleto", kind: novel, published: null, edition: "Requisições á Parceria Antonio Maria Pereira", edition_year: 1902, start_marker: 'Em[\W_]+quanto[\W_]+á[\W_]+influencia[\W_]+do[\W_]+romance', end_marker: 'mundo[\W_]+se[\W_]+ella[\W_]+era[\W_]+tão[\W_]+formosa[^\w\s]*'}
+      - {id: 70664, title: "O Sangue", kind: novel, published: null, edition: "PARCERIA ANTONIO MARIA PEREIRA", edition_year: 1907, start_marker: 'Como[\W_]+tu[\W_]+estás[\W_]+conservado[\W_]+homem', end_marker: 'que[\W_]+foi[\W_]+casado[\W_]+com[\W_]+sua[\W_]+mãe[^\w\s]*'}
+      - {id: 10017679, title: "Os Brilhantes do Brasileiro", kind: novel, published: null, edition: "4 ed. Lisboa: A. M. Pereira, 1904. página Folha de rosto", edition_year: 1904, wikisource: "Os Brilhantes do Brasileiro", start_marker: 'Em[\W_]+um[\W_]+frigidíssimo[\W_]+dia[\W_]+de[\W_]+janeiro', end_marker: 'despejo[\W_]+da[\W_]+corrupção[\W_]+política[\W_]+nos[\W_]+títulos[^\w\s]*'}
 
   - name: Júlio Dinis
     key: dinis
+    country: PT
     works:
       - {id: 29120, title: "A Morgadinha dos Cannaviaes", kind: novel, published: 1868, edition: "17.ª ed.; Lisboa: J. Rodrigues & C.ª", edition_year: 1920, start_marker: 'Ao\s+cair\s+de\s+uma\s+tarde\s+de\s+dezembro', end_marker: 'conhecida\s+pelo\s+nome\s+de\s+«Morgadinha\s+dos\s+Cannaviaes».'}
       - {id: 16428, title: "Os Fidalgos da Casa Mourisca", kind: novel, published: 1871, edition: "Porto: Typographia do Jornal do Porto", edition_year: 1871, start_marker: 'A\s+tradição\s+popular\s+em\s+Portugal', end_marker: 'encerrasse\s+um\s+fermento\s+de\s+felicidade.'}
       - {id: 16443, title: "Uma Família Ingleza", kind: novel, published: 1868, edition: "3.ª ed.; Porto: A. R. da Cruz Coutinho", edition_year: 1875, test: true, start_marker: 'Entre\s+os\s+subditos\s+da\s+rainha\s+Victoria', end_marker: 'palavras\s+inintelligiveis,\s+saiu\s+para\s+não\s+voltar.'}
+      # acrescentadas a 29-11-2026
+      - {id: 10012604, title: "As Pupilas do Senhor Reitor", kind: novel, published: null, edition: null, edition_year: null, wikisource: "As Pupilas do Senhor Reitor", start_marker: 'José[\W_]+das[\W_]+Dornas[\W_]+era[\W_]+um[\W_]+lavrador', end_marker: 'vezes[\W_]+sonham[\W_]+ao[\W_]+pensarem[\W_]+no[\W_]+futuro[^\w\s]*'}
 
   - name: Alexandre Herculano
     key: herculano
+    country: PT
     works:
       - {id: 45966, title: "Eurico, o Presbytero", kind: novel, published: 1844, edition: "5.ª ed.; Lisboa: Imprensa Nacional", edition_year: 1864, start_marker: 'A\s+raça\s+dos\s+wisigodos\s+conquistadora', end_marker: 'sangue\s+a\s+dourada\s+vermelhidão\s+da\s+aurora.'}
       - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, published: 1851, edition: "2.ª ed. (nota do transcritor)", edition_year: 1858, test: true, start_marker: 'O\s+guadamellato\s+é\s+uma\s+ribeira', end_marker: '"Olhem\s+que\s+foi\s+forte\s+perda!"'}
@@ -59,8 +100,167 @@ authors:
 
   - name: Fialho de Almeida
     key: fialho 
+    country: PT
     works:
       - {id: 70819, title: "Contos", kind: collection, published: 1881, edition: "Porto e Braga: Chardron", edition_year: 1881, test: true, start_marker: 'A\s+taberna\s+do\s+_?Pescada_?\s+ficava\s+mesmo', end_marker: 'verdugo\s+que\s+se\s+chama:\s+o\s+Pensamento.'}
       - {id: 63080, title: "A Cidade do Vicio", kind: collection, published: 1882, edition: "Porto: Ernesto Chardron", edition_year: 1882, start_marker: 'Insupportavel,\s+em\s+Lisboa', end_marker: 'É\s+preciso\s+estar\s+lá\s+d’aqui\s+a\s+uma\s+hora...'}
-      - {id: 22622, title: "Aves Migradoras", kind: collection, published: 1921, edition: "4.º milhar; Lisboa: Livraria Clássica Editora", edition_year: 1922, start_marker: '--Mas\s+tu\s+és\s+minha\s+amiga', end_marker: 'n''um\s+lago\s+cerulo\s+de\s+promessas\s+d''amor.'}   # contos (Fiction / Short stories) 
+      - {id: 22622, title: "Aves Migradoras", kind: collection, published: 1921, edition: "4.º milhar; Lisboa: Livraria Clássica Editora", edition_year: 1922, start_marker: '--Mas\s+tu\s+és\s+minha\s+amiga', end_marker: 'n''um\s+lago\s+cerulo\s+de\s+promessas\s+d''amor.'}   # contos (Fiction / Short stories)
+
+  # Autores acrescentados a 28-11-2026. Obras por ano da 1.ª publicação (a ordem conta para o sorteio do teste).
+  # Ficaram de fora: Relíquias de Casa Velha (tem ensaios e teatro), O Guarany (está em dois ebooks), traduções e poesia.
+  - name: Machado de Assis
+    key: machado
+    country: BR
+    works:
+      - {id: 53101, title: "A Mão e a Luva", kind: novel, published: 1874, edition: "Rio de Janeiro e Paris: Livraria Garnier", edition_year: 1919, start_marker: 'Mas[\W_]+que[\W_]+pretendes[\W_]+fazer[\W_]+agora', end_marker: 'tivesse[\W_]+sido[\W_]+feita[\W_]+para[\W_]+aquella[\W_]+mão[^\w\s]*'}
+      - {id: 67162, title: "Helena", kind: novel, published: 1876, edition: "Rio de Janeiro: B. L. Garnier", edition_year: 1876, start_marker: 'O[\W_]+conselheiro[\W_]+Vale[\W_]+morreu[\W_]+ás[\W_]+7', end_marker: 'o[\W_]+terceiro[\W_]+beijo[\W_]+de[\W_]+seu[\W_]+pae[^\w\s]*'}
+      - {id: 67780, title: "Yayá Garcia", kind: novel, published: 1878, edition: "Rio de Janeiro e Paris: Livraria Garnier", edition_year: 1919, start_marker: 'Luiz[\W_]+Garcia[\W_]+transpunha[\W_]+a[\W_]+soleira[\W_]+da', end_marker: 'cousa[\W_]+escapa[\W_]+ao[\W_]+naufragio[\W_]+das[\W_]+illusões[^\w\s]*'}
+      - {id: 54829, title: "Memorias Posthumas de Braz Cubas", kind: novel, published: 1881, edition: "Rio de Janeiro: Typographia Nacional", edition_year: 1881, start_marker: 'Algum[\W_]+tempo[\W_]+hesitei[\W_]+se[\W_]+devia[\W_]+abrir', end_marker: 'creatura[\W_]+o[\W_]+legado[\W_]+da[\W_]+nossa[\W_]+miseria[^\w\s]*'}
+      - {id: 57001, title: "Papeis Avulsos", kind: collection, published: 1882, edition: "Rio de Janeiro: Lombaerts & C.", edition_year: 1882, start_marker: 'As[\W_]+chronicas[\W_]+da[\W_]+villa[\W_]+de[\W_]+ltaguahy', end_marker: 'do[\W_]+mano[\W_]+ha[\W_]+de[\W_]+comprir[\W_]+se[^\w\s]*'}
+      - {id: 33056, title: "Historias sem Data", kind: collection, published: 1884, edition: "Rio de Janeiro: B. L. Garnier", edition_year: 1884, start_marker: 'Conta[\W_]+um[\W_]+velho[\W_]+manuscripto[\W_]+benedictino[\W_]+que', end_marker: 'ao[\W_]+nosso[\W_]+consul[\W_]+em[\W_]+Changai[\W_]+China[^\w\s]*'}
+      - {id: 55682, title: "Quincas Borba", kind: novel, published: 1891, edition: "Rio de Janeiro: B. L. Garnier", edition_year: 1891, start_marker: 'Rubião[\W_]+fitava[\W_]+a[\W_]+enseada[\W_]+eram[\W_]+oito', end_marker: 'risos[\W_]+e[\W_]+as[\W_]+lagrimas[\W_]+dos[\W_]+homens[^\w\s]*'}
+      - {id: 55752, title: "Dom Casmurro", kind: novel, published: 1899, edition: "Rio de Janeiro e Paris: H. Garnier", edition_year: null, test: true, start_marker: 'Uma[\W_]+noite[\W_]+destas[\W_]+vindo[\W_]+da[\W_]+cidade', end_marker: 'leve[\W_]+Vamos[\W_]+á[\W_]+Historia[\W_]+dos[\W_]+suburbios[^\w\s]*'}
+      - {id: 56737, title: "Esaú e Jacob", kind: novel, published: 1904, edition: "Rio de Janeiro: Livraria Garnier", edition_year: null, start_marker: 'Era[\W_]+a[\W_]+primeira[\W_]+vez[\W_]+que[\W_]+as', end_marker: 'pessoa[\W_]+ao[\W_]+pranto[\W_]+ou[\W_]+ao[\W_]+silencio[^\w\s]*'}
+      - {id: 55797, title: "Memorial de Ayres", kind: novel, published: 1908, edition: "Rio de Janeiro e Paris: H. Garnier", edition_year: null, start_marker: 'Ora[\W_]+bem[\W_]+faz[\W_]+hoje[\W_]+um[\W_]+anno', end_marker: 'os[\W_]+a[\W_]+saudade[\W_]+de[\W_]+si[\W_]+mesmos[^\w\s]*'}
+      # acrescentadas a 29-11-2026
+      - {id: 10014428, title: "Ressurreição", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Ressurreição (Machado de Assis)", start_marker: 'Este[\W_]+foi[\W_]+o[\W_]+meu[\W_]+primeiro[\W_]+romance', end_marker: 'confiança[\W_]+e[\W_]+a[\W_]+memória[\W_]+das[\W_]+ilusões[^\w\s]*'}
+
+  - name: José de Alencar
+    key: alencar
+    country: BR
+    works:
+      - {id: 44540, title: "Cinco Minutos", kind: novel, published: 1856, edition: "Rio de Janeiro: Typ. Mont'Alverne", edition_year: 1894, test: true, start_marker: 'É[\W_]+uma[\W_]+historia[\W_]+curiosa[\W_]+a[\W_]+que', end_marker: 'revelar[\W_]+nossa[\W_]+felicidade[\W_]+ao[\W_]+mundo[\W_]+invejoso[^\w\s]*'}
+      - {id: 67740, title: "Iracema", kind: novel, published: 1865, edition: "Lisboa: Companhia Nacional Editora", edition_year: 1890, start_marker: 'Verdes[\W_]+mares[\W_]+bravios[\W_]+de[\W_]+minha[\W_]+terra', end_marker: 'Tudo[\W_]+passa[\W_]+sobre[\W_]+a[\W_]+terra[^\w\s]*'}
+      - {id: 67831, title: "A Pata da Gazella", kind: novel, published: 1870, edition: "Rio de Janeiro: B. L. Garnier", edition_year: 1870, start_marker: 'Estava[\W_]+parada[\W_]+na[\W_]+rua[\W_]+da[\W_]+Quitanda', end_marker: 'foi[\W_]+esmagado[\W_]+pela[\W_]+pata[\W_]+da[\W_]+gazella[^\w\s]*'}
+      - {id: 38496, title: "Ubirajara", kind: novel, published: 1874, edition: "Rio de Janeiro: Francisco Alves; Paris e Lisboa: Aillaud, Alves & C.ª", edition_year: 1911, start_marker: 'Pela[\W_]+marjem[\W_]+do[\W_]+grande[\W_]+rio[\W_]+caminha', end_marker: 'ainda[\W_]+nas[\W_]+marjens[\W_]+do[\W_]+grande[\W_]+rio[^\w\s]*'}
+      # acrescentadas a 29-11-2026
+      - {id: 10007224, title: "Senhora", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Senhora", start_marker: 'Este[\W_]+livro[\W_]+como[\W_]+os[\W_]+dois[\W_]+que', end_marker: 'hino[\W_]+misterioso[\W_]+do[\W_]+santo[\W_]+amor[\W_]+conjugal[^\w\s]*'}
+      - {id: 10014312, title: "Lucíola", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Lucíola", start_marker: 'A[\W_]+senhora[\W_]+estranhou[\W_]+na[\W_]+última[\W_]+vez', end_marker: 'o[\W_]+que[\W_]+eu[\W_]+não[\W_]+pude[\W_]+exprimir[^\w\s]*'}
+      - {id: 10021594, title: "Diva", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Diva", start_marker: 'Envio[\W_]+lhe[\W_]+outro[\W_]+perfil[\W_]+de[\W_]+mulher', end_marker: 'é[\W_]+outro[\W_]+privilégio[\W_]+da[\W_]+língua[\W_]+portuguesa[^\w\s]*'}
+      - {id: 10030735, title: "Sonhos d'Ouro", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Sonhos D'ouro", start_marker: 'Ainda[\W_]+romance', end_marker: 'chegar[\W_]+a[\W_]+ela[\W_]+a[\W_]+seu[\W_]+tempo[^\w\s]*'}
+      - {id: 10015418, title: "O Gaúcho", kind: novel, published: null, edition: "Rio de Janeiro: B. L. Garnier, 1870. v. 1, página Folha de rosto", edition_year: 1870, wikisource: "O Gaúcho", start_marker: 'Que[\W_]+significa[\W_]+este[\W_]+nome[\W_]+Sênio[\W_]+no', end_marker: 'uma[\W_]+trepadeira[\W_]+estrelava[\W_]+suas[\W_]+pétalas[\W_]+aveludadas[^\w\s]*'}
+      - {id: 10015373, title: "O Sertanejo", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Sertanejo", start_marker: 'Esta[\W_]+imensa[\W_]+campina[\W_]+que[\W_]+se[\W_]+dilata', end_marker: 'relento[\W_]+durante[\W_]+as[\W_]+noites[\W_]+do[\W_]+inverno[^\w\s]*'}
+      - {id: 10015537, title: "Til", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Til", start_marker: 'Eram[\W_]+dous[\W_]+ele[\W_]+e[\W_]+ela[\W_]+ambos', end_marker: 'Era[\W_]+a[\W_]+flor[\W_]+da[\W_]+caridade[\W_]+almasóror[^\w\s]*'}
+      - {id: 10118900, title: "O Tronco do Ipê", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Tronco do Ipê", start_marker: 'Era[\W_]+linda[\W_]+a[\W_]+situação[\W_]+da[\W_]+fazenda', end_marker: 'velho[\W_]+sepultou[\W_]+junto[\W_]+ao[\W_]+tronco[\W_]+doipê[^\w\s]*'}
+      - {id: 10021596, title: "Encarnação", kind: novel, published: null, edition: "Rio de Janeiro: Typ. de G. Leuzinger &amp; Filhos, 1893", edition_year: 1893, wikisource: "Encarnação (José de Alencar)", start_marker: 'Conheci[\W_]+outrora[\W_]+uma[\W_]+família[\W_]+que[\W_]+morava', end_marker: 'marido[\W_]+o[\W_]+rostinho[\W_]+gracioso[\W_]+da[\W_]+filha[^\w\s]*'}
+      - {id: 10002330, title: "A Viuvinha", kind: novel, published: null, edition: "Rio de Janeiro: Typ. do Correio Mercantil, 1860. página Folha de rosto", edition_year: 1860, wikisource: "A Viuvinha", start_marker: 'Se[\W_]+passasse[\W_]+ha[\W_]+dez[\W_]+annos[\W_]+pela', end_marker: 'soube[\W_]+todos[\W_]+os[\W_]+incidentes[\W_]+desta[\W_]+história[^\w\s]*'}
+      - {id: 10016431, title: "Guerra dos Mascates", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Guerra dos Mascates", start_marker: 'A[\W_]+tarde[\W_]+do[\W_]+dia[\W_]+1º[\W_]+de', end_marker: 'não[\W_]+lhe[\W_]+era[\W_]+dado[\W_]+conjurá[\W_]+la[^\w\s]*'}
+      - {id: 10016338, title: "O Guarani", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Guarani", start_marker: 'De[\W_]+um[\W_]+dos[\W_]+cabeços[\W_]+da[\W_]+Serra', end_marker: 'E[\W_]+sumiu[\W_]+se[\W_]+no[\W_]+horizonte[^\w\s]*'}
  
+
+  # Autores acrescentados a 29-11-2026. Obras por ordem alfabética do título (a ordem conta para o sorteio).
+  # Obra de teste de cada um sorteada com random.Random(20261129).choice, pela ordem desta lista de autores.
+
+  - name: Alberto Pimentel
+    key: pimentel
+    country: PT
+    works:
+      - {id: 62574, title: "A Guerrilha de Frei Simão", kind: novel, published: null, edition: "Typographia e Stereotypia Moderna", edition_year: 1895, test: true, start_marker: 'Passei[\W_]+o[\W_]+dia[\W_]+9[\W_]+de[\W_]+setembro', end_marker: 'uma[\W_]+das[\W_]+glorias[\W_]+do[\W_]+episcopado[\W_]+francez[^\w\s]*'}
+      - {id: 35982, title: "A Ultima Ceia do Doutor Fausto", kind: novel, published: null, edition: "TYPOGRAPHIA DE ANTONIO JOSÉ DA SILVA", edition_year: 1876, start_marker: 'Snr[\W_]+Conselheiro[\W_]+Telles[\W_]+de[\W_]+Vasconcellos', end_marker: 'a[\W_]+ultima[\W_]+ceia[\W_]+do[\W_]+dr[\W_]+Fausto[^\w\s]*'}
+      - {id: 45840, title: "Historias de Reis e Principes", kind: collection, published: null, edition: "LIVRARIA GUTENBERG—Editora", edition_year: 1890, start_marker: 'Fernão[\W_]+da[\W_]+Silveira[\W_]+filho[\W_]+primogenito[\W_]+do', end_marker: 'as[\W_]+respectivas[\W_]+mamãs[\W_]+os[\W_]+vão[\W_]+buscar[^\w\s]*'}
+      - {id: 62853, title: "Idyllios á Beira d'Agua", kind: novel, published: null, edition: "«A EDITORA»", edition_year: 1903, start_marker: 'Subi[\W_]+em[\W_]+julho[\W_]+d[\W_]+este[\W_]+anno', end_marker: 'é[\W_]+o[\W_]+meu[\W_]+auxiliar[\W_]+Isaias[\W_]+4[^\w\s]*'}
+      - {id: 34719, title: "Noites de Cintra", kind: collection, published: null, edition: "PARCERIA ANTONIO MARIA PEREIRA", edition_year: 1908, start_marker: 'Eramos[\W_]+dez[\W_]+e[\W_]+tinhamos[\W_]+combinado[\W_]+por', end_marker: 'Não[\W_]+respondia[\W_]+elle[^\w\s]*'}
+      - {id: 33749, title: "O Annel Mysterioso", kind: novel, published: null, edition: "Sociedade Editora", edition_year: 1904, start_marker: 'Este[\W_]+é[\W_]+um[\W_]+dos[\W_]+romances[\W_]+da', end_marker: 'director[\W_]+Francisco[\W_]+Alves[\W_]+da[\W_]+Soledade[\W_]+capellão[^\w\s]*'}
+
+  - name: Pinheiro Chagas
+    key: chagas
+    country: PT
+    works:
+      - {id: 69353, title: "A Flor Secca", kind: novel, published: null, edition: "PARCERIA ANTONIO MARIA PEREIRA", edition_year: 1904, start_marker: 'Aqui[\W_]+vem[\W_]+collocar[\W_]+se[\W_]+debaixo[\W_]+da', end_marker: 'regaço[\W_]+consolador[\W_]+do[\W_]+anjo[\W_]+da[\W_]+morte[^\w\s]*'}
+      - {id: 23400, title: "A Lenda da Meia-Noite", kind: novel, published: null, edition: "Parceria A. M. PEREIRA--Livraria editora", edition_year: 1906, test: true, start_marker: 'N[\W_]+um[\W_]+dos[\W_]+sitios[\W_]+mais[\W_]+pittorescos', end_marker: 'em[\W_]+repouso[\W_]+a[\W_]+minha[\W_]+consciencia[\W_]+litteraria[^\w\s]*'}
+      - {id: 29342, title: "Astucias de Namorada, e Um Melodrama em Santo Thyrso", kind: collection, published: null, edition: "TYPOGRAPHIA PROGRESSO", edition_year: 1873, start_marker: 'Este[\W_]+livro[\W_]+é[\W_]+um[\W_]+livro[\W_]+de', end_marker: 'assaltam[\W_]+sempre[\W_]+que[\W_]+ouve[\W_]+um[\W_]+piano[^\w\s]*'}
+
+  - name: Ana de Castro Osório
+    key: osorio
+    country: PT
+    works:
+      - {id: 63488, title: "Ambições", kind: novel, published: null, edition: "LIVRARIA EDITORA", edition_year: 1903, start_marker: 'É[\W_]+na[\W_]+botica[\W_]+d[\W_]+uma[\W_]+villa', end_marker: 'tem[\W_]+por[\W_]+todo[\W_]+o[\W_]+soffrimento[\W_]+physico[^\w\s]*'}
+      - {id: 27155, title: "Infelizes", kind: collection, published: null, edition: null, edition_year: 1898, start_marker: 'Áquelles[\W_]+que[\W_]+no[\W_]+mundo[\W_]+estimo', end_marker: 'amorosa[\W_]+despedida[\W_]+a[\W_]+algum[\W_]+dos[\W_]+seus[^\w\s]*'}
+      - {id: 29968, title: "Quatro Novelas", kind: collection, published: null, edition: "Composto e impresso na Typographia França Amado,", edition_year: 1908, test: true, start_marker: 'Luis[\W_]+sahira[\W_]+para[\W_]+o[\W_]+colegio[\W_]+ainda', end_marker: 'Toda[\W_]+toda[\W_]+a[\W_]+vida[\W_]+uma[\W_]+sacrificada[^\w\s]*'}
+
+  - name: Teixeira de Queirós
+    key: teixeira
+    country: PT
+    works:
+      - {id: 67561, title: "A Nossa Gente", kind: collection, published: null, edition: "Parceria Antonio Maria Pereira|(LIVRARIA-EDITORA)|50, 52—Rua", edition_year: 1900, start_marker: 'Era[\W_]+adoravel[\W_]+no[\W_]+berço[\W_]+pela[\W_]+sua', end_marker: 'recebeu[\W_]+o[\W_]+ultimo[\W_]+beijo[\W_]+de[\W_]+carinho[^\w\s]*'}
+      - {id: 63034, title: "Comedia do Campo III", kind: collection, published: null, edition: "DAVID CORAZZI—EDITOR", edition_year: 1882, test: true, start_marker: 'N[\W_]+uma[\W_]+excellente[\W_]+manhã[\W_]+de[\W_]+um', end_marker: 'Ora[\W_]+eu[\W_]+tamem[\W_]+sou[\W_]+papá[^\w\s]*'}
+      - {id: 62954, title: "Novos Contos", kind: collection, published: null, edition: "TYPOGRAPHIA DE ADOLPHO, MODESTO & C.ª", edition_year: 1887, start_marker: 'Estava[\W_]+na[\W_]+convalescença[\W_]+d[\W_]+um[\W_]+typho', end_marker: 'elle[\W_]+póde[\W_]+deitar[\W_]+resalgar[\W_]+no[\W_]+caldo[^\w\s]*'}
+
+  - name: Júlia Lopes de Almeida
+    key: julia
+    country: BR
+    works:
+      - {id: 69229, title: "A Fallencia", kind: novel, published: null, edition: null, edition_year: 1901, test: true, start_marker: 'O[\W_]+Rio[\W_]+de[\W_]+Janeiro[\W_]+ardia[\W_]+sob', end_marker: 'do[\W_]+mundo[\W_]+respondeu[\W_]+com[\W_]+outra[\W_]+pergunta[^\w\s]*'}
+      - {id: 67594, title: "A Intrusa", kind: novel, published: null, edition: "LIVRARIA FRANCISCO ALVES--EDITOR", edition_year: 1908, start_marker: 'Que[\W_]+temporal', end_marker: 'apertou[\W_]+o[\W_]+nos[\W_]+braços[\W_]+e[\W_]+exclamou[^\w\s]*'}
+      - {id: 10015152, title: "A Viúva Simões", kind: novel, published: null, edition: null, edition_year: null, wikisource: "A Viúva Simões", start_marker: 'Apesar[\W_]+de[\W_]+moça[\W_]+e[\W_]+de[\W_]+rica', end_marker: 'lhe[\W_]+ficara[\W_]+a[\W_]+sua[\W_]+trança[\W_]+loura[^\w\s]*'}
+
+  - name: Aluísio Azevedo
+    key: aluisio
+    country: BR
+    works:
+      - {id: 10016308, title: "A Condessa Vésper", kind: novel, published: null, edition: null, edition_year: null, wikisource: "A Condessa Vésper", test: true, start_marker: 'Uma[\W_]+noite[\W_]+trabalhava[\W_]+eu[\W_]+no[\W_]+silêncio', end_marker: 'se[\W_]+lia[\W_]+o[\W_]+nome[\W_]+de[\W_]+Violante[^\w\s]*'}
+      - {id: 10014887, title: "A Mortalha de Alzira", kind: novel, published: null, edition: "Rio de Janeiro: Livraria Garnier, 1924", edition_year: 1924, wikisource: "A Mortalha de Alzira", start_marker: 'Por[\W_]+um[\W_]+instante[\W_]+a[\W_]+grande[\W_]+cidade', end_marker: 'um[\W_]+salto[\W_]+precipitou[\W_]+se[\W_]+no[\W_]+abismo[^\w\s]*'}
+      - {id: 10015189, title: "Casa de Pensão", kind: novel, published: null, edition: "3 ed. Rio de Janeiro: H. Garnier Livreiro-Editor, 1899", edition_year: 1899, wikisource: "Casa de Pensão", start_marker: 'Seriam[\W_]+onze[\W_]+horas[\W_]+da[\W_]+manhã', end_marker: 'Hotel[\W_]+Paris[\W_]+em[\W_]+tantos[\W_]+de[\W_]+tal[^\w\s]*'}
+      - {id: 10015986, title: "Filomena Borges", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Filomena Borges", start_marker: 'O[\W_]+Borges[\W_]+não[\W_]+cabia[\W_]+em[\W_]+si', end_marker: 'fitava[\W_]+a[\W_]+deitado[\W_]+sobre[\W_]+a[\W_]+relva[^\w\s]*'}
+      - {id: 10015240, title: "Girândola de Amores", kind: novel, published: null, edition: "2 ed. Rio de Janeiro: H. Garnier, 1900", edition_year: 1900, wikisource: "Girândola de Amores", start_marker: 'Clorinda[\W_]+acabava[\W_]+de[\W_]+pôr[\W_]+o[\W_]+seu', end_marker: 'ao[\W_]+que[\W_]+parece[\W_]+ainda[\W_]+hoje[\W_]+vive[^\w\s]*'}
+      - {id: 10015783, title: "Livro de uma Sogra", kind: novel, published: null, edition: "Rio de Janeiro: Domingos de Magalhães Editor, 1895", edition_year: 1895, wikisource: "Livro de uma Sogra", start_marker: 'De[\W_]+volta[\W_]+da[\W_]+minha[\W_]+última[\W_]+peregrinação', end_marker: 'esposo[\W_]+e[\W_]+morreu[\W_]+sem[\W_]+um[\W_]+gemido[^\w\s]*'}
+      - {id: 69187, title: "O Cortiço", kind: novel, published: null, edition: "H. GARNIER, LIVREIRO-EDITOR", edition_year: null, start_marker: 'João[\W_]+Romão[\W_]+foi[\W_]+dos[\W_]+treze[\W_]+aos', end_marker: 'conduzissem[\W_]+para[\W_]+a[\W_]+sala[\W_]+de[\W_]+visitas[^\w\s]*'}
+      - {id: 10016012, title: "O Coruja", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Coruja", start_marker: 'Quando[\W_]+em[\W_]+uma[\W_]+das[\W_]+pequenas[\W_]+cidades', end_marker: 'dar[\W_]+de[\W_]+comer[\W_]+ao[\W_]+seu[\W_]+povo[^\w\s]*'}
+      - {id: 10015947, title: "O Homem", kind: novel, published: null, edition: "3 ed", edition_year: null, wikisource: "O Homem", start_marker: 'Madalena[\W_]+ou[\W_]+simplesmente[\W_]+Magdá[\W_]+como[\W_]+em', end_marker: 'que[\W_]+lhe[\W_]+saltavam[\W_]+dos[\W_]+olhos[\W_]+escandalosamente[^\w\s]*'}
+      - {id: 10015925, title: "O Mulato", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Mulato (edição posterior)", start_marker: 'Era[\W_]+um[\W_]+dia[\W_]+abafadiço[\W_]+e[\W_]+aborrecido', end_marker: 'ontem[\W_]+tossiste[\W_]+tanto[\W_]+à[\W_]+noite[\W_]+queridinho[^\w\s]*'}
+      - {id: 10017134, title: "Uma Lágrima de Mulher", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Uma Lágrima de Mulher", start_marker: 'Numa[\W_]+das[\W_]+formosas[\W_]+ilhas[\W_]+de[\W_]+Lipari', end_marker: 'amou[\W_]+pela[\W_]+primeira[\W_]+vez[\W_]+aquele[\W_]+cadáver[^\w\s]*'}
+
+  - name: Joaquim Manuel de Macedo
+    key: macedo
+    country: BR
+    works:
+      - {id: 10015648, title: "A Luneta Mágica", kind: novel, published: null, edition: "Rio de Janeiro: B. L. Garnier, Livreiro-Editor, 1869", edition_year: 1869, wikisource: "A Luneta Mágica", start_marker: 'Chamo[\W_]+me[\W_]+Simplício[\W_]+e[\W_]+tenho[\W_]+condições', end_marker: 'Mas[\W_]+até[\W_]+lá[\W_]+segredo[^\w\s]*'}
+      - {id: 10014883, title: "A Moreninha", kind: novel, published: null, edition: "Rio de Janeiro: Brandão e Irmão, 1860", edition_year: 1860, wikisource: "A Moreninha (1860)", start_marker: 'Eis[\W_]+ahi[\W_]+vão[\W_]+algumas[\W_]+paginas[\W_]+escriptas', end_marker: 'Já[\W_]+está[\W_]+prompto[\W_]+respondeu[\W_]+o[\W_]+noivo[^\w\s]*'}
+      - {id: 10016105, title: "As Mulheres de Mantilha", kind: novel, published: null, edition: null, edition_year: null, wikisource: "As Mulheres de Mantilha", start_marker: 'Os[\W_]+quatro[\W_]+annos[\W_]+que[\W_]+correrão[\W_]+de', end_marker: 'do[\W_]+Lavradio[\W_]+e[\W_]+da[\W_]+formosa[\W_]+cortezã[^\w\s]*'}
+      - {id: 10018442, title: "As Vítimas-Algozes", kind: collection, published: null, edition: null, edition_year: null, wikisource: "As Vítimas-Algozes (1869)", test: true, start_marker: 'No[\W_]+interior[\W_]+e[\W_]+principalmente[\W_]+longe[\W_]+da', end_marker: 'Bani[\W_]+a[\W_]+escravidão[\W_]+Bani[\W_]+a[\W_]+escravidão[^\w\s]*'}
+      - {id: 10015878, title: "O Moço Loiro", kind: novel, published: null, edition: "Typ. de Carlos Haring, 1845", edition_year: 1845, wikisource: "O moço loiro", start_marker: 'Declinava[\W_]+a[\W_]+tarde[\W_]+do[\W_]+dia[\W_]+6', end_marker: 'sejas[\W_]+tu[\W_]+meu[\W_]+anjo[\W_]+de[\W_]+candura[^\w\s]*'}
+      - {id: 10015489, title: "Os Dois Amores", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Os Dois Amores", start_marker: 'Ninguém[\W_]+há[\W_]+na[\W_]+cidade[\W_]+do[\W_]+Rio', end_marker: 'Rodrigues[\W_]+que[\W_]+acabava[\W_]+de[\W_]+mostrar[\W_]+se[^\w\s]*'}
+
+  - name: Bernardo Guimarães
+    key: bernardo
+    country: BR
+    works:
+      - {id: 74475, title: "A Escrava Isaura", kind: novel, published: null, edition: "B. L. GARNIER", edition_year: 1875, start_marker: 'Era[\W_]+nos[\W_]+primeiros[\W_]+annos[\W_]+do[\W_]+reinado', end_marker: 'craneo[\W_]+com[\W_]+um[\W_]+tiro[\W_]+de[\W_]+pistola[^\w\s]*'}
+      - {id: 10018535, title: "O Ermitão de Muquém", kind: novel, published: null, edition: "Rio de Janeiro: B. L. Garnier, Livreiro-Editor, [1864]", edition_year: 1864, wikisource: "O Ermitão de Muquém", start_marker: 'Cumpre[\W_]+me[\W_]+dizer[\W_]+duas[\W_]+palavras[\W_]+ao', end_marker: 'e[\W_]+à[\W_]+sua[\W_]+família[\W_]+de[\W_]+romeiros[^\w\s]*'}
+      - {id: 10002100, title: "O Garimpeiro", kind: novel, published: null, edition: "1 ed. Rio de Janeiro: B. L. Garnier, 1872", edition_year: 1872, wikisource: "O Garimpeiro", test: true, start_marker: 'As[\W_]+regiões[\W_]+que[\W_]+formam[\W_]+os[\W_]+municípios', end_marker: 'bendizia[\W_]+os[\W_]+de[\W_]+todo[\W_]+o[\W_]+coração[^\w\s]*'}
+      - {id: 10016538, title: "O Seminarista", kind: novel, published: null, edition: "Rio de Janeiro: H. Garnier Livreiro Editor, 1875", edition_year: 1875, wikisource: "O Seminarista", start_marker: 'A[\W_]+uma[\W_]+légua[\W_]+pouco[\W_]+mais[\W_]+ou', end_marker: 'Estava[\W_]+louco[\W_]+louco[\W_]+furioso[^\w\s]*'}
+
+  - name: Lima Barreto
+    key: lima
+    country: BR
+    works:
+      - {id: 10015227, title: "Clara dos Anjos", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Clara dos Anjos (romance)", start_marker: 'O[\W_]+carteiro[\W_]+Joaquim[\W_]+dos[\W_]+Anjos[\W_]+não', end_marker: 'Nós[\W_]+não[\W_]+somos[\W_]+nada[\W_]+nesta[\W_]+vida[^\w\s]*'}
+      - {id: 10028902, title: "Numa e a Ninfa", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Numa e a Ninfa", test: true, start_marker: 'O[\W_]+grande[\W_]+debate[\W_]+que[\W_]+provocara[\W_]+na', end_marker: 'senti[\W_]+me[\W_]+de[\W_]+fato[\W_]+Sherlock[\W_]+Holmes[^\w\s]*'}
+      - {id: 10016516, title: "Recordações do Escrivão Isaías Caminha", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Recordações do Escrivão Isaías Caminha", start_marker: 'A[\W_]+tristeza[\W_]+a[\W_]+compreensão[\W_]+e[\W_]+a', end_marker: 'olhando[\W_]+me[\W_]+com[\W_]+complacência[\W_]+ainda[\W_]+repetiu[^\w\s]*'}
+      - {id: 67535, title: "Triste Fim de Polycarpo Quaresma", kind: novel, published: null, edition: "Typ. Revista dos Tribunaes", edition_year: 1915, start_marker: 'Como[\W_]+de[\W_]+habito[\W_]+Polycarpo[\W_]+Quaresma[\W_]+mais', end_marker: 'encontro[\W_]+de[\W_]+Ricardo[\W_]+Coração[\W_]+dos[\W_]+Outros[^\w\s]*'}
+      - {id: 10204349, title: "Vida e Morte de M. J. Gonzaga de Sá", kind: novel, published: null, edition: "São Paulo: Edição da «Revista do Brasil», 1919. página [Folha de rosto]", edition_year: 1919, wikisource: "Vida e morte de M. J. Gonzaga de Sá (1919)", start_marker: 'Encarregou[\W_]+me[\W_]+o[\W_]+meu[\W_]+antigo[\W_]+collega', end_marker: 'têm[\W_]+exigido[\W_]+até[\W_]+aqui[\W_]+maiores[\W_]+sacrifícios[^\w\s]*'}
+
+  - name: Franklin Távora
+    key: tavora
+    country: BR
+    works:
+      - {id: 10030844, title: "Lourenço", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Lourenço (Franklin Távora)", test: true, start_marker: 'Esta[\W_]+chronica[\W_]+pronta[\W_]+ha[\W_]+mais[\W_]+de', end_marker: 'intitular[\W_]+Trabalho[\W_]+bom[\W_]+senso[\W_]+e[\W_]+virtude[^\w\s]*'}
+      - {id: 10030822, title: "O Cabeleira", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Cabeleira", start_marker: 'A[\W_]+casa[\W_]+onde[\W_]+moro[\W_]+está[\W_]+situada', end_marker: 'vir[\W_]+a[\W_]+ser[\W_]+independentes[\W_]+e[\W_]+felizes[^\w\s]*'}
+      - {id: 10016214, title: "O Matuto", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Matuto", start_marker: 'Eis[\W_]+o[\W_]+Matuto[\W_]+promettido[\W_]+ha[\W_]+perto', end_marker: 'maio[\W_]+aljofrada[\W_]+pelo[\W_]+orvalho[\W_]+da[\W_]+madrugada[^\w\s]*'}
+
+  - name: Coelho Neto
+    key: coelho
+    country: BR
+    works:
+      - {id: 70121, title: "A Capital Federal", kind: novel, published: null, edition: "Livraria Chardron, de Lélo & Irmão,", edition_year: 1915, test: true, start_marker: 'Ao[\W_]+Revm[\W_]+padre[\W_]+Ambrosio[\W_]+Coriolano[\W_]+d', end_marker: 'isto[\W_]+sonho[\W_]+ou[\W_]+tedio[\W_]+Antes[\W_]+sonhar[^\w\s]*'}
+      - {id: 10200271, title: "Esfinge", kind: novel, published: null, edition: "Porto: Livraria Chardron, 1908", edition_year: 1908, wikisource: "Esfinge (Coelho Neto)", start_marker: 'A[\W_]+pensão[\W_]+Barkley[\W_]+na[\W_]+rua[\W_]+do', end_marker: 'de[\W_]+ter[\W_]+sofrido[\W_]+pela[\W_]+verdade[\W_]+Quantos[^\w\s]*'}
+      - {id: 34750, title: "Mysterio do Natal", kind: collection, published: null, edition: "LIVRARIA CHARDRON", edition_year: 1911, start_marker: 'Era[\W_]+a[\W_]+hora[\W_]+silenciosa[\W_]+e[\W_]+triste', end_marker: 'mostrara[\W_]+ás[\W_]+gentes[\W_]+o[\W_]+Divino[\W_]+Perdão[^\w\s]*'}
+      - {id: 10016074, title: "Turbilhão", kind: novel, published: null, edition: "2 ed. Porto: Livraria Chardron, 1919. página Capa", edition_year: 1919, wikisource: "Turbilhão", start_marker: 'Revistas[\W_]+as[\W_]+ultimas[\W_]+provas[\W_]+do[\W_]+conto', end_marker: 'despediram[\W_]+se[\W_]+risonhas[\W_]+com[\W_]+adeusinhos[\W_]+íntimos[^\w\s]*'}
+
+  - name: Adolfo Caminha
+    key: caminha
+    country: BR
+    works:
+      - {id: 10007963, title: "A Normalista", kind: novel, published: null, edition: "2º milheiro ed", edition_year: null, wikisource: "A Normalista", test: true, start_marker: 'João[\W_]+Maciel[\W_]+da[\W_]+Mata[\W_]+Gadelha[\W_]+conhecido', end_marker: 'um[\W_]+grande[\W_]+mar[\W_]+tranqüilo[\W_]+e[\W_]+dormente[^\w\s]*'}
+      - {id: 10011651, title: "Bom Crioulo", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Bom Crioulo", start_marker: 'A[\W_]+velha[\W_]+e[\W_]+gloriosa[\W_]+corveta[\W_]+que', end_marker: 'na[\W_]+monotonia[\W_]+habitual[\W_]+no[\W_]+eterno[\W_]+vaivém[^\w\s]*'}
+      - {id: 10008867, title: "Tentação", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Tentação (Adolfo Caminha)", start_marker: 'Ora[\W_]+sempre[\W_]+vamos[\W_]+ao[\W_]+Rio[\W_]+de', end_marker: 'efeito[\W_]+da[\W_]+imaginação[\W_]+nos[\W_]+lábios[\W_]+trêmulos[^\w\s]*'}
