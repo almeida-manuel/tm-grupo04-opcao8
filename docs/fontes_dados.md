@@ -158,8 +158,8 @@ isso as obras estão em domínio público em Portugal (CDADC, art. 31.º, acima)
 ## Segundo alargamento (29-11-2026): 121 obras e 19 autores
 
 Pedido do grupo: pelo menos 100 obras, com autores de outras nacionalidades (os docentes falaram em brasileiros e
-angolanos). Resultado: 121 obras de 19 autores (9 portugueses e 10 brasileiros), 17 087 excertos; desenvolvimento
-com 102 obras (13 867 excertos) e teste com 19 (3 220), uma obra de teste por autor.
+angolanos). Resultado: 121 obras de 19 autores (9 portugueses e 10 brasileiros), 16 932 excertos depois da limpeza da tipografia;
+desenvolvimento com 102 obras (13 729 excertos) e teste com 19 (3 203), uma obra de teste por autor.
 
 **Porque não chega o Gutenberg.** O catálogo tem 144 ebooks de ficção em português; com os critérios do corpus
 (ficção, uma obra por ebook, pelo menos 3 obras e 60 000 palavras por autor) dava cerca de 65–70 obras.
@@ -173,6 +173,8 @@ transcrito, como o do Gutenberg, mas quase sempre com a **ortografia modernizada
 |---|---|---|---|---|---|
 | Gutenberg | 74 | 9 919 | 51,8 → 1,2 | 4,6 | 0,1 |
 | Wikisource | 47 | 7 168 | 4,4 → 0,2 | 0,6 | 4,1 |
+
+(Contagens antes da limpeza da tipografia, abaixo.)
 
 A normalização aproxima as duas fontes, mas o «á» antigo (hoje «à») separa-as quase por completo. Para a fonte
 não servir de pista: (1) vários autores têm obras nas duas fontes (Camilo, Júlio Dinis, Machado, Alencar,
@@ -217,3 +219,46 @@ O Garimpeiro (Bernardo Guimarães), Numa e a Ninfa (Lima Barreto), Lourenço (Fr
 Castro Osório, em 1935, segundo as datas do catálogo do Gutenberg), por isso as obras estão em domínio público em
 Portugal (70 anos depois da morte, CDADC art. 31.º) e no Brasil. O Wikisource indica em cada
 página que as obras de autores brasileiros falecidos até 1935 estão em domínio público.
+
+## Limpeza da tipografia das duas fontes (29-11-2026)
+
+Cada transcrição tem as suas convenções, que não são do autor. Contagem nos excertos antes da limpeza:
+
+| Marca | Gutenberg | Wikisource |
+|---|---|---|
+| travessão de diálogo com espaço («-- Que») | 26 | 52 769 |
+| travessão de diálogo colado («--Que») | 75 074 | 935 |
+| hífen invisível (U+00AD, «pra­zer») | 0 | 2 858 |
+| meia-risca «–» (travessão ou hífen) | 0 | 1 821 |
+| espaço antes de ; : ! ? | 21 | 1 239 |
+| reticências espaçadas «. . .» | 23 | 848 |
+| expoentes «Ex.^a», «snr.^{as}» | 1 543 | 0 |
+| letras em expoente «S.ᵃ», «N.ᵒ» | 168 | 9 |
+| restos de HTML, predefinições, «=negrito=», «[~e]», acentos soltos | 82 | 64 |
+
+Regras novas no `normalize_typography` (`corpus.py`), nas duas fontes e em `text` e `text_norm`: segue-se a
+convenção do Gutenberg («--Que», sem espaço antes da pontuação, «...»), tiram-se o hífen invisível, os expoentes
+(«Ex.^a» e «Ex.ª» -> «Ex.a»), os restos de HTML e de predefinições. Tira-se também o aviso de direitos que o
+Wikisource repete a meio do texto de algumas obras («Todas as obras escritas por autores brasileiros...»).
+
+Efeito: os excertos passam de 17 087 para 16 932 (no Wikisource, «-- Que» passou a uma palavra). Nas 20 obras
+iniciais, o número e os limites dos excertos não mudam; 651 dos 4 036 mudam só em caracteres, quase todos os
+expoentes («snr.^a» -> «snr.a»), uma marca de algumas transcrições do Gutenberg que já lá estava.
+Verificações: nenhum texto partilhado entre obras (sequências de 10 palavras; nenhum par acima de 0,5 %), por isso
+não há fuga entre desenvolvimento e teste; o `report` dá tudo OK.
+
+**Quanto a fonte ainda se adivinha** (SVM com n-gramas de caracteres, validação por obra, só desenvolvimento;
+exatidão equilibrada, 0,5 = ao acaso; nomes próprios não retirados neste teste):
+
+| Versão | 9 autores com as duas fontes, antes → depois | Dentro do Alencar (3 obras Gutenberg, 12 Wikisource) |
+|---|---|---|
+| normalizada | 0,993 → 0,988 | 0,760 (depois) |
+| normalizada sem acentos | 0,983 → 0,957 | 0,731 → 0,685 |
+
+Com vários autores, a fonte anda junta com o autor (o Camilo é quase só Gutenberg, o Aluísio quase só
+Wikisource), por isso o 0,96 mede também o autor. Dentro do mesmo autor sobram sobretudo nomes de personagens (a
+versão principal tira-os) e os pronomes depois do verbo: a grafia antiga escreve «dizel-o», «amal-a» e a moderna
+«dizê-lo», «amá-la» (proposta ao grupo: uma regra nova em `normalize_orthography`). Na classificação, olhar para as
+obras que vêm da fonte minoritária do seu autor (As Pupilas, Os Brilhantes do Brasileiro, Ressurreição, as obras do
+Alencar do Gutenberg, O Cortiço, A Escrava Isaura, Policarpo Quaresma): se forem bem atribuídas, o modelo não
+depende da fonte.

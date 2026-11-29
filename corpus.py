@@ -236,9 +236,27 @@ TYPO_RULES = [
     (re.compile(r"—"), "--"),                   # travessão
     (re.compile(r"[’‘]"), "'"),                 # apóstrofo
     (re.compile(r"[«»“”]"), '"'),               # aspas
+    # 29-11-2026: as convenções de cada transcrição (o Gutenberg e o Wikisource escrevem-nas de forma diferente)
+    (re.compile("­"), ""),                 # hífen invisível: pra­zer -> prazer
+    (re.compile(r"<<|>>"), '"'),                # <<aspas>>
+    (re.compile(r"</?[A-Za-z][^<>]{0,80}>"), ""),  # restos de HTML: <span id="chapI">
+    (re.compile(r"\{\{(?:[^{}|]*\|)?|\}\}"), ""),  # restos de predefinições do Wikisource: {{d|...}}
+    (re.compile(r"\^\{([^{}]*)\}"), r"\1"),     # expoente: snr.^{as} -> snr.as
+    (re.compile(r"[\^{}=|]"), ""),              # expoente (exc.^a), chavetas, negrito (=texto=), barras
+    (re.compile("[ᵃª]"), "a"), (re.compile("[ᵒ°º]"), "o"), (re.compile("ʳ"), "r"),  # S.ᵃ, N.º
+    (re.compile(r"\[~(\w)\]"), r"\1"),          # hom[~e] -> home
+    (re.compile(r"[~´`]"), ""),                 # til e acentos soltos
+    (re.compile(r"(?<=\w)–(?=\w)"), "-"),       # meia-risca no lugar do hífen: Despediram–se
+    (re.compile(r"–"), "--"),                   # meia-risca como travessão
+    (re.compile("…"), "..."),              # reticências num só carácter
+    (re.compile(r"[ \t]*\.(?:[ \t]\.)+"), "..."),  # reticências espaçadas: «ela . . .» -> «ela...»
+    (re.compile(r"[ \t]+(?=[;:!?])"), ""),      # espaço antes de ; : ! ?
+    (re.compile(r"--[ \t]+"), "--"),            # travessão de diálogo: «-- Que» -> «--Que» (como no Gutenberg)
     (re.compile(r"\s{2,}"), " "),               # espaços que sobrem
 ]
-TYPO_MARKS = re.compile(r"[_*—’‘«»“”]|\[(?:oe|ae)\]", re.I)
+# Marcas que não podem sobrar. Os espaços de pontuação («-- x», «. . .», « ;») não entram: no excerto, os parágrafos
+# juntam-se com um espaço e uma fala interrompida («--») no fim de um parágrafo seria um falso alarme. O teste cobre-os.
+TYPO_MARKS = re.compile("[_*—’‘«»“”­^{}=|ᵃᵒʳ°ªº~´`–…]|\\[(?:oe|ae)\\]|<<|>>", re.I)
 
 
 def normalize_typography(text: str) -> str:
@@ -313,11 +331,15 @@ def segment(paragraphs: list[str], target: int = 400, max_words: int = 500, min_
 
 
 # --------------------------------------------------------------------------- construção
+# Aviso de direitos que o Wikisource repete em algumas páginas, às vezes a meio do texto (não é do autor)
+WS_AVISO = re.compile(r"^Todas as obras escritas por autores \w+ falecidos")
+
+
 def clean_work(raw_text: str, work: dict) -> list[str]:
     t = raw_text if work.get("wikisource") else strip_gutenberg(raw_text)  # o Wikisource não tem cabeçalho a tirar
     t = cut_markers(t, work.get("start_marker"), work.get("end_marker"))
     paras = [normalize_typography(p) for p in to_paragraphs(t)]
-    return [p for p in paras if p]
+    return [p for p in paras if p and not (work.get("wikisource") and WS_AVISO.match(p))]
 
 
 def build(cfg: dict) -> pd.DataFrame:

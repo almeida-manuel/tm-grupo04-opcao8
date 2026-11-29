@@ -180,3 +180,19 @@ def test_wikisource_sem_cabecalho_do_gutenberg():
     assert c.clean_work(texto, {"wikisource": "O Livro"}) == ["Primeira linha de um parágrafo.", "Segundo parágrafo."]
     with pytest.raises(ValueError):  # sem o campo wikisource, procura o cabeçalho do Gutenberg
         c.clean_work(texto, {})
+
+
+def test_tipografia_uniformiza_as_convencoes_das_duas_fontes():
+    ws = "-- Que pra\u00adzer ! disse ela . . . Despediram–se – Adeus …"
+    gut = "--Que prazer! disse ela... Despediram-se --Adeus ..."
+    assert c.normalize_typography(ws) == c.normalize_typography(gut) == gut
+    assert c.normalize_typography("S. exc.^a e as snr.^{as} e S. S.ᵃ e o N.ᵒ 1") == "S. exc.a e as snr.as e S. S.a e o N.o 1"
+    assert c.normalize_typography("a <<criada>> <span id=\"chapI\">e o {{d|Livro}} =nome= hom[~e]") == \
+        'a "criada" e o Livro nome home'
+    assert not c.TYPO_MARKS.search(c.normalize_typography(ws + " " + gut))
+
+
+def test_wikisource_sem_o_aviso_de_direitos():
+    texto = ("Primeiro parágrafo do romance.\n\nTodas as obras escritas por autores brasileiros falecidos até 31 de "
+             "dezembro de 1935 se encontram em domínio público.\n\nSegundo parágrafo.")
+    assert c.clean_work(texto, {"wikisource": "O Livro"}) == ["Primeiro parágrafo do romance.", "Segundo parágrafo."]

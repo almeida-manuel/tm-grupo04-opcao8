@@ -23,7 +23,7 @@ INÍCIO: O meu amigo Jacintho nasceu n'um palacio, com cento e nove contos de re
 FIM:    Joanninha, tão doce e risonha mãe, os dois primeiros representantes da sua abençoada tribu, e eu--, tão longe de amarguradas illusões e de falsas delicias, trilhando um solo eterno, e de eterna solidez, com a alma contente, e Deus contente de nós, serenamente e seguramente subiamos--para o Castello da Gran-Ventura!
 
 === Eça de Queirós — O Mandarim (16384) ===
-INÍCIO: Eu chamo-me Theodoro--e fui amanuense do Ministerio do Reino. N'esse tempo vivia eu á travessa da Conceição n.^o 106, na casa d'hospedes da D. Augusta, a esplendida D. Augusta, viuva do major Marques. Tinha dois companheiros: o Cabrita, empregado na Administração do bairro central, esguio e amarello como uma tocha
+INÍCIO: Eu chamo-me Theodoro--e fui amanuense do Ministerio do Reino. N'esse tempo vivia eu á travessa da Conceição n.o 106, na casa d'hospedes da D. Augusta, a esplendida D. Augusta, viuva do major Marques. Tinha dois companheiros: o Cabrita, empregado na Administração do bairro central, esguio e amarello como uma tocha
 FIM:    Grande Muralha da Tartaria até ás ondas do Mar Amarello, em todo o vasto Imperio da China, nenhum Mandarim ficaria vivo, se tu, tão facilmente como eu, o pudesses supprimir e herdar-lhe os milhões, oh leitor, creatura improvisada por Deus, obra má de má argilla, meu semelhante e meu irmão!
 
 === Eça de Queirós — Contos (31347) ===
@@ -131,7 +131,6 @@ FIM:    a lei romana. Era Innocencio. O sangue de Pedro vinha a ser o dinheiro d
 === Camilo Castelo Branco — Os Brilhantes do Brasileiro (10017679) ===
 INÍCIO: Em um frigidíssimo dia de janeiro de 1847, por volta das nove horas da manhã, o Sr. Hermenegildo Fialho Barrosas, brasileiro grado e dos mais gordos da cidade eterna, estava a suar, na rua das Flores, encostado ao balcão da ourivesaria dos Srs. Mourões. As camarinhas aljofravam a brunida testa
 FIM:    é, pois, baronesa de Vilar dAmôres, título um tanto lírico e romanesco, bem ajustado às escarlates bochechas e túrgidos seios que ressumbram bestidade, saúde, alegria e lubricidade seródia. As outras baronesas, bastante mais avelhantadas, representam os estragos da corrupção moral nas pessoas, e o despejo da corrupção política nos títulos.
-(as últimas 111 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Júlio Dinis — A Morgadinha dos Cannaviaes (29120) ===
 INÍCIO: Ao cair de uma tarde de dezembro, de sincero e genuino dezembro, chuvoso, frio, açoutado do sul e sem contrafeitos sorrisos de primavera, subiam dois viandantes a encosta de um monte por a estreita e sinuosa vereda, que pretenciosamente gosava das honras de estrada, á falta de competidora, em que
@@ -149,7 +148,7 @@ FIM:    abraçava toda a gente. Antonia dava parabens a todos e de ninguem era a
 === Júlio Dinis — As Pupilas do Senhor Reitor (10012604) ===
 INÍCIO: José das Dornas era um lavrador abastado, sadio e de uma tão feliz disposição de gênio, que tudo levava a rir; mas desse rir natural, sincero e despreocupado, que lhe fazia bem, e não do rir dos Demócritos de todos os tempos - rir céptico, forçado, desconsolador, que é mil
 FIM:    estou certo que deixo felizes as minhas duas pupilas. O leitor concordará por certo que devemos fechar por aqui a narração. As suaves alegrias das núpcias, imaginem-nas, pelo que sentiram, os felizes que na vida as gozaram já; os outros fantasiem-nas, pelo que tantas vezes sonham, ao pensarem no futuro.
-(as últimas 105 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 29 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Alexandre Herculano — Eurico, o Presbytero (45966) ===
 INÍCIO: A raça dos wisigodos conquistadora das Hespanhas subjugara toda a Peninsula havia mais de um seculo. Nenhuma das tribus germanicas que, dividindo entre si as provincias do imperio dos cesares, tinham tentado vestir sua barbara nudez com os trajos despedaçados, mas esplendidos, da civilisação romana soubera como os godos ajunctar
@@ -245,58 +244,58 @@ FIM:    e o senhor das florestas. As duas nações, dos araguaias e dos tocantin
 
 === José de Alencar — Senhora (10007224) ===
 INÍCIO: Este livro, como os dois que o precederam, não são da própria lavra do escritor, a quem geralmente os atribuem. A história é verdadeira; e a narração vem de pessoa que recebeu diretamente, e em circunstâncias que ignoro, a confidência dos principais atores deste drama curioso. O suposto autor não
-FIM:    com os olhos rasos de lágrimas. -- Esta riqueza causa-te horror? Pois faz-me viver, meu Fernando. É o meio de a repelires. Se não for bastante, eu a dissiparei. As cortinas cerraram-se, e as auras da noite, acariciando o seio das flores, cantavam o hino misterioso do santo amor conjugal.
+FIM:    contemplava-a com os olhos rasos de lágrimas. --Esta riqueza causa-te horror? Pois faz-me viver, meu Fernando. É o meio de a repelires. Se não for bastante, eu a dissiparei. As cortinas cerraram-se, e as auras da noite, acariciando o seio das flores, cantavam o hino misterioso do santo amor conjugal.
 
 === José de Alencar — Lucíola (10014312) ===
 INÍCIO: A senhora estranhou, na última vez que estivemos juntos, a minha excessiva indulgência pelas criaturas infelizes, que escandalizam a sociedade com a ostentação do seu luxo e extravagâncias. Quis responder-lhe imediatamente, tanto é o apreço em que tenho o tato sutil e esquisito da mulher superior para julgar de uma
 FIM:    querida. Há nos cabelos da pessoa que se ama não sei que fluido misterioso, que comunica com o nosso espírito. A senhora há de amar Lúcia, tenho a certeza; talvez pois aquela relíquia, ainda impregnada de seiva e fragrância da criatura angélica, lhe revele o que eu não pude exprimir.
-(as últimas 49 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — Diva (10021594) ===
 INÍCIO: Envio-lhe outro perfil de mulher, tirado ao vivo, como o primeiro. Deste, a senhora pode sem escrúpulo permitir a leitura à sua neta. É natural que deseje conhecer a origem deste livro; previno pois sua pergunta. Foi em março de 1856. Havia dois meses que eu tinha perdido a minha
-FIM:    porém indica a gradação da cor que se vai acendendo nas faces até chegar a ser rubor. 16- FERVILHAR – É palavra conhecida e usada; é o diminutivo de ferver. Essa propriedade de diminuir a significação dos verbos, como de a aumentar pela desinência, é outro privilégio da língua portuguesa.
-(as últimas 153 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    Rubescência porém indica a gradação da cor que se vai acendendo nas faces até chegar a ser rubor. 16- FERVILHAR --É palavra conhecida e usada; é o diminutivo de ferver. Essa propriedade de diminuir a significação dos verbos, como de a aumentar pela desinência, é outro privilégio da língua portuguesa.
 
 === José de Alencar — Sonhos d'Ouro (10030735) ===
 INÍCIO: Ainda romance! Com alguma exclamação, nesse teor, hás de ser naturalmente acolhido, pobre livrinho, desde já te previno. Não faltará quem te acuse de filho de certa musa industrial, que nesse dizer tão novo, por aí anda a fabricar romances e dramas aos feixes. Musa industrial no Brasil! Se já
 FIM:    de estudante; o tom da amizade escolástica e fraternal que o liga a Fábio; o seu modo de viver; eis o que há de típico em Ricardo, e não o viu o ilustre crítico por estar sob o domínio de uma prevenção. Havemos de chegar a ela, a seu tempo.
-(as últimas 198 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 116 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — O Gaúcho (10015418) ===
-INÍCIO: Que significa este nome -- Sênio -- no frontispício de livros que vozes benévolas da imprensa já atribuíram a outrem? Cada um fará a suposição que entender. Era preciso um apelido ao escritor destas páginas, que se tornou um anacronismo literário. Acudiu esse que vale o outro e tem de
+INÍCIO: Que significa este nome --Sênio --no frontispício de livros que vozes benévolas da imprensa já atribuíram a outrem? Cada um fará a suposição que entender. Era preciso um apelido ao escritor destas páginas, que se tornou um anacronismo literário. Acudiu esse que vale o outro e tem de mais o
 FIM:    serena esparziu a doce luz por aquela terra convulsa. No meio dos sobejos da borrasca, entre as estilhas dos troncos seculares, as farpas de rochedo e o solo revolto, o tenro grelo da semente rompia o seio da terra; e a flor azul de uma trepadeira estrelava suas pétalas aveludadas.
-(as últimas 133 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 132 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — O Sertanejo (10015373) ===
 INÍCIO: Esta imensa campina, que se dilata por horizontes infindos, é o sertão de minha terra natal. Aí campeia o destemido vaqueiro cearense, que à unha de cavalo acossa o touro indômito no cerrado mais espesso, e o derriba pela cauda com admirável destreza. Aí, ao morrer do dia, reboa entre
 FIM:    só depois veio a revelar-se; e como êsses acontecimentos prendem-se intimamente à vida de Arnaldo, guardo-me para referí-los mais tarde, quando escrever o fim do destemido sertanejo cujas proezas foram por muitos anos naqueles gerais o entretenimento dos vaqueiros nos longos serões passados ao relento, durante as noites do inverno.
+(as últimas 130 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — Til (10015537) ===
 INÍCIO: Eram dous, ele e ela, ambos na flor da beleza e da mocidade. O viço da saúde rebentava-lhes no encarnado das faces, mais aveludadas que a açucena escarlate recém-aberta ali com os orvalhos da noite. No fresco sorriso dos lábios, como nos olhos límpidos e brilhantes, brotava-lhes a seiva d'alma.
 FIM:    o idiota, a louca e o facínora remido. Como as flores que nascem nos despenhadeiros e algares, onde não penetram os esplendores da natureza, a alma de Berta fora criada para perfumar os abismos da miséria, que se cavam nas almas, subvertidas pela desgraça. Era a flor da caridade, almasóror.
-(as últimas 120 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 196 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — O Tronco do Ipê (10118900) ===
 INÍCIO: Era linda a situação da fazenda de Nossa Senhora do Boqueirão. As águas majestosas do Paraíba, regavam aquelas terras fertilíssimas, cobertas de abundantes lavouras e extensas matas virgens. A casa de habitação chamada pelos pretos Casa Grande, vasto e custoso edifício, estava assentada no cimo de formosa colina, donde se
 FIM:    a sua decadência e ruína. Benedito e a mulher, forros desde o dia do casamento de Mário, viviam ainda na cabana, quando a Chica em um acesso de delírio, causado pela febre do reumatismo, atirou-se no boqueirão. Foi a última vítima que o negro velho sepultou junto ao tronco doipê.
+(as últimas 171 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — Encarnação (10021596) ===
 INÍCIO: Conheci outrora uma família que morava em São Clemente. Havia em sua casa agradáveis reuniões de que fazia os encantos uma filha, bonita moça de dezoito anos, corada como a aurora e loura como o sol. Amália seduzia especialmente pela graça radiante e pela viçosa e ingênua alegria, que manava
-FIM:    olhos uma semelhança tão grande, que parecem a mesma. Nesse momento as folhas rumorejaram. A menina que estava impaciente pela mãe, iludira a vigilância do velho criado e correra para Amália cujo vestido descobrira através da folhagem. -- Olha! disse a moça apresentando ao marido o rostinho gracioso da filha.
-(as últimas 96 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    meus olhos uma semelhança tão grande, que parecem a mesma. Nesse momento as folhas rumorejaram. A menina que estava impaciente pela mãe, iludira a vigilância do velho criado e correra para Amália cujo vestido descobrira através da folhagem. --Olha! disse a moça apresentando ao marido o rostinho gracioso da filha.
 
 === José de Alencar — A Viuvinha (10002330) ===
 INÍCIO: Se passasse ha dez annos pela praia da Gloria, minha prima, antes que as novas ruas que se abrirão tivessem dado um ar de cidade ás lindas encostas do morro de Santa Theresa, veria de longe sorrir-lhe entre o arvoredo, na quebrada da montanha, uma casinha alva de quatro janellas
 FIM:    Elas acham ambas um ponto de semelhança na sua vida; é a felicidade depois de cruéis e terríveis provanças. As nossas famílias se visitam com muita freqüência; e posso dizer-lhe que somos uns para os outros a única sociedade. Isto lhe explica, D..., como soube todos os incidentes desta história.
-(as últimas 162 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 113 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === José de Alencar — Guerra dos Mascates (10016431) ===
-INÍCIO: A tarde do dia 1º de outubro de 1710 não teve cousa de maior. Foi uma tarde como qualquer, em fazendo bom tempo. O sol tinha a cara dos mais dias, aí pela volta das quatro horas que seriam então; nada mais, a não ser uma carapuça de algodão que
+INÍCIO: A tarde do dia 1o de outubro de 1710 não teve cousa de maior. Foi uma tarde como qualquer, em fazendo bom tempo. O sol tinha a cara dos mais dias, aí pela volta das quatro horas que seriam então; nada mais, a não ser uma carapuça de algodão que
 FIM:    fidalgo aquele último dever. Só uma era estranha ao governo, e desconhecida para aquela gente. Sebastião de Castro Caldas reconheceu Carlos de Enéia, seu antigo secretário, e compreendeu que o trazia ali o desejo de render a homenagem de seu respeito à adversidade, já que, não lhe era dado conjurá-la.
 
 === José de Alencar — O Guarani (10016338) ===
 INÍCIO: De um dos cabeços da Serra dos Orgãos deslisa um fio d'água que se dirige para o norte, e engrossado com os mananciaes que recebe no seu curso de dez leguas, torna-se um rio caudal. É o Paquequer que, saltando de cascata em cascata, enroscando-se como uma serpente, vai depois
 FIM:    lânguida reclinou a loura fronte. O hálito ardente de Peri bafejou-lhe a face. Fez-se no semblante da virgem um ninho de castos rubores e límpidos sorrisos: os lábios abriram como as asas purpúreas de um beijo soltando o vôo. A palmeira arrastada pela torrente impetuosa fugia... E sumiu-se no horizonte.
+(as últimas 183 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Alberto Pimentel — A Guerrilha de Frei Simão (62574) ===
 INÍCIO: Passei o dia 9 de setembro de 1894, em Cezár, na casa onde nasceu frei Simão de Vasconcellos, o protagonista d'este romance. A amavel hospedagem com que alli me recebeu o sr. Alfredo Praça de Vasconcellos, bacharel em mathematica pela Universidade de Coimbra e sobrinho de frei Simão, largamente me
@@ -380,29 +379,30 @@ FIM:    rugas, com uma serenidade de sonho, e as flores desabrochavam numa alegr
 (as últimas 143 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Aluísio Azevedo — A Condessa Vésper (10016308) ===
-INÍCIO: Uma noite, trabalhava eu no silêncio do meu gabinete, quando fui procurado por uma velhinha, toda engelhada e trêmula, que me disse em voz misteriosa ter uma carta para mim. -- De quem? perguntei. -- De um moço que está na casa de Detenção. -- De um preso?! Como se
+INÍCIO: Uma noite, trabalhava eu no silêncio do meu gabinete, quando fui procurado por uma velhinha, toda engelhada e trêmula, que me disse em voz misteriosa ter uma carta para mim. --De quem? perguntei. --De um moço que está na casa de Detenção. --De um preso?! Como se chama ele? --V.
 FIM:    tinha de embarcar para Fernando de Noronha, a cumprir sentença de galés perpétuas, aparecera morto na prisão, conservando ainda cravada no peito a arma com que se arrancara do mundo, um belo punhalzinho de cabo de marfim com incrustações de ouro, entre as quais se lia o nome de Violante.
 
 === Aluísio Azevedo — A Mortalha de Alzira (10014887) ===
 INÍCIO: Por um instante, a grande cidade libertina distraía-se dos seus desregramentos habituais e esquecia a ordem dos Aphrodites e dos Hermaphrodites, e esquecia as picantes palhaçadas de Taconnet e o obsceno macaco de Nicolet e os expressivos fogos de vista de Torré, e esquecia Ruggieri com a sua exibição de
-FIM:    rampa do precipício, tentou ainda arrastar-se para lá, inutilmente. Gorgolhava-lhe forte o sangue da ferida. -- Ângelo! meu filho! Atende! vagiu agonizando. Não procures a morte! -- Não é a morte, é o sono eterno! respondeu o pároco. Eu quero sonhar!. . . E de um salto precipitou-se no abismo.
+FIM:    que Ângelo galgava a rampa do precipício, tentou ainda arrastar-se para lá, inutilmente. Gorgolhava-lhe forte o sangue da ferida. --Ângelo! meu filho! Atende! vagiu agonizando. Não procures a morte! --Não é a morte, é o sono eterno! respondeu o pároco. Eu quero sonhar!... E de um salto precipitou-se no abismo.
+(as últimas 142 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Aluísio Azevedo — Casa de Pensão (10015189) ===
 INÍCIO: Seriam onze horas da manhã. O Campos, segundo o costume, acabava de descer do almoço e, a pena atrás da orelha, o lenço por dentro do colarinho, dispunha-se a prosseguir no trabalho interrompido pouco antes. Entrou no seu escritório e foi sentar-se à secretária. Defronte dele, com uma gravidade oficial,
 FIM:    mostradores, arrancou do peito um formidável grito e caiu de bruços na calçada. Tinha visto seu filho, representado na mesa do necrotério, com o tronco nu, o corpo em sangue. E por debaixo, em letras garrafais: Amâncio de Vasconcelos, assassinado por João Coqueiro no Hotel Paris, em tantos de tal.
+(as últimas 164 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Aluísio Azevedo — Filomena Borges (10015986) ===
-INÍCIO: O Borges não cabia em si de contente no dia de seu consórcio com a filha de D. Clementina. Estava a perder a cabeça -- ia e vinha por toda a casa, radiante, cheio, abraçando os convidados, forçando-os a participarem daquela felicidade, que marcava a melhor e a mais extraordinária
+INÍCIO: O Borges não cabia em si de contente no dia de seu consórcio com a filha de D. Clementina. Estava a perder a cabeça --ia e vinha por toda a casa, radiante, cheio, abraçando os convidados, forçando-os a participarem daquela felicidade, que marcava a melhor e a mais extraordinária época
 FIM:    Dias depois, no modesto cemitério de Paquetá, à sombra de um velho cajueiro, via-se uma pobre sepultura, em cuja lápide dois nomes se entrelaçavam com o mesmo apelido. E defronte, estático e silencioso, como uma esfinge de mármore negro, um enorme cão velho e trôpego, fitava-a, deitado sobre a relva.
 
 === Aluísio Azevedo — Girândola de Amores (10015240) ===
 INÍCIO: Clorinda acabava de pôr o seu véu de noiva e, de costas para o espelho, olhava por sobre o ombro a cauda do vestido. A velha Januária pregava-lhe com muita solicitude o último alfinete dourado, e, como representasse para ela o papel de mãe, repetia-lhe baixinho, com a voz comovida
 FIM:    muito bem com a sua inalterável e moleirona esposa, que ultimamente o presenteou de uma só vez com dois pequenitos. Júlia Guterres vendeu a Clorinda o seu chalezinho da Tijuca, e retirou-se para Niterói. Jacó acompanha a família do conde de S. Francisco, e, ao que parece ainda hoje vive.
-(as últimas 77 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Aluísio Azevedo — Livro de uma Sogra (10015783) ===
 INÍCIO: De volta da minha última peregrinação à Europa, depois de cinco anos de saudades do Brasil, foi que, pela primeira vez, senti todo o peso e toda a tristeza do meu isolamento e pensei com menos repugnância na hipótese de casar. Foi a primeira vez e também a última que
-FIM:    lubrificações carnais! Minha filha -- toma um amante -- para teu espírito! Meu filho -- elege uma amiga -- para o teu coração de homem! E calou-se. Foram estas as suas últimas palavras. Depois de balbuciá-las, deixou pender a cabeça sobre o colo do esposo, e morreu sem um gemido.
+FIM:    o corpo deslodado das lubrificações carnais! Minha filha --toma um amante --para teu espírito! Meu filho --elege uma amiga --para o teu coração de homem! E calou-se. Foram estas as suas últimas palavras. Depois de balbuciá-las, deixou pender a cabeça sobre o colo do esposo, e morreu sem um gemido.
 
 === Aluísio Azevedo — O Cortiço (69187) ===
 INÍCIO: João Romão foi, dos treze aos vinte e cinco annos, empregado de um vendeiro que enriqueceu entre as quatro paredes de uma suja e obscura taverna nos refolhos do bairro de Botafogo; e tanto economisou do pouco que ganhára n'essa duzia de annos, que, ao retirar-se o patrão para a
@@ -414,48 +414,46 @@ FIM:    naquele dia, distraído com a morte do amigo, descuidara-se da gente que
 
 === Aluísio Azevedo — O Homem (10015947) ===
 INÍCIO: Madalena, ou simplesmente Magdá, como em família tratavam a filha do Sr. Conselheiro Pinto Marques, estava, havia duas horas, estendida num divã do salão de seu pai, toda vestida de preto, sozinha, muito aborrecida, a cismar em coisa nenhuma; a cabeça apoiada em um dos braços, cujo cotovelo ficava numa
-FIM:    viu fecharem-lhe a jaula, mais sucumbido do que se aquela porta fosse a lousa de um túmulo. -- Está perdida para sempre! soluçou o desgraçado, resvalando no colo do médico, O esquisitão fez que limpava o suor da testa, para disfarçar duas lágrimas rebeldes que lhe saltavam dos olhos escandalosamente.
-(as últimas 150 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    pai viu fecharem-lhe a jaula, mais sucumbido do que se aquela porta fosse a lousa de um túmulo. --Está perdida para sempre! soluçou o desgraçado, resvalando no colo do médico, O esquisitão fez que limpava o suor da testa, para disfarçar duas lágrimas rebeldes que lhe saltavam dos olhos escandalosamente.
 
 === Aluísio Azevedo — O Mulato (10015925) ===
 INÍCIO: Era um dia abafadiço e aborrecido. A pobre cidade de São Luís do Maranhão parecia entorpecida pelo calor. Quase que se não podia sair à rua: as pedras escaldavam; as vidraças e os lampiões faiscavam ao sol como enormes diamantes, as paredes tinham reverberações de prata polida; as folhas das
-FIM:    casa a dormir. -- Grand'chaine, double, serré! berravam nas salas. O Dias tomara o seu chapéu no corredor e, ao embarcar no carro, que esperava pelos dois lá embaixo, Ana Rosa levara-lhe carinhosamente a gola da casaca. -- Agasalha bem o pescoço, Lulu! Ainda ontem tossiste tanto à noite, queridinho!...
-(as últimas 73 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    ficaram em casa a dormir. --Grand'chaine, double, serré! berravam nas salas. O Dias tomara o seu chapéu no corredor e, ao embarcar no carro, que esperava pelos dois lá embaixo, Ana Rosa levara-lhe carinhosamente a gola da casaca. --Agasalha bem o pescoço, Lulu! Ainda ontem tossiste tanto à noite, queridinho!...
+(as últimas 71 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Aluísio Azevedo — Uma Lágrima de Mulher (10017134) ===
 INÍCIO: Numa das formosas ilhas de Lipari, branquejava solitária uma casinha térrea, meio encravada nos rochedos, que as águas do mar da Sicília batem constantemente. Ao lado esquerdo da modesta habitação, corria uma farta alameda de oliveiras, que, juntamente com os resultados da pesca do coral, constituía os meios escassos de
 FIM:    pelas faces da mulher. Chorou pela primeira vez! Aquela lágrima valia o poema inteiro da sua existência! era o transunto do seu arrependimento! era o perdão dos seus crimes! Chorou! Chorou uma lágrima de mulher, e por isso que vinha de Deus! Rosalina amou pela primeira vez - aquele cadáver.
 
 === Joaquim Manuel de Macedo — A Luneta Mágica (10015648) ===
-INÍCIO: Chamo-me Simplício e tenho condições naturais ainda mais tristes do que o meu nome. Nasci sob a influência de uma estrela malígna, nasci marcado com o selo do infortúnio. Sou míope; pior do que isso, duplamente míope míope física e moralmente. Miopia física: -- a duas polegadas de distância dos
-FIM:    e do governo do Brasil. Não posso falar, não posso escrever, não posso dizer o que a visão do bom senso me está ensinando há um mês. Quando o meu amigo Reis me desligar do juramento que fiz, escreverei o livro da-- visão do Bom Senso. Mas até lá... segredo.
+INÍCIO: Chamo-me Simplício e tenho condições naturais ainda mais tristes do que o meu nome. Nasci sob a influência de uma estrela malígna, nasci marcado com o selo do infortúnio. Sou míope; pior do que isso, duplamente míope míope física e moralmente. Miopia física: --a duas polegadas de distância dos olhos
+FIM:    ministério e do governo do Brasil. Não posso falar, não posso escrever, não posso dizer o que a visão do bom senso me está ensinando há um mês. Quando o meu amigo Reis me desligar do juramento que fiz, escreverei o livro da--visão do Bom Senso. Mas até lá... segredo.
 
 === Joaquim Manuel de Macedo — A Moreninha (10014883) ===
-INÍCIO: Eis ahi vão algumas paginas escriptas, ás quaes me atrevi dar o nome de -- ROMANCE. -- Não foi elle movido por nenhuma dessas tres poderosas inspirações, que tantas vezes soem aparar as pennas dos authores: -- gloria, amor e interesse --: d'este ultimo estou eu bem a coberto com
-FIM:    Fabricio e Loopoldo). -- Eu não entendo isto! ( disse à Sra. D. Anna). --Minha boa avó, (acudiu a noiva) isto quer dizer que finalmente está presa à borboleta. – Minha bôa avó, (exclamou Fellippe) isto quer dizer que Augusto deve-me um romance. -- Já está prompto (respondeu o noivo)
-(as últimas 110 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+INÍCIO: Eis ahi vão algumas paginas escriptas, ás quaes me atrevi dar o nome de --ROMANCE. --Não foi elle movido por nenhuma dessas tres poderosas inspirações, que tantas vezes soem aparar as pennas dos authores: --gloria, amor e interesse --: d'este ultimo estou eu bem a coberto com meus vinte e
+FIM:    mez!... ( gritárão Fabricio e Loopoldo). --Eu não entendo isto! ( disse à Sra. D. Anna). --Minha boa avó, (acudiu a noiva) isto quer dizer que finalmente está presa à borboleta. --Minha bôa avó, (exclamou Fellippe) isto quer dizer que Augusto deve-me um romance. --Já está prompto (respondeu o noivo)
 
 === Joaquim Manuel de Macedo — As Mulheres de Mantilha (10016105) ===
 INÍCIO: Os quatro annos que correrão de 1763 á 1767 não forão por certo dos mais suaves e agradaveis para os habitantes da cidade de S. Sebastião do Rio de Janeiro, embora muito ufanos e orgulhosos devessem elles estar em consequencia da definitiva mudança da capital do Brasil que passara da
 FIM:    de Azambuja durou apenas dous annos incompletos, succedendo-lhe o marquez do Lavradio que era muito sensivel aos encantos do bello sexo, e ardentemente se apaixonou por Maria de... Mais tarde me empenharei em escrever a historia ou o romance desses amores do Vice-Rei marquez do Lavradio e da formosa cortezã.
-(as últimas 121 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 55 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Joaquim Manuel de Macedo — As Vítimas-Algozes (10018442) ===
 INÍCIO: No interior e principalmente longe da vila, ou da freguesia e dos povoados há quase sempre uma venda perto da fazenda: é a parasita que se apega à árvore; pior que isso, é a inimiga hipócrita que rende vassalagem à sua vítima. A venda de que falo é uma taberna
-FIM:    com vossas filhas, que podereis esperar desses escravos, do seu contacto obrigado, da sua influência fatal?... Oh! Bani a escravidão!... A escravidão é um crime da sociedade escravagista, e a escravidão se vinga desmoralizando, envenenando", desonrando, empestando, assassinando seus opressores. Oh!... Bani a escra­vidão! Bani a escravidão! Bani a escravidão!
-(as últimas 173 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    com vossas filhas, que podereis esperar desses escravos, do seu contacto obrigado, da sua influência fatal?... Oh! Bani a escravidão!... A escravidão é um crime da sociedade escravagista, e a escravidão se vinga desmoralizando, envenenando", desonrando, empestando, assassinando seus opressores. Oh!... Bani a escravidão! Bani a escravidão! Bani a escravidão!
 
 === Joaquim Manuel de Macedo — O Moço Loiro (10015878) ===
 INÍCIO: Declinava a tarde do dia 6 de agosto de 1844: o tempo estava chão e bonançoso; e, contudo, meia cidade do Rio de Janeiro profetizava tempestade para o correr da noite. Como isso era, estando como de feito estava o Pão de Açúcar com sua cabeça desnublada e livre da
-FIM:    consolação de minha alma. -- Queres, portanto, ser vítima de seu amor?... -- Outra vez não, meu pai; mas quero ser a mãe de seu primeiro filho. Ouvindo tão nobre pensamento, Jorge levantou as mãos sobre a cabeça de Raquel e disse: -- Abençoada sejas tu, meu anjo de candura!...
-(as últimas 8 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    felicidade é a consolação de minha alma. --Queres, portanto, ser vítima de seu amor?... --Outra vez não, meu pai; mas quero ser a mãe de seu primeiro filho. Ouvindo tão nobre pensamento, Jorge levantou as mãos sobre a cabeça de Raquel e disse: --Abençoada sejas tu, meu anjo de candura!...
+(as últimas 123 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Joaquim Manuel de Macedo — Os Dois Amores (10015489) ===
 INÍCIO: Ninguém há na cidade do Rio de Janeiro, que não conheça perfeitamente o largo da Lapa do Desterro. Sobretudo, ele se faz notável pelas missas, que de madrugada se dizem em seu pequeno convento; por suas belas festas do Espírito-Santo com seu império sempre cheio de oferendas, e seus grandes
-FIM:    por nossos filhos?... Henrique abriu os braços a Celina. -- Minha filha!... disse o esposo de Mariana abraçando a "Bela Órfã". -- Meu filho! exclamou Mariana com um grito dalma. -- Minha mãe! respondeu Cândido caindo-lhe aos pés. -- Graças a Deus! disse o velho Rodrigues, que acabava de mostrar-se.
+FIM:    tu que os adotemos por nossos filhos?... Henrique abriu os braços a Celina. --Minha filha!... disse o esposo de Mariana abraçando a "Bela Órfã". --Meu filho! exclamou Mariana com um grito dalma. --Minha mãe! respondeu Cândido caindo-lhe aos pés. --Graças a Deus! disse o velho Rodrigues, que acabava de mostrar-se.
+(as últimas 18 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Bernardo Guimarães — A Escrava Isaura (74475) ===
-INÍCIO: Era nos primeiros annos do reinado do S^{r} D. Pedro 2º. No fertil e opulento municipio de Campos de Goitacases, á margem do Parahyba, a pouca distancia da villa de Campos, havia uma linda e magnifica fazenda. Era um edificio de harmoniosas proporções, vasto e luxuoso, situado em aprazivel vargedo
+INÍCIO: Era nos primeiros annos do reinado do Sr D. Pedro 2o. No fertil e opulento municipio de Campos de Goitacases, á margem do Parahyba, a pouca distancia da villa de Campos, havia uma linda e magnifica fazenda. Era um edificio de harmoniosas proporções, vasto e luxuoso, situado em aprazivel vargedo
 FIM:    dizendo isto entrou arrebatadamente em uma alcova contigua á sala. --Leoncio! Leoncio!... onde vaes! exclamou Malvina precipitando-se para elle; mal porém havia ella chegado á porta, ouvio-se a explosão atroadora de um tiro. --Ai!...--gritou Malvina, e cahio redondamente em terra. Leoncio tinha-se rebentado o craneo com um tiro de pistola.
 
 === Bernardo Guimarães — O Ermitão de Muquém (10018535) ===
@@ -466,7 +464,7 @@ FIM:    ouvi de um velho romeiro, que a tinha ouvido da boca do próprio mestre 
 === Bernardo Guimarães — O Garimpeiro (10002100) ===
 INÍCIO: As regiões que formam os municípios de Araxá, Patrocínio e Bagagem, na província de Minas, encerram paisagens as mais risonhas e encantadoras que se podem imaginar, e quem uma vez tem percorrido esses férteis e pitorescos sertões nunca mais os perde da lembrança. É impossível dar uma idéia do aspecto
 FIM:    despregou o mais lindo ramo de sua grinalda de noiva e o depositou em um dos braços da cruz; no outro o marido colocou um ramalhete de perpétuas e saudades. E o povo que, cheio de interesse e admiração, contemplava aquela nobre e tocante cena, bendizia-os de todo o coração.
-(as últimas 65 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 190 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Bernardo Guimarães — O Seminarista (10016538) ===
 INÍCIO: A uma légua, pouco mais ou menos, da antiga vila de Tamanduá, na província de Minas Gerais, e a pouca distância da estrada que vai para a vizinha vila da Formiga, via-se, há de haver quarenta anos, uma pequena e pobre casa, mas alva, risonha e nova. Uma porta e
@@ -474,7 +472,7 @@ FIM:    esperavam que começasse o "intróito", viram-no com assombro arrancar d
 
 === Lima Barreto — Clara dos Anjos (10015227) ===
 INÍCIO: O carteiro Joaquim dos Anjos não era homem de serestas e serenatas; mas gostava de violão e de modinhas. Ele mesmo tocava flauta, instrumento que já foi muito estimado em outras épocas, não o sendo atualmente como outrora. Os velhos do Rio de Janeiro, ainda hoje, se lembram do famoso
-FIM:    entre o choro e os soluços da filha e da mãe. Num dado momento, Clara ergueu-se da cadeira em que se sentara e abraçou muito fortemente sua mãe, dizendo, com um grande acento de desespero: -- Mamãe! Mamãe! -- Que é minha filha? -- Nós não somos nada nesta vida.
+FIM:    a entrevista, por entre o choro e os soluços da filha e da mãe. Num dado momento, Clara ergueu-se da cadeira em que se sentara e abraçou muito fortemente sua mãe, dizendo, com um grande acento de desespero: --Mamãe! Mamãe! --Que é minha filha? --Nós não somos nada nesta vida.
 
 === Lima Barreto — Numa e a Ninfa (10028902) ===
 INÍCIO: O grande debate que provocara na Câmara o projeto de formação de um novo Estado na federação nacional apaixonou não só a opinião pública, mas também (é extraordinário) os profissionais da política. Em torno do projeto, interesses de toda a ordem gravitavam. Um grande número de cargos políticos e administrativos
@@ -483,7 +481,6 @@ FIM:    negar, mas as presunções eram muitas e ele foi pronunciado, sendo mais
 === Lima Barreto — Recordações do Escrivão Isaías Caminha (10016516) ===
 INÍCIO: A tristeza, a compreensão e a desigualdade de nível mental do meu meio familiar agiram sobre mim de um modo curioso: deram-me anseios de inteligência. Meu pai, que era fortemente inteligente e ilustrado, em começo, na minha primeira infância, estimulou-me pela obscuridade de suas exortações. Eu não tinha ainda entrado
 FIM:    separado de vocês de propósito... Tolo! Vamos tomar cerveja... Antes de entrar, olhei ainda o céu muito negro, muito estrelado, esquecido de que a nossa humanidade já não sabe ler nos astros os destinos e os acontecimentos. As cogitações não me passaram... Loberant, sorrindo e olhando-me com complacência, ainda repetiu:
-(as últimas 64 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Lima Barreto — Triste Fim de Polycarpo Quaresma (67535) ===
 INÍCIO: Como de habito, Polycarpo Quaresma, mais conhecido por major Quaresma, bateu em casa ás 4 e 15 da tarde. Havia mais de vinte annos que isso acontecia. Sahindo do Arsenal de Guerra, onde era sub-secretario, bongava pelas confeitarias algumas fructas, comprava um queijo, ás vezes, e sempre o pão da
@@ -492,11 +489,11 @@ FIM:    parelha, atravessou-lhe na frente, quando já a entrar do Campo... Tinha
 === Lima Barreto — Vida e Morte de M. J. Gonzaga de Sá (10204349) ===
 INÍCIO: Encarregou-me o meu antigo collega de escola, e, hoje, de officio, Augusto Machado, de publicar-lhe esta pequena obra. Antes me havia elle pedido que a revisse. Se bem quo nella nada encontrasse para retocar, não me pareceu de rigor a classificação de biographia que o meu amigo Machado lhe deu.
 FIM:    generosas; e, se o sofrimento do pequeno, exteriorizado algum dia em grandes atos ou em grandes obras, possa concorrer mais tarde para o contentamento de muitos dos seus iguais que vierem depois!? Que importa!? A felicidade final dos homens e o seu mútuo entendimento têm exigido até aqui maiores sacrifícios...
+(as últimas 154 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Franklin Távora — Lourenço (10030844) ===
 INÍCIO: Esta chronica, pronta ha mais de dois annos para seguir em volume o Matuto, cujo é conclusão lógica e natural, acaba de sair a lume na Revista Brasileira, a que dedico affectos de natureza paternal. Mudando-se o plano da publicação, tive por necessário adaptar aos leitores da Revista, que eu
 FIM:    das esperanças, o melhor dos afetos, daquelas existências tão boas, tão dignas, tão irmãs - daquelas existências tão ricas na sua pobreza, tão grandes no seu pequenino mundo, tão nobres na sua humilde condição - dois tomos de uma obra que se poderia intitular - Trabalho, bom senso e virtude.
-(as últimas 111 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Franklin Távora — O Cabeleira (10030822) ===
 INÍCIO: A casa, onde moro, está situada ao lado de uma rua de bambús, em um dos cantinhos mais amenos da bacia de Botafogo. Vejo daqui uma grande parte da bahia, os morros circumstantes, cravando seus cumes nas nuvens, o céo de opalo, o mar de anil. Infelizmente este bello espectaculo
@@ -514,7 +511,7 @@ FIM:    os sonhadores são outros que me fizeram a descripção do Rio, sonhador
 === Coelho Neto — Esfinge (10200271) ===
 INÍCIO: A pensão Barkley, na rua do Paysandú, tinha a celebridade honesta de um lar de familia. Discreta, sem reclamo algum, nem sequer uma placa no portal de granito, confortavelmente installada em um predio antigo e vasto, parecia dormir um somno de encanto á sombra do arvoredo, no fundo do jardim,
 FIM:    confirmem o que digo. Os séculos!... Quando fulgurar o dia da Verdade quem se lembrará de um triste que passou? Já agora tenho o meu estigma, como um galé: estive em uma casa de doidos. Tantos inocentes têm sido justiçados... Quantos, como eu, hão de ter sofrido pela verdade? Quantos!
-(as últimas 140 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 91 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Coelho Neto — Mysterio do Natal (34750) ===
 INÍCIO: Era a hora silenciosa e triste do crepusculo. Abrumados de ouro os montes, em duros perfis, esmaltavam de negro o horizonte abrazado. Abriam-se as primeiras estrellas. Subiam da terra, como o fumo das aras, pannos alvos de nevoa. Pelos caminhos esbarrondados, em aspero acclive, beirando grotas espontadas de cardos, cantaro
@@ -523,18 +520,18 @@ FIM:    a religião do Amor. E Maria, deslumbrada, sem ouvir as vozes glorificad
 
 === Coelho Neto — Turbilhão (10016074) ===
 INÍCIO: Revistas as ultimas provas do conto de Aurelio Mendes, o Anacharsis dos "Idyllios pagãos", Paulo Jove arredou a cadeira e poz-se de pé, desabafando. Doia-lhe a espinha e, como havia fumado quasi todo o maço de cigarros, tinha a boca amarga e aspera, os olhos ardidos, não só do fumo
-FIM:    Muito bonito! Calaram-se, d'olhos alongados, contemplando o mar azul palhetado de sol. Foi a mulata que interrompeu o êxtase: -- Bom, até logo. Vou varrer e defumar a casa para acabar com este cheiro de morte. -- É sim, confirmou a outra. Até logo. E despediram-se risonhas, com adeusinhos íntimos.
-(as últimas 14 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    dia lindo! --Muito bonito! Calaram-se, d'olhos alongados, contemplando o mar azul palhetado de sol. Foi a mulata que interrompeu o êxtase: --Bom, até logo. Vou varrer e defumar a casa para acabar com este cheiro de morte. --É sim, confirmou a outra. Até logo. E despediram-se risonhas, com adeusinhos íntimos.
+(as últimas 196 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Adolfo Caminha — A Normalista (10007963) ===
 INÍCIO: João Maciel da Mata Gadelha, conhecido em Fortaleza por João da Mata, habitava, há anos, no Trilho, uma casinhola de porta e janela, cor de açafrão, com a frente encardida pela fuligem das locomotivas que diariamente cruzavam defronte, e de onde se avistava a Estação da linha férrea de Baturité.
 FIM:    um monarca da força de Pedro II, mandá-lo para o estrangeiro doente e quase louco, é o cúmulo da ignorância e da selvageria! E Maria do Carmo, agora noiva do alferes Coutinho da polícia, via diante de si um futuro largo, imensamente luminoso, como um grande mar tranqüilo e dormente.
-(as últimas 91 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+(as últimas 75 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Adolfo Caminha — Bom Crioulo (10011651) ===
-INÍCIO: A velha e gloriosa corveta -- que pena! -- já nem sequer lembrava o mesmo navio d'outrora, sugestivamente pitoresco, idealmente festivo, como uma galera de lenda, branca e leve no mar alto, grimpando serena o corcovo das ondas!... Estava outra, muito outra com o seu casco negro, com as suas
+INÍCIO: A velha e gloriosa corveta --que pena! --já nem sequer lembrava o mesmo navio d'outrora, sugestivamente pitoresco, idealmente festivo, como uma galera de lenda, branca e leve no mar alto, grimpando serena o corcovo das ondas!... Estava outra, muito outra com o seu casco negro, com as suas velas encardidas
 FIM:    desolado, entre baionetas, à luz quente da manhã: todos, porém, todos queriam "ver o cadáver", analisar o ferimento, meter o nariz na chaga... Mas um carro rodou, todo lúgubre, todo fechado, e a onda dos curiosos foi se espalhando, se espalhando, té cair tudo na monotonia habitual, no eterno vaivém.
 
 === Adolfo Caminha — Tentação (10008867) ===
-INÍCIO: Ora, sempre vamos ao Rio de Janeiro, ao grande e espetaculoso Rio de Janeiro! -- exclamou Evaristo, pousando o chapéu, com ar de triunfo. -- É como lá diz o outro: -- quem espera... Eu nunca me enganei com o Luís... nunca! Saíam-lhe em jorro as palavras, num tom quente
+INÍCIO: Ora, sempre vamos ao Rio de Janeiro, ao grande e espetaculoso Rio de Janeiro! --exclamou Evaristo, pousando o chapéu, com ar de triunfo. --É como lá diz o outro: --quem espera... Eu nunca me enganei com o Luís... nunca! Saíam-lhe em jorro as palavras, num tom quente de vitória, de
 FIM:    como que lhe ficara impregnado na boca para todo o sempre... Ela o repelira brandamente, cheia de dignidade, cheia de pudor, fiel ao homem que escolhera para esposo; mas nisso é que estava o sabor esquisito e fidalgo que lhe ainda permanecia, por um efeito da imaginação, nos lábios trêmulos...
