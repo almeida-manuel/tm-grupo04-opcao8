@@ -16,6 +16,8 @@ Uso:
                                  # classificação) e mede o tempo -> reports/embeddings.txt
     python embeddings.py todas   # calcula de uma vez tudo o que a classificação vai pedir: as 5 versões do texto
                                  # (classificacao.VERSOES) no desenvolvimento e no teste (ver docs/colab_embeddings.md)
+    python embeddings.py minimo  # sem GPU: só as versões original e principal no desenvolvimento e a principal
+                                 # no teste (cerca de 6 a 7 horas em CPU)
 A classificação (passos 4, 5 e 7 e o teste) lê os vetores guardados e calcula os que faltarem.
 Usa a GPU se houver (por exemplo no Colab): os vetores servem depois em qualquer computador, porque estão
 identificados pelo texto. Na GPU podem diferir dos da CPU nas últimas casas decimais.
@@ -96,16 +98,26 @@ def vetores(textos: Sequence[str]) -> np.ndarray:
     return np.vstack([guardados()[chave(t)] for t in textos])
 
 
-def todas() -> int:
-    """Calcula tudo o que a classificação vai pedir (para correr uma vez, de preferência com GPU)."""
+MINIMO = ["original", "normalizada sem nomes nem acentos"]  # o mínimo aprovado pelo grupo a 30-11 (sem GPU)
+
+
+def todas(versoes: Sequence[str] | None = None) -> int:
+    """Calcula tudo o que a classificação vai pedir (para correr uma vez, de preferência com GPU).
+
+    Com `versoes`, só essas (no desenvolvimento) e a versão principal decidida (no teste): é o plano para CPU.
+    """
     import classificacao as cl
 
     df = cl.carregar()
     dev, teste = cl.desenvolvimento(df), df[df["split"] == "teste"]
     # todas as versões nos dois conjuntos: calcular um vetor não usa o autor nem decide nada (o teste só é avaliado
     # no fim); assim a cache serve qualquer que seja a versão principal escolhida
-    pedidos = [(f"{nome}, {v}", cl.versao_texto(parte, v)) for nome, parte in [("desenvolvimento", dev), ("teste", teste)]
-               for v in cl.VERSOES]
+    if versoes is None:
+        pedidos = [(f"{nome}, {v}", cl.versao_texto(parte, v))
+                   for nome, parte in [("desenvolvimento", dev), ("teste", teste)] for v in cl.VERSOES]
+    else:
+        pedidos = [(f"desenvolvimento, {v}", cl.versao_texto(dev, v)) for v in versoes]
+        pedidos.append((f"teste, {versoes[-1]}", cl.versao_texto(teste, versoes[-1])))
     print(f"A calcular em {dispositivo()}.")
     for nome, textos in pedidos:
         em_falta = [t for t in dict.fromkeys(textos) if chave(t) not in guardados()]
@@ -121,6 +133,8 @@ def main() -> int:
 
     if sys.argv[1:] == ["todas"]:
         return todas()
+    if sys.argv[1:] == ["minimo"]:  # sem GPU: original e principal no desenvolvimento, principal no teste
+        return todas(MINIMO)
     df = cl.desenvolvimento(cl.carregar())
     textos = cl.versao_texto(df, cl.VERSAO_PRINCIPAL).tolist()
     em_falta = [t for t in textos if chave(t) not in guardados()]

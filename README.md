@@ -95,6 +95,15 @@ Com GPU (Colab), `python embeddings.py todas` calcula de uma vez as 5 versões d
 O teste final, `python classificacao.py teste`, só corre depois de o grupo fixar os modelos em `MODELOS_TESTE` e pôr
 `TESTE_APROVADO = True` no `classificacao.py`. Corre-se uma única vez.
 
+## Extração de informação
+
+`python extracao.py amostra` sorteia 100 excertos de desenvolvimento (5 de cada autor e mais 5) e escreve
+`anotacao/anotacao_1.csv` a `anotacao_4.csv`, um ficheiro por anotador, para anotar à mão os nomes de pessoas e de
+lugares (regras em `anotacao/LEIA-ME.md`; 3 excertos de cada ficheiro são anotados por duas pessoas, para a
+concordância). Depois da anotação, `python extracao.py avaliar` compara dois sistemas com ela e escreve
+`reports/extracao.txt` (precisão, revocação e F1, com intervalos de 95 %): a regra que troca os nomes por `ZZZ`
+na classificação e o reconhecimento de entidades do spaCy (`pt_core_news_sm`, instalado pelo `requirements.txt`).
+
 ## Artigo
 
 O artigo (LaTeX, modelo LNCS da Springer) está em `artigo/`: ver `artigo/LEIA-ME.md` para compilar. As tabelas e
