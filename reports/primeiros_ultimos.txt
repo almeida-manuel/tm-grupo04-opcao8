@@ -28,8 +28,8 @@ FIM:    Grande Muralha da Tartaria até ás ondas do Mar Amarello, em todo o vas
 
 === Eça de Queirós — Contos (31347) ===
 INÍCIO: Começou por me dizer que o seu caso era simples--e que se chamava Macário... Devo contar que conheci êste homem numa estalagem do Minho. Era alto e grosso: tinha uma calva larga, luzidia e lisa, com repas brancas que se lhe erriçavam em redor: e os seus olhos pretos, com
-FIM:    O céu o trouxe, o céu o levou. E com êle para sempre morreu a esperança dos tristes. De entre os negros trapos, erguendo as suas pobres mãosinhas que tremiam, a criança murmurou: --Mãe, eu queria ver Jesus... E logo, abrindo devagar a porta e sorrindo, Jesus disse à criança:
-(as últimas 149 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    o trouxe, o céu o levou. E com êle para sempre morreu a esperança dos tristes. De entre os negros trapos, erguendo as suas pobres mãosinhas que tremiam, a criança murmurou: --Mãe, eu queria ver Jesus... E logo, abrindo devagar a porta e sorrindo, Jesus disse à criança: --Aqui estou.
+(as últimas 151 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Eça de Queirós — Prosas Barbaras (68986) ===
 INÍCIO: Na margem do papel marcado, onde se viam ainda estes restos d'uma velha cantiga, alguem escreveu estas notas desordenadas e extranhas: Ó dôce cantiga dos namorados da beira do rio, tu és uma verdade sempre nova! Ainda hoje o triste anda penando nas aguas escuras; e os teus olhos, ó
@@ -69,8 +69,8 @@ FIM:    de muito boa vontade, na segunda edição d'este romance, darei a possiv
 (as últimas 35 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Camilo Castelo Branco — Novellas do Minho (21406) ===
-INÍCIO: Isto de querer ter graça e de fazer rir os outros anda por boa gente no dia de hoje. Theatro de Manoel de Figueiredo. Censores do theatro, T. VI, pag. Ao Dr. Thomaz de Carvalho Ordinariamente, chamam-se á franceza--espirituosos--uns sugeitos dotados de genio motejador, applaudidos com a gargalhada, e aborrecidos
-FIM:    do parlamento sobre o ultimo debate havido na camara dos communs a respeito dos negocios de Portugal etc. Lisboa, 1847. O traductor e annotador anonymo d'esta obra, a mais noticiosa que temos da revolução chamada da Maria da Fonte, foi Antonio Pereira dos Reis, notavel escriptor politico, fallecido em 1850.
+INÍCIO: Ordinariamente, chamam-se á franceza--espirituosos--uns sugeitos dotados de genio motejador, applaudidos com a gargalhada, e aborrecidos áquelles mesmos que os applaudem. São os caricaturistas da graciosidade. O "espirituoso", á moderna, abrange os variados officios que, antes da nacionalisação d'aquelle extrangeirismo, pertenciam parcialmente aos seguintes personagens, uns de caza, outros importados: Chocarreiro--tregeiteador--arlequim--palhaço--proxinella--polichinello----maninêllo--truão--jogral--goliardo--histrião--farcista--farçola--végete----bobo--pierrot--momo--bufão--folião,
+FIM:    reciprocamente o seu chylo em um só orgão. Tinham um coração, um figado, e um pancreas para os dois. N'esta vida vegetal havia ternuras cupidineas como as das cylindras e acacias florecentes; e, quando extravasavam da orbita physiologica, jogavam a bisca de trez; mas ordinariamente entretinham-se mais com o burro.
 (as últimas 157 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Camilo Castelo Branco — A Gratidão (23345) ===
@@ -89,8 +89,8 @@ FIM:    saíu d'este mundo, quando já não tinha a quem perdoar em nome de Carl
 
 === Camilo Castelo Branco — O Olho de Vidro (26110) ===
 INÍCIO: O eminente bibliographo e meu prezado amigo Innocencio Francisco da Silva, historiando em breves linhas a vida quasi obscura de Braz Luiz d'Abreu, conclue com estas palavras: Se algum dos nossos romancistas actuaes se resolvesse a tratar o assumpto, affigura-se-me que a vida d'este nosso medico, com os curiosissimos incidentes
-FIM:    ainda a etimologia de flibusteiros, palavra que aportuguezamos por lhe não conhecermos a correspondente, se a ha. Vem de flyboat em inglez, ou de flibot em francez, ou ainda do bretão free booter? Diccionario bibliog. do sr. J. F. da Silva Art. Braz Luiz de Abreu. Veja Barbosa. Biblioth. Lusit.
-(as últimas 4 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    como quer que o marquez de Pombal apagasse a ultima lavareda do santo officio com o corpo de Gabriel Malagrida, fr. Pedro acabou sem assistir a um auto de fé espectaculoso, como tinham sido os da triumphal egreja, quando os relaxados perfumavam a atmosphera com os aromas dos ossos torrados.
+(as últimas 89 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Camilo Castelo Branco — Amor de Salvação (26988) ===
 INÍCIO: Peço licença para inscrever o seu nome na primeira pagina d'este livro. Esta fica sendo para mim a mais prestante da obra. As outras são futilidades; por que lagrimas e alegrias de romance é tudo futil. No Minho, em 1864. Camillo Castello-Branco. O leitor folhêa duzentas paginas d'este livro, e
@@ -281,7 +281,7 @@ FIM:    a sua decadência e ruína. Benedito e a mulher, forros desde o dia do c
 
 === José de Alencar — Encarnação (10021596) ===
 INÍCIO: Conheci outrora uma família que morava em São Clemente. Havia em sua casa agradáveis reuniões de que fazia os encantos uma filha, bonita moça de dezoito anos, corada como a aurora e loura como o sol. Amália seduzia especialmente pela graça radiante e pela viçosa e ingênua alegria, que manava
-FIM:    meus olhos uma semelhança tão grande, que parecem a mesma. Nesse momento as folhas rumorejaram. A menina que estava impaciente pela mãe, iludira a vigilância do velho criado e correra para Amália cujo vestido descobrira através da folhagem. --Olha! disse a moça apresentando ao marido o rostinho gracioso da filha.
+FIM:    uma semelhança tão grande, que parecem a mesma. Nesse momento as folhas rumorejaram. A menina que estava impaciente pela mãe, iludira a vigilância do velho criado e correra para Amália cujo vestido descobrira através da folhagem. --Olha! disse a moça apresentando ao marido o rostinho gracioso da filha. --É verdade!
 
 === José de Alencar — A Viuvinha (10002330) ===
 INÍCIO: Se passasse ha dez annos pela praia da Gloria, minha prima, antes que as novas ruas que se abrirão tivessem dado um ar de cidade ás lindas encostas do morro de Santa Theresa, veria de longe sorrir-lhe entre o arvoredo, na quebrada da montanha, uma casinha alva de quatro janellas
@@ -299,10 +299,11 @@ FIM:    lânguida reclinou a loura fronte. O hálito ardente de Peri bafejou-lhe
 
 === Alberto Pimentel — A Guerrilha de Frei Simão (62574) ===
 INÍCIO: Passei o dia 9 de setembro de 1894, em Cezár, na casa onde nasceu frei Simão de Vasconcellos, o protagonista d'este romance. A amavel hospedagem com que alli me recebeu o sr. Alfredo Praça de Vasconcellos, bacharel em mathematica pela Universidade de Coimbra e sobrinho de frei Simão, largamente me
-FIM:    hoje ao sr. conselheiro Francisco de Castro Mattoso Pereira Côrte Real. Este carpinteiro de Milheirós da Feira ainda vive. Chama-se Antonio Joaquim Corrêa Paes. Esta irmã de frei Simão veiu a casar, mais tarde, na casa do Bairro, em Arouca. Monsenhor Dupanloup foi depois uma das glorias do episcopado francez.
+FIM:    o sr. Alfredo Praça de Vasconcellos, engenheiro civil, que ha alguns annos abandonou a engenheria pela vida agricola. Foi elle, mais uma vez o direi, que teve a paciencia e a bondade de me dar muitos esclarecimentos que lhe pedi sobre a vida e morte de seu tio frei Simão.
+(as últimas 166 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Alberto Pimentel — A Ultima Ceia do Doutor Fausto (35982) ===
-INÍCIO: Snr. Conselheiro Telles de Vasconcellos Ihr naht euch wieder, schwankende Gestalten, Die früh sich einst dem trüben Blick gezeigt. FAUSTO--Goethe. Resurgis outra vez, vagas figuras, Vacillantes imagens que á turbada Vista accudieis d'antes? Traducção do Visconde de Almeida Garrett. Tornai-me a apparecer, entes imaginarios, Que me enchieis outr'ora os olhos
+INÍCIO: Fazia n'essa noite setenta annos. Elle era o mais distincto, o mais elegante, o mais popular e o mais respeitado dos medicos. Alto, magro, pallido, com as faces ligeiramente avincadas, bigode nevado como os cabellos, não raros, e ainda penteados com distincção, vestindo quasi sempre casaca, e trazendo arregaçadas sobre
 FIM:    amor! pela esperança! pela felicidade! É dia; vem rompendo a manhã. Abramos as janellas. Deixemos brilhar o ultimo raio de sol sobre a minha ultima ceia. Meia hora depois, dizia-se n'um grupo de homens notaveis, que esperavam nas salas baixas os seus trens: --Foi a ultima ceia do dr... Fausto!
 (as últimas 7 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
@@ -313,8 +314,8 @@ FIM:    n'um poço, chamado--das creanças--, o qual é muito fundo. Se os menin
 
 === Alberto Pimentel — Idyllios á Beira d'Agua (62853) ===
 INÍCIO: Subi em julho d'este anno á montanha umbrosa do Bom Jesus do Monte e repousei o meu espirito, d'umas fadigas em que andava trabalhado, á sombra d'aquellas arvores seculares que ou não envelhecem nunca ou remoçam cada noite para verdejar novas galas ao romper da madrugada... Quando o romeiro crava
-FIM:    completas de José Agostinho de Macedo e a uns tantos opusculos, inspirados na causa absolutista e na conservação das ordens religiosas, que vieram a lume em Portugal e no extrangeiro. O opusculo citado sahiu da Imprensa Regia, em 1814. Eccles. Cap. XI. O senhor Deus é o meu auxiliar.--Isaias, 4.
-(as últimas 11 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
+FIM:    as minhas dores, e adormecer. "Procurei o balsamo onde o podia encontrar. "Cada dia apparecem livros que abrem por blasphemias, e terminam pela negação de tudo o que ha de defeso á razão limitada do homem. Eu, se um dia escrevesse a minha historia, havia de terminar por esta palavra--DEUS."
+(as últimas 155 palavras ficam fora dos excertos: resto final com menos de 200 palavras)
 
 === Alberto Pimentel — Noites de Cintra (34719) ===
 INÍCIO: Eramos dez, e tinhamos combinado, por desfastio, ir a Cintra, na primavera, ouvir os rouxinoes. Parecerá menos inverosimil este pretexto, quando se disser que todos, então reunidos em Lisboa, haviamos nascido na provincia, onde as volatas dos rouxinoes dulcificaram as nossas primeiras noites de amor, e que o mais velho
@@ -322,7 +323,7 @@ FIM:    camarote de S. Carlos tres pessoas muito nossas conhecidas: o commendado
 
 === Alberto Pimentel — O Annel Mysterioso (33749) ===
 INÍCIO: Este é um dos romances da minha mocidade. Foi publicado pelos editores da Bibliotheca Universal, de Lisboa, em 1873. Precederam-n'o os Idyllios á beira d'agua, (1870), a minha primeira tentativa no romance, e O testamento de sangue, escripto aos vinte e trez annos. Estas datas desculpam hoje, aos meus proprios
-FIM:    vinte e um do dito mez n'este cemiterio publico--Prado do Repouso--no canteiro numero tres, sepultura dois mil trezentos e seis, de que se fez este termo que assigno com o reverendo capellão. Eu Antonio José Antunes Barbosa, director, o subscrevi. Antonio José Antunes Barbosa, director. Francisco Alves da Soledade, capellão.
+FIM:    de fazer-lhe os funeraes na capella do Prado do Repouso, reservando para si a guitarra que elle por tão longos annos dedilhára. Aqui podia terminar a biographia de José Maria da Graça Strech, mas, para que fique mais completa, concluiremos copiando textualmenle as unicas palavras que até hoje falavam d'elle:
 
 === Pinheiro Chagas — A Flor Secca (69353) ===
 INÍCIO: Aqui vem collocar-se debaixo da tua protecção um livro que te é offerecido por aquelle timido rapaz, que te foi procurar ha tres annos, para te ler uns versos, que tu acolheste tão benevolamente, e a quem fizeste n'um dos teus deliciosos folhetins uns prognosticos tão lisongeiros. Não sei se
@@ -367,11 +368,11 @@ FIM:    da vestia. Como diabo te aconteceu isto? Levou-o para sua propria casa, 
 
 === Júlia Lopes de Almeida — A Fallencia (69229) ===
 INÍCIO: O Rio de Janeiro ardia sob o sol de dezembro, que escaldava as pedras, bafejando um ar de fornalha na atmosphera. Toda a rua de S. Bento, atravancada por vehiculos pesadões e estrepitosos, cheirava á café crú. Era hora de trabalho. Entre o fragor das ferragens sacudidas, o gyro ameaçador
-FIM:    Catharina, e, voltando-se, fixou nella os seus olhos claros. Houve uma troca de confidencias entre os dois rostos mudos; depois, curvando-se um pouco para o irmão, a moça perguntou em voz baixa: --Vaes visital-a agora? Rino hesitou, e depois, com o tom mais natural do mundo, respondeu com outra pergunta:
+FIM:    voltando-se, fixou nella os seus olhos claros. Houve uma troca de confidencias entre os dois rostos mudos; depois, curvando-se um pouco para o irmão, a moça perguntou em voz baixa: --Vaes visital-a agora? Rino hesitou, e depois, com o tom mais natural do mundo, respondeu com outra pergunta: --Para que?...
 
 === Júlia Lopes de Almeida — A Intrusa (67594) ===
 INÍCIO: Que temporal! --E um friosinho! Conhecem vocês nada mais gostoso do que ouvir-se o barulho forte da chuva quando se está agazalhado? Eu estou-me regalando! --Sempre o mesmo egoista! Como estás em tua casa!... mas... desalmado, lembra-te de nós! São quasi horas de me ir recolhendo aos meus penates. E
-FIM:    já vou perdendo as forças para chorar... --Não a chorará sózinha... murmurou elle quasi em segredo, córando. Ella voltou-se, e contemplou-o num mixto de esperança e de assombro. --Você?... Elle olhou silenciosamente para a batina, como para explicar tudo. Transfigurada, num movimento inconsciente, alegre, ella apertou-o nos braços e exclamou:
+FIM:    perdendo as forças para chorar... --Não a chorará sózinha... murmurou elle quasi em segredo, córando. Ella voltou-se, e contemplou-o num mixto de esperança e de assombro. --Você?... Elle olhou silenciosamente para a batina, como para explicar tudo. Transfigurada, num movimento inconsciente, alegre, ella apertou-o nos braços e exclamou: --Meu filho!
 
 === Júlia Lopes de Almeida — A Viúva Simões (10015152) ===
 INÍCIO: Apesar de moça e de rica, a viúva Simões raras vezes saía; dedicava-se absolutamente à sua casa, um bonito chalet em Santa Tereza. Vivia sempre ali; inquirindo, analisando tudo num exame fixo, demorado, paciente, que exasperava os seus cinco criados: a Benedita, cozinheira preta, ex-escrava da família; o Augusto, copeiro,
@@ -431,7 +432,7 @@ FIM:    ministério e do governo do Brasil. Não posso falar, não posso escreve
 
 === Joaquim Manuel de Macedo — A Moreninha (10014883) ===
 INÍCIO: Eis ahi vão algumas paginas escriptas, ás quaes me atrevi dar o nome de --ROMANCE. --Não foi elle movido por nenhuma dessas tres poderosas inspirações, que tantas vezes soem aparar as pennas dos authores: --gloria, amor e interesse --: d'este ultimo estou eu bem a coberto com meus vinte e
-FIM:    mez!... ( gritárão Fabricio e Loopoldo). --Eu não entendo isto! ( disse à Sra. D. Anna). --Minha boa avó, (acudiu a noiva) isto quer dizer que finalmente está presa à borboleta. --Minha bôa avó, (exclamou Fellippe) isto quer dizer que Augusto deve-me um romance. --Já está prompto (respondeu o noivo)
+FIM:    Loopoldo). --Eu não entendo isto! ( disse à Sra. D. Anna). --Minha boa avó, (acudiu a noiva) isto quer dizer que finalmente está presa à borboleta. --Minha bôa avó, (exclamou Fellippe) isto quer dizer que Augusto deve-me um romance. --Já está prompto (respondeu o noivo) --Como se intitula? --A Moreninha
 
 === Joaquim Manuel de Macedo — As Mulheres de Mantilha (10016105) ===
 INÍCIO: Os quatro annos que correrão de 1763 á 1767 não forão por certo dos mais suaves e agradaveis para os habitantes da cidade de S. Sebastião do Rio de Janeiro, embora muito ufanos e orgulhosos devessem elles estar em consequencia da definitiva mudança da capital do Brasil que passara da
@@ -480,7 +481,7 @@ FIM:    negar, mas as presunções eram muitas e ele foi pronunciado, sendo mais
 
 === Lima Barreto — Recordações do Escrivão Isaías Caminha (10016516) ===
 INÍCIO: A tristeza, a compreensão e a desigualdade de nível mental do meu meio familiar agiram sobre mim de um modo curioso: deram-me anseios de inteligência. Meu pai, que era fortemente inteligente e ilustrado, em começo, na minha primeira infância, estimulou-me pela obscuridade de suas exortações. Eu não tinha ainda entrado
-FIM:    separado de vocês de propósito... Tolo! Vamos tomar cerveja... Antes de entrar, olhei ainda o céu muito negro, muito estrelado, esquecido de que a nossa humanidade já não sabe ler nos astros os destinos e os acontecimentos. As cogitações não me passaram... Loberant, sorrindo e olhando-me com complacência, ainda repetiu:
+FIM:    de vocês de propósito... Tolo! Vamos tomar cerveja... Antes de entrar, olhei ainda o céu muito negro, muito estrelado, esquecido de que a nossa humanidade já não sabe ler nos astros os destinos e os acontecimentos. As cogitações não me passaram... Loberant, sorrindo e olhando-me com complacência, ainda repetiu: --Tolo!
 
 === Lima Barreto — Triste Fim de Polycarpo Quaresma (67535) ===
 INÍCIO: Como de habito, Polycarpo Quaresma, mais conhecido por major Quaresma, bateu em casa ás 4 e 15 da tarde. Havia mais de vinte annos que isso acontecia. Sahindo do Arsenal de Guerra, onde era sub-secretario, bongava pelas confeitarias algumas fructas, comprava um queijo, ás vezes, e sempre o pão da

@@ -15,11 +15,11 @@ Camilo Castelo Branco,O Bem e o Mal,62624,novel,desenvolvimento,120,52768,8845,8
 Camilo Castelo Branco,Lagrimas Abençoadas,22977,novel,desenvolvimento,104,46268,7841,7852,45.1,4.2
 Camilo Castelo Branco,O que fazem mulheres,29435,novel,desenvolvimento,96,42266,8263,8275,45.6,3.0
 Camilo Castelo Branco,Estrellas Propicias,33788,novel,desenvolvimento,103,45660,7963,7992,50.6,0.9
-Camilo Castelo Branco,Novellas do Minho,21406,collection,desenvolvimento,107,47052,10597,10606,51.6,1.3
+Camilo Castelo Branco,Novellas do Minho,21406,collection,desenvolvimento,106,46596,10516,10526,51.4,1.4
 Camilo Castelo Branco,A Gratidão,23345,novel,desenvolvimento,34,14690,3052,3072,43.7,0.6
 Camilo Castelo Branco,O Regicida,26017,novel,desenvolvimento,124,54087,9993,9959,41.8,1.5
 Camilo Castelo Branco,Carlota Angela,26025,novel,desenvolvimento,111,49033,8978,9003,42.6,1.6
-Camilo Castelo Branco,O Olho de Vidro,26110,novel,desenvolvimento,103,46194,8838,8852,51.1,1.8
+Camilo Castelo Branco,O Olho de Vidro,26110,novel,desenvolvimento,96,42723,8375,8391,51.2,1.9
 Camilo Castelo Branco,Amor de Salvação,26988,novel,desenvolvimento,116,51385,9823,9848,58.1,1.3
 Camilo Castelo Branco,Agulha em Palheiro,27541,novel,desenvolvimento,102,45208,8369,8389,44.8,1.8
 Camilo Castelo Branco,O Carrasco de Victor Hugo José Alves,30176,novel,desenvolvimento,93,40994,9087,9097,46.5,1.3
@@ -62,16 +62,16 @@ José de Alencar,O Gaúcho,10015418,novel,desenvolvimento,165,71312,10855,10772,
 José de Alencar,O Sertanejo,10015373,novel,desenvolvimento,220,95422,13712,13496,14.2,0.6
 José de Alencar,Til,10015537,novel,desenvolvimento,163,70385,11102,11102,0.2,0.0
 José de Alencar,O Tronco do Ipê,10118900,novel,desenvolvimento,164,71024,10520,10520,1.2,0.2
-José de Alencar,Encarnação,10021596,novel,desenvolvimento,70,30190,5546,5535,1.4,0.1
+José de Alencar,Encarnação,10021596,novel,desenvolvimento,70,30192,5546,5535,1.4,0.1
 José de Alencar,A Viuvinha,10002330,novel,desenvolvimento,41,17614,3874,3870,1.3,0.2
 José de Alencar,Guerra dos Mascates,10016431,novel,desenvolvimento,171,73884,12181,12180,0.7,0.1
 José de Alencar,O Guarani,10016338,novel,desenvolvimento,254,108534,11453,11384,1.5,0.1
-Alberto Pimentel,A Guerrilha de Frei Simão,62574,novel,teste,165,71503,10823,10845,49.1,1.1
-Alberto Pimentel,A Ultima Ceia do Doutor Fausto,35982,novel,desenvolvimento,25,10820,3025,3041,67.2,0.6
+Alberto Pimentel,A Guerrilha de Frei Simão,62574,novel,teste,164,71227,10801,10823,49.1,1.1
+Alberto Pimentel,A Ultima Ceia do Doutor Fausto,35982,novel,desenvolvimento,25,10760,2992,3008,66.7,0.5
 Alberto Pimentel,Historias de Reis e Principes,45840,collection,desenvolvimento,152,66032,12178,12171,58.9,1.2
-Alberto Pimentel,Idyllios á Beira d'Agua,62853,novel,desenvolvimento,80,34916,6733,6756,53.8,1.3
+Alberto Pimentel,Idyllios á Beira d'Agua,62853,novel,desenvolvimento,79,34493,6644,6667,53.8,1.3
 Alberto Pimentel,Noites de Cintra,34719,collection,desenvolvimento,76,32848,6656,6676,52.5,0.8
-Alberto Pimentel,O Annel Mysterioso,33749,novel,desenvolvimento,131,57425,9597,9610,49.9,1.4
+Alberto Pimentel,O Annel Mysterioso,33749,novel,desenvolvimento,131,57253,9570,9583,49.9,1.4
 Pinheiro Chagas,A Flor Secca,69353,novel,desenvolvimento,106,46839,8671,8680,50.4,1.5
 Pinheiro Chagas,A Lenda da Meia-Noite,23400,novel,teste,116,50432,9573,9596,52.9,1.0
 Pinheiro Chagas,"Astucias de Namorada, e Um Melodrama em Santo Thyrso",29342,collection,desenvolvimento,38,16583,4308,4334,62.1,0.9
@@ -81,8 +81,8 @@ Ana de Castro Osório,Quatro Novelas,29968,collection,teste,111,48534,8747,8741,
 Teixeira de Queirós,A Nossa Gente,67561,collection,desenvolvimento,101,43650,8781,8784,51.8,1.8
 Teixeira de Queirós,Comedia do Campo III,63034,collection,teste,93,40643,7522,7533,45.3,2.7
 Teixeira de Queirós,Novos Contos,62954,collection,desenvolvimento,76,33568,7132,7134,51.0,1.6
-Júlia Lopes de Almeida,A Fallencia,69229,novel,teste,173,74238,10995,10998,60.5,0.7
-Júlia Lopes de Almeida,A Intrusa,67594,novel,desenvolvimento,129,55629,8941,8923,46.1,0.3
+Júlia Lopes de Almeida,A Fallencia,69229,novel,teste,173,74240,10995,10998,60.5,0.7
+Júlia Lopes de Almeida,A Intrusa,67594,novel,desenvolvimento,129,55631,8941,8923,46.1,0.3
 Júlia Lopes de Almeida,A Viúva Simões,10015152,novel,desenvolvimento,83,35503,6715,6714,0.9,0.1
 Aluísio Azevedo,A Condessa Vésper,10016308,novel,teste,250,107286,13091,13089,0.4,0.0
 Aluísio Azevedo,A Mortalha de Alzira,10014887,novel,desenvolvimento,119,51124,8170,8166,1.1,0.2
@@ -96,7 +96,7 @@ Aluísio Azevedo,O Homem,10015947,novel,desenvolvimento,126,53855,8928,8927,1.4,
 Aluísio Azevedo,O Mulato,10015925,novel,desenvolvimento,222,96006,13205,13201,0.9,0.5
 Aluísio Azevedo,Uma Lágrima de Mulher,10017134,novel,desenvolvimento,78,33444,6940,6939,2.2,0.0
 Joaquim Manuel de Macedo,A Luneta Mágica,10015648,novel,desenvolvimento,129,55528,8455,8454,0.5,0.1
-Joaquim Manuel de Macedo,A Moreninha,10014883,novel,desenvolvimento,111,47648,7120,7094,2.3,0.2
+Joaquim Manuel de Macedo,A Moreninha,10014883,novel,desenvolvimento,111,47653,7121,7095,2.3,0.2
 Joaquim Manuel de Macedo,As Mulheres de Mantilha,10016105,novel,desenvolvimento,154,66406,9595,9572,36.0,2.0
 Joaquim Manuel de Macedo,As Vítimas-Algozes,10018442,collection,teste,226,97569,11883,11882,1.5,0.0
 Joaquim Manuel de Macedo,O Moço Loiro,10015878,novel,desenvolvimento,266,114228,10651,10649,0.1,0.0
@@ -107,7 +107,7 @@ Bernardo Guimarães,O Garimpeiro,10002100,novel,teste,101,43558,7077,7077,0.4,0.
 Bernardo Guimarães,O Seminarista,10016538,novel,desenvolvimento,92,39568,7323,7319,0.4,0.1
 Lima Barreto,Clara dos Anjos,10015227,novel,desenvolvimento,117,50036,8526,8524,1.0,0.3
 Lima Barreto,Numa e a Ninfa,10028902,novel,teste,198,84418,11636,11631,2.9,0.1
-Lima Barreto,Recordações do Escrivão Isaías Caminha,10016516,novel,desenvolvimento,137,59285,10442,10440,1.4,0.0
+Lima Barreto,Recordações do Escrivão Isaías Caminha,10016516,novel,desenvolvimento,137,59286,10442,10440,1.4,0.0
 Lima Barreto,Triste Fim de Polycarpo Quaresma,67535,novel,desenvolvimento,154,66755,10886,10855,44.9,0.7
 Lima Barreto,Vida e Morte de M. J. Gonzaga de Sá,10204349,novel,desenvolvimento,78,33235,7638,7575,8.4,0.7
 Franklin Távora,Lourenço,10030844,novel,teste,142,61519,9454,9451,0.9,0.0
