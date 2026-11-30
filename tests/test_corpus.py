@@ -196,3 +196,10 @@ def test_wikisource_sem_o_aviso_de_direitos():
     texto = ("Primeiro parágrafo do romance.\n\nTodas as obras escritas por autores brasileiros falecidos até 31 de "
              "dezembro de 1935 se encontram em domínio público.\n\nSegundo parágrafo.")
     assert c.clean_work(texto, {"wikisource": "O Livro"}) == ["Primeiro parágrafo do romance.", "Segundo parágrafo."]
+
+
+def test_normalizacao_do_pronome_depois_do_verbo():
+    antigo = "Queria vel-a e dizel-o; Deixal-as! partil-o, vêl-o, pôl-o, fel-o, eil-o. El-rei não muda."
+    assert c.normalize_orthography(antigo) == \
+        "Queria vê-la e dizê-lo; Deixá-las! parti-lo, vê-lo, pô-lo, fê-lo, ei-lo. El-rei não muda."
+    assert c.normalize_orthography("vê-la e dizê-lo") == "vê-la e dizê-lo"  # a grafia moderna fica igual

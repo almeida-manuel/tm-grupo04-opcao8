@@ -280,6 +280,12 @@ _LETTER_RULES = [
         (r"([bcdfglmnpt])\1", r"\1"),  # ll nn tt mm pp dd ff gg bb cc -> letra simples (ss e rr mantêm-se)
     ]
 ]
+# Pronome depois do verbo (30-11-2026): a grafia antiga liga o l ao verbo (dizel-o, amal-a, vel-os), a moderna ao
+# pronome, com acento na vogal (dizê-lo, amá-la, vê-los). No Gutenberg a forma antiga aparecia 1,9 vezes por mil
+# palavras e no Wikisource a moderna 2,1: era uma pista da fonte. Casos raros ficam com o acento errado
+# (vistel-o -> vistê-lo); sem acentos, na versão principal, não há diferença.
+_ENCLITICO = re.compile(r"\b(\w*?)([aeiouáéíóúâêô])l-(os|as|o|a)\b", re.I)
+_ACENTO = {"a": "á", "e": "ê", "o": "ô"}
 ARCHAIC = re.compile(r"ph|th|rh|y|\bsc(?=[ei])|([bcdfglmnpt])\1|['’]", re.I)
 
 
@@ -297,6 +303,9 @@ def normalize_orthography(text: str, strip_accents: bool = False) -> str:
     text = _DAPOS.sub(lambda m: _case_like(m.group(1), "de "), text)  # d'amor -> de amor
     for rx, repl in _LETTER_RULES:
         text = rx.sub(lambda m, repl=repl: _case_like(m.group(0), m.expand(repl)), text)
+    text = _ENCLITICO.sub(  # vel-a -> vê-la ; dizel-o -> dizê-lo ; amal-as -> amá-las ; partil-o -> parti-lo
+        lambda m: m.group(1) + _case_like(m.group(2), _ACENTO.get(m.group(2).lower(), m.group(2))) + "-l" + m.group(3),
+        text)
     if strip_accents:
         text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
     return text

@@ -262,3 +262,22 @@ versão principal tira-os) e os pronomes depois do verbo: a grafia antiga escrev
 obras que vêm da fonte minoritária do seu autor (As Pupilas, Os Brilhantes do Brasileiro, Ressurreição, as obras do
 Alencar do Gutenberg, O Cortiço, A Escrava Isaura, Policarpo Quaresma): se forem bem atribuídas, o modelo não
 depende da fonte.
+
+## Regra dos pronomes depois do verbo (30-11-2026, aprovada pelo grupo)
+
+A grafia antiga liga o «l» ao verbo (vel-a, dizel-o, deixal-as) e a moderna ao pronome, com acento na vogal
+(vê-la, dizê-lo, deixá-las). Medido nos excertos de desenvolvimento (`text_norm`, por mil palavras):
+
+| Fonte | Forma antiga, antes → depois | Forma moderna, antes → depois |
+|---|---|---|
+| Gutenberg | 1,93 → 0,00 | 0,07 → 2,00 |
+| Wikisource | 0,10 → 0,00 | 2,06 → 2,16 |
+
+Regra nova em `normalize_orthography` (`corpus.py`), só no `text_norm`: os limites dos excertos não mudam. A vogal
+recebe o acento da forma moderna (a → á, e → ê, o → ô; i e u ficam). Casos raros ficam com o acento errado
+(vistel-o → vistê-lo); sem acentos, na versão principal, não há diferença.
+
+Teste da fonte depois da regra (mesmo método da secção anterior): 9 autores, normalizada 0,988 e sem acentos
+0,952 (era 0,957); dentro do Alencar, 0,745 e 0,679 (era 0,685). O que ainda separa as obras do Alencar parece
+ser sobretudo o assunto (as do Gutenberg são indianistas: Iracema, Ubirajara) e os nomes, que este teste não tira.
+
