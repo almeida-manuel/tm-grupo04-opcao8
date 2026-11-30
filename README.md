@@ -51,6 +51,8 @@ O que acontece:
   cauda (hapax), período das edições e grafia antiga por obra;
 - `reports/tabela_obras.csv` e `reports/tabela_obras.tex` — uma linha por obra: tipo, 1.ª publicação, ano da edição
   transcrita, excertos e formas da grafia antiga por mil palavras. O `.tex` entra diretamente no artigo.
+- `reports/tabela_autores.csv` e `reports/tabela_autores.tex` — uma linha por autor: país, obras e excertos por
+  conjunto, fontes (Gutenberg/Wikisource) e obra de teste. É a tabela para o corpo do artigo; a das obras é longa.
 
 As contagens usam os dois conjuntos; o que olha para as palavras (Zipf, cabeça e cauda) usa só o desenvolvimento.
 As datas vêm dos campos `published`, `edition` e `edition_year` do `corpus.yaml` (informativos: o `corpus.py` não os
@@ -88,6 +90,7 @@ resultados têm um intervalo de 95 % calculado reamostrando obras (bootstrap por
 Os embeddings (`embeddings.py`) usam o BERTimbau (`neuralmind/bert-base-portuguese-cased`), descarregado na primeira
 execução (cerca de 450 MB). Os vetores ficam em `data/processed/embeddings/` e são calculados na primeira vez que o
 passo 7 precisa deles (demora: ver o passo 5); `python embeddings.py` calcula-os à parte e mede o tempo.
+Com GPU (Colab), `python embeddings.py todas` calcula de uma vez as 5 versões do texto: ver `docs/colab_embeddings.md`.
 
 O teste final, `python classificacao.py teste`, só corre depois de o grupo fixar os modelos em `MODELOS_TESTE` e pôr
 `TESTE_APROVADO = True` no `classificacao.py`. Corre-se uma única vez.

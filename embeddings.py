@@ -12,9 +12,13 @@ Os vetores ficam guardados em data/processed/embeddings/ (fora do repositório, 
 próprio texto: calcular é lento, ler é imediato.
 
 Uso:
-    python embeddings.py   # calcula os vetores dos excertos de desenvolvimento (texto da versão principal da
-                           # classificação) e mede o tempo -> reports/embeddings.txt
-A classificação (classificacao.py, passo 7) lê os vetores guardados e calcula os que faltarem.
+    python embeddings.py         # calcula os vetores dos excertos de desenvolvimento (texto da versão principal da
+                                 # classificação) e mede o tempo -> reports/embeddings.txt
+    python embeddings.py todas   # calcula de uma vez tudo o que a classificação vai pedir: as 5 versões do texto
+                                 # (classificacao.VERSOES) no desenvolvimento e no teste (ver docs/colab_embeddings.md)
+A classificação (passos 4, 5 e 7 e o teste) lê os vetores guardados e calcula os que faltarem.
+Usa a GPU se houver (por exemplo no Colab): os vetores servem depois em qualquer computador, porque estão
+identificados pelo texto. Na GPU podem diferir dos da CPU nas últimas casas decimais.
 """
 import hashlib, math, sys, time
 from collections.abc import Sequence
@@ -44,12 +48,19 @@ def chave(texto: str) -> str:
 
 
 @lru_cache(maxsize=None)
+def dispositivo() -> str:
+    """A GPU, se houver (no Colab: Runtime > Change runtime type > GPU); senão a CPU."""
+    import torch
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+@lru_cache(maxsize=None)
 def modelo():
     """Carrega o BERTimbau uma só vez (na 1.ª vez descarrega-o, cerca de 450 MB). Média dos vetores das palavras."""
     from sentence_transformers import SentenceTransformer, models
     bert = models.Transformer(MODELO, max_seq_length=512)
     return SentenceTransformer(modules=[bert, models.Pooling(bert.get_embedding_dimension(), "mean")],
-                               device="cpu")
+                               device=dispositivo())
 
 
 @lru_cache(maxsize=None)
@@ -65,7 +76,8 @@ def calcular(textos: Sequence[str]) -> float:
     """Calcula e guarda os vetores dos textos; devolve os segundos que demorou."""
     lista = [(i, p) for i, t in enumerate(textos) for p in pedacos(t)]
     inicio = time.perf_counter()
-    vetores = modelo().encode([p for _, p in lista], batch_size=16, show_progress_bar=True, convert_to_numpy=True)
+    lote = 64 if dispositivo() == "cuda" else 16
+    vetores = modelo().encode([p for _, p in lista], batch_size=lote, show_progress_bar=True, convert_to_numpy=True)
     segundos = time.perf_counter() - inicio
     dono = np.array([i for i, _ in lista])
     memoria = guardados()
@@ -84,9 +96,31 @@ def vetores(textos: Sequence[str]) -> np.ndarray:
     return np.vstack([guardados()[chave(t)] for t in textos])
 
 
+def todas() -> int:
+    """Calcula tudo o que a classificação vai pedir (para correr uma vez, de preferência com GPU)."""
+    import classificacao as cl
+
+    df = cl.carregar()
+    dev, teste = cl.desenvolvimento(df), df[df["split"] == "teste"]
+    # todas as versões nos dois conjuntos: calcular um vetor não usa o autor nem decide nada (o teste só é avaliado
+    # no fim); assim a cache serve qualquer que seja a versão principal escolhida
+    pedidos = [(f"{nome}, {v}", cl.versao_texto(parte, v)) for nome, parte in [("desenvolvimento", dev), ("teste", teste)]
+               for v in cl.VERSOES]
+    print(f"A calcular em {dispositivo()}.")
+    for nome, textos in pedidos:
+        em_falta = [t for t in dict.fromkeys(textos) if chave(t) not in guardados()]
+        print(f"{nome}: {len(textos)} excertos, {len(em_falta)} por calcular", flush=True)
+        if em_falta:
+            print(f"   {calcular(em_falta):.0f} s", flush=True)
+    print(f"Feito: {len(guardados())} vetores em {GUARDADOS}.")
+    return 0
+
+
 def main() -> int:
     import classificacao as cl
 
+    if sys.argv[1:] == ["todas"]:
+        return todas()
     df = cl.desenvolvimento(cl.carregar())
     textos = cl.versao_texto(df, cl.VERSAO_PRINCIPAL).tolist()
     em_falta = [t for t in textos if chave(t) not in guardados()]
@@ -97,10 +131,12 @@ def main() -> int:
     segundos = calcular(em_falta)
 
     import sentence_transformers, torch, transformers
+    onde = (f"GPU {torch.cuda.get_device_name(0)}" if dispositivo() == "cuda"
+            else f"CPU com {torch.get_num_threads()} threads")
     linhas = [
         f"Embeddings (gerado por embeddings.py): {MODELO}, média dos vetores das palavras (768 dimensões).",
         f"torch {torch.__version__} | transformers {transformers.__version__} | "
-        f"sentence-transformers {sentence_transformers.__version__} | CPU com {torch.get_num_threads()} threads",
+        f"sentence-transformers {sentence_transformers.__version__} | {onde}",
         f"Texto: {cl.VERSAO_PRINCIPAL}. Excertos de desenvolvimento calculados: {len(em_falta)}; "
         f"pedaços de até {PALAVRAS_POR_PEDACO} palavras: {len(lista)} ({len(lista) / len(em_falta):.2f} por excerto).",
         f"Pedaços com mais de 512 pedaços de palavra (cortados pelo BERT): {longos}.",

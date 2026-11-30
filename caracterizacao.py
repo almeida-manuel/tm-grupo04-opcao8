@@ -92,7 +92,8 @@ def latex_obras(t: pd.DataFrame) -> str:
         for r in g.itertuples():
             teste = r"$^\dagger$" if r.conjunto == "teste" else ""
             edicao = "s.d." if pd.isna(r.edicao) else str(r.edicao)
-            linhas.append(rf"\quad {r.obra}{teste} & {r.tipo} & {r.publicacao} & {edicao} & {r.excertos} & "
+            publicacao = "--" if pd.isna(r.publicacao) else str(r.publicacao)
+            linhas.append(rf"\quad {r.obra}{teste} & {r.tipo} & {publicacao} & {edicao} & {r.excertos} & "
                           rf"{pt(r.antigas_por_mil)} \\")
     linhas += [r"\midrule", rf"Total ({len(t)} obras) & & & & {t.excertos.sum()} & \\", r"\bottomrule",
                r"\end{tabular}"]
@@ -100,15 +101,46 @@ def latex_obras(t: pd.DataFrame) -> str:
 
 
 # --------------------------------------------------------------------------- figuras
+def tabela_autores(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Uma linha por autor (resumo para o artigo): país, obras e excertos por conjunto, fontes e obra de teste."""
+    linhas = []
+    for a in cfg["authors"]:
+        sub = df[df.author_key == a["key"]]
+        obras = sub.drop_duplicates("work_id")
+        linhas.append({
+            "autor": a["name"], "pais": a.get("country", "?"),
+            "obras_dev": int((obras.split == "desenvolvimento").sum()), "obras_teste": int((obras.split == "teste").sum()),
+            "excertos_dev": int((sub.split == "desenvolvimento").sum()), "excertos_teste": int((sub.split == "teste").sum()),
+            "obras_gutenberg": int((obras.work_id < 10_000_000).sum()), "obras_wikisource": int((obras.work_id >= 10_000_000).sum()),
+            "obra_teste": ", ".join(obras[obras.split == "teste"].work_title),
+        })
+    return pd.DataFrame(linhas)
+
+
+def latex_autores(t: pd.DataFrame) -> str:
+    """A tabela dos autores em LaTeX (booktabs); G = Gutenberg, W = Wikisource."""
+    linhas = [r"\begin{tabular}{llrrrrl}", r"\toprule",
+              r"Autor & País & Obras & Excertos (desenv.) & Excertos (teste) & Fontes (G/W) & Obra de teste \\",
+              r"\midrule"]
+    for r in t.itertuples():
+        linhas.append(rf"{r.autor} & {r.pais} & {r.obras_dev + r.obras_teste} & {r.excertos_dev} & {r.excertos_teste} & "
+                      rf"{r.obras_gutenberg}/{r.obras_wikisource} & \textit{{{r.obra_teste}}} \\")
+    linhas += [r"\midrule", rf"Total ({len(t)} autores) & & {t.obras_dev.sum() + t.obras_teste.sum()} & "
+               rf"{t.excertos_dev.sum()} & {t.excertos_teste.sum()} & {t.obras_gutenberg.sum()}/{t.obras_wikisource.sum()} & \\",
+               r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(linhas) + "\n"
+
+
 def figura_distribuicao(d: pd.DataFrame) -> None:
     t = d.pivot(index="autor", columns="conjunto", values="excertos").sort_values("desenvolvimento")
     y, h = np.arange(len(t)), 0.38
-    fig, ax = plt.subplots(figsize=(4.8, 2.6))
+    fig, ax = plt.subplots(figsize=(4.8, 0.3 * len(t) + 0.9))  # a altura cresce com o número de autores
     for desvio, conjunto, cor in [(h / 2, "desenvolvimento", AZUL), (-h / 2, "teste", LARANJA)]:
-        barras = ax.barh(y + desvio, t[conjunto], height=h, color=cor, edgecolor="white", linewidth=1,
+        barras = ax.barh(y + desvio, t[conjunto], height=h, color=cor, edgecolor="white", linewidth=0.5,
                          label=conjunto.capitalize())
-        ax.bar_label(barras, padding=2, fontsize=8, color=CINZA)
-    ax.set_yticks(y, t.index)
+        ax.bar_label(barras, padding=2, fontsize=6.5, color=CINZA)
+    ax.set_yticks(y, t.index, fontsize=8)
+    ax.set_xlim(0, t.values.max() * 1.15)  # espaço para os números à direita das barras
     ax.set_xlabel("Excertos")
     ax.xaxis.grid(True, color=GRELHA, linewidth=0.6)
     ax.set_axisbelow(True)
@@ -211,7 +243,8 @@ def main() -> int:
     depois_1911 = ed[ed.edicao > 1911]
     linhas += [
         "4) Obras, período e ortografia (tabela_obras.csv, tabela_obras.tex)",
-        f"1.ª publicação: de {t.publicacao.min()} a {t.publicacao.max()}; edições transcritas: de "
+        f"1.ª publicação: de {t.publicacao.min()} a {t.publicacao.max()} ({t.publicacao.isna().sum()} obras por "
+        f"preencher no corpus.yaml); edições transcritas: de "
         f"{ed.edicao.min()} a {ed.edicao.max()} ({t.edicao.isna().sum()} sem ano no ebook)",
         "Edições posteriores à reforma ortográfica de 1911: "
         + ", ".join(f"{r.obra} ({r.edicao})" for r in depois_1911.itertuples()),
@@ -221,9 +254,26 @@ def main() -> int:
                                        for a, g in t.groupby("autor", sort=False)),
     ]
 
+    # 5) autores: resumo para o artigo (a tabela das obras é longa de mais para o corpo do texto)
+    ta = tabela_autores(df, c.load_config())
+    ta.to_csv(c.REPORTS / "tabela_autores.csv", index=False, lineterminator="\n")
+    (c.REPORTS / "tabela_autores.tex").write_text(latex_autores(ta), encoding="utf-8", newline="\n")
+    so_g = ta[ta.obras_wikisource == 0].autor.tolist()
+    so_w = ta[ta.obras_gutenberg == 0].autor.tolist()
+    linhas += [
+        "",
+        "5) Autores (tabela_autores.csv, tabela_autores.tex)",
+        f"{len(ta)} autores: " + ", ".join(f"{p} {n}" for p, n in ta.pais.value_counts().items())
+        + f". Fontes: {ta.obras_gutenberg.sum()} obras do Gutenberg e {ta.obras_wikisource.sum()} do Wikisource.",
+        f"Só do Gutenberg ({len(so_g)}): {', '.join(so_g)}. Só do Wikisource ({len(so_w)}): {', '.join(so_w)}.",
+        f"Obras de desenvolvimento por autor: de {ta.obras_dev.min()} a {ta.obras_dev.max()} "
+        f"({(ta.obras_dev == 2).sum()} autores com 2).",
+    ]
+
     texto = "\n".join(linhas) + "\n"
     (c.REPORTS / "caracterizacao.txt").write_text(texto, encoding="utf-8", newline="\n")
-    print(texto + f"\nEscrito em {c.REPORTS}/ (caracterizacao.txt, distribuicao.csv, tabela_obras.*, figuras/).")
+    print(texto + f"\nEscrito em {c.REPORTS}/ (caracterizacao.txt, distribuicao.csv, tabela_obras.*, "
+                  "tabela_autores.*, figuras/).")
     return 0
 
 
