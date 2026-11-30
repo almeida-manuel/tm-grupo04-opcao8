@@ -11,10 +11,10 @@ Passo 5: custo computacional (tempo de treino e de previsão, memória e tamanho
 Passo 6: explicabilidade: os atributos que mais pesam em cada autor.
 Passo 7: a representação alternativa: embeddings do BERTimbau (embeddings.py) com regressão logística e SVM.
 
-Os passos 2, 3, 5, 6 e 7 usam a versão principal do texto: ortografia normalizada e sem nomes próprios.
+Os passos 2, 3, 5, 6 e 7 usam a versão principal do texto: ortografia normalizada, sem nomes próprios e sem acentos.
 Os resultados do desenvolvimento têm um intervalo de 95 % calculado reamostrando obras (bootstrap por obra).
 
-Os passos 1 a 7 usam só os excertos de desenvolvimento. As 5 obras de teste ficam guardadas para o
+Os passos 1 a 7 usam só os excertos de desenvolvimento. As obras de teste (uma por autor) ficam guardadas para o
 fim e só são usadas com `python classificacao.py teste`, uma única vez, com o grupo.
 
 Correr na pasta do repositório, depois de `python corpus.py all`:
@@ -31,13 +31,13 @@ from collections.abc import Iterable, Callable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np, pandas as pd, sklearn
+import numpy as np, pandas as pd, sklearn, yaml
 from sklearn.base import clone, BaseEstimator, TransformerMixin
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
-from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict, train_test_split
+from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict, train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import make_pipeline, Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -50,6 +50,9 @@ SEMENTE = 20261031
 N_JOBS = 1  # 1 = uma volta de cada vez; -1 usa todos os núcleos (mais rápido, mas no Windows pode falhar)
 EXCERTOS = Path("data/processed/excerpts.jsonl")
 RELATORIOS = Path("reports")
+CORPUS = Path("corpus.yaml")
+VOLTAS = 5
+ID_WIKISOURCE = 10_000_000
 
 # Passos 2 e 3: o hiperparâmetro de cada classificador e os valores a experimentar. O C vai de 0,01 a 1000
 # para o melhor valor não ficar na ponta da grelha (com 0,1 a 100, duas regressões logísticas ficavam).
@@ -76,15 +79,15 @@ VERSOES = {
     "normalizada sem nomes": ("text_norm", True, False),
     "normalizada sem nomes nem acentos": ("text_norm", True, True),
 }
-VERSAO_PRINCIPAL = "normalizada sem nomes"
+VERSAO_PRINCIPAL = "normalizada sem nomes nem acentos"
 
 # Passos 4, 5 e 6: o melhor modelo de cada representação nos passos 3 e 7 (representação, classificador, valor),
 # na versão principal (18-11). Se o corpus ou a versão principal mudarem, correr de novo os passos 2, 3 e 7 e
 # atualizar esta lista.
 FINALISTAS = [("palavras e bigramas", "Naive Bayes", 0.01), ("caracteres", "SVM linear", 1),
               ("palavras funcionais", "SVM linear", 1), ("embeddings", "SVM linear", 0.001)]
-# A lista de palavras funcionais está na grafia atual e com acentos: só se aplica ao texto normalizado e com
-# acentos, por isso fica fora da ablação do passo 4.
+# A lista de palavras funcionais está na grafia atual e sem acentos: só se aplica à versão principal,
+# por isso fica fora da ablação do passo 4.
 SO_TEXTO_NORMALIZADO = {"palavras funcionais"}
 
 # Avaliação final: os modelos a avaliar no teste, fixados ANTES de o abrir (representação, classificador, valor).
@@ -137,15 +140,15 @@ def tfidf_caracteres() -> TfidfVectorizer:
 
 @lru_cache(maxsize=None)
 def palavras_funcionais() -> tuple[str, ...]:
-    """A lista de stopwords do português do NLTK, a mesma do pré-processamento (descarrega-a na 1.ª vez)."""
-    return tuple(sorted(recursos_nltk()[0]))
+    """A lista de stopwords do português do NLTK, sem acentos como a versão principal do texto."""
+    return tuple(sorted({sem_acentos(p) for p in recursos_nltk()[0]}))
 
 
 def tfidf_funcionais() -> TfidfVectorizer:
     """TF-IDF só das palavras funcionais (artigos, preposições, pronomes, conjunções): a estilometria clássica.
 
-    Quase não dependem do assunto nem dos nomes. A lista está na grafia atual, por isso só serve para o
-    texto normalizado.
+    Quase não dependem do assunto nem dos nomes. A lista está na grafia atual e sem acentos, por isso só serve
+    para a versão principal.
     """
     return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b", vocabulary=palavras_funcionais(), sublinear_tf=True)
 
@@ -180,7 +183,7 @@ def classificador(nome: str, valor: float) -> BaseEstimator:
         return LogisticRegression(C=valor, max_iter=5000, class_weight="balanced")
     if nome == "SVM linear":
         return LinearSVC(C=valor, max_iter=5000, class_weight="balanced", random_state=SEMENTE)
-    return MultinomialNB(alpha=valor, fit_prior=False)  # fit_prior=False: os 5 autores à partida iguais
+    return MultinomialNB(alpha=valor, fit_prior=False)  # fit_prior=False: todos os autores à partida iguais
 
 
 def modelo(representacao: str, nome: str, valor: float) -> Pipeline:
@@ -220,9 +223,25 @@ def versao_texto(df: pd.DataFrame, versao: str) -> pd.Series:
     return textos
 
 
+def voltas(autores: pd.Series, obras: pd.Series) -> list[tuple[np.ndarray, np.ndarray]]:
+    """As 5 voltas da validação: cada obra fica inteira de um só lado e cada volta tem todos os autores no treino.
+
+    StratifiedGroupKFold reparte as obras pelas voltas com proporções de autores parecidas. Um autor com só
+    2 obras de desenvolvimento não pode ter as duas na mesma volta, senão não haveria nada dele para treinar.
+    """
+    divisao = StratifiedGroupKFold(n_splits=VOLTAS, shuffle=True, random_state=SEMENTE)
+    lista = list(divisao.split(np.zeros(len(autores)), autores, groups=obras))
+    todos = set(autores)
+    for treino, _ in lista:
+        faltam = todos - set(autores.iloc[treino])
+        if faltam:
+            raise ValueError(f"Há uma volta sem obras de treino de {sorted(faltam)}: mudar a SEMENTE ou VOLTAS.")
+    return lista
+
+
 def prever_por_obra(modelo: BaseEstimator, textos: pd.Series, autores: pd.Series, obras: pd.Series) -> np.ndarray:
-    """Cada volta deixa uma obra inteira de fora e prevê-a; devolve as previsões das 15 voltas juntas."""
-    return cross_val_predict(modelo, textos, autores, groups=obras, cv=LeaveOneGroupOut(), n_jobs=N_JOBS)
+    """Cada volta deixa um grupo de obras inteiras de fora e prevê-as; devolve as previsões das 5 voltas juntas."""
+    return cross_val_predict(modelo, textos, autores, groups=obras, cv=voltas(autores, obras), n_jobs=N_JOBS)
 
 
 def prever_por_obra_varios(
@@ -238,7 +257,7 @@ def prever_por_obra_varios(
     os classificadores. Dá os mesmos resultados e é muito mais rápido.
     """
     previsoes = {chave: np.empty(len(textos), dtype=object) for chave in classificadores}
-    for treino, teste in LeaveOneGroupOut().split(textos, autores, groups=obras):
+    for treino, teste in voltas(autores, obras):
         tfidf = representacao()
         X_treino = tfidf.fit_transform(textos.iloc[treino])
         X_teste = tfidf.transform(textos.iloc[teste])
@@ -273,7 +292,7 @@ def intervalo_por_obra(df: pd.DataFrame, previstos: np.ndarray, repeticoes: int 
     """Intervalo de 95 % do F1-macro na validação por obra, reamostrando obras em vez de excertos.
 
     Os excertos da mesma obra são parecidos entre si, por isso o que varia de facto é que obras calharam no
-    corpus. Em cada repetição sorteiam-se, com reposição, as obras de cada autor (assim os 5 autores estão
+    corpus. Em cada repetição sorteiam-se, com reposição, as obras de cada autor (assim todos os autores estão
     sempre presentes) e calcula-se o F1-macro com todos os excertos das obras sorteadas.
     """
     rng = np.random.default_rng(SEMENTE)
@@ -309,6 +328,58 @@ def matriz_confusao(
     autores: Sequence[str],
     ) -> pd.DataFrame:
     return pd.DataFrame(confusion_matrix(verdadeiros, previstos, labels=autores), index=autores, columns=autores)
+
+
+@lru_cache(maxsize=None)
+def paises() -> dict[str, str]:
+    """O país de cada autor (PT ou BR), lido do corpus.yaml."""
+    corpus = yaml.safe_load(CORPUS.read_text(encoding="utf-8"))
+    return {a["key"]: a["country"] for a in corpus["authors"]}
+
+
+def por_pais(df: pd.DataFrame, previstos: np.ndarray) -> list[str]:
+    """Separa o efeito do país do efeito do autor.
+
+    País certo: excertos cujo autor previsto é do mesmo país do verdadeiro. F1-macro dentro de cada país: só os
+    excertos e os autores desse país; um excerto dado a um autor do outro país conta como erro.
+    """
+    pais = df["author_key"].map(paises())
+    previstos = pd.Series(np.asarray(previstos), index=df.index)
+    linhas = [f"País certo (PT ou BR): {(previstos.map(paises()) == pais).mean():.3f} dos excertos"]
+    for p in sorted(pais.unique()):
+        dentro = pais == p
+        autores_p = sorted(df.loc[dentro, "author_key"].unique())
+        f1 = f1_score(df.loc[dentro, "author_key"], previstos[dentro], labels=autores_p, average="macro")
+        linhas.append(f"F1-macro só com os {len(autores_p)} autores {p}: {f1:.3f}")
+    return linhas
+
+
+def por_fonte(df: pd.DataFrame, previstos: np.ndarray) -> list[str]:
+    """Medida da dependência da fonte, fixada antes de correr (decisão de 30-11).
+
+    Só os autores com obras de desenvolvimento das duas fontes. Para cada um, exatidão dos excertos nas obras
+    da fonte com mais excertos (maioritária) e nas da outra (minoritária). Se o modelo reconhecesse a fonte e
+    não o autor, a exatidão na fonte minoritária seria muito mais baixa.
+    """
+    d = df.assign(fonte=np.where(df["work_id"] >= ID_WIKISOURCE, "Wikisource", "Gutenberg"),
+                  certo=np.asarray(previstos) == df["author_key"])
+    linhas, maioritaria, minoritaria = [], [], []
+    for autor, g in d.groupby("author_key"):
+        if g["fonte"].nunique() < 2:
+            continue
+        contagem = g["fonte"].value_counts()
+        maior, menor = contagem.index[0], contagem.index[1]
+        exat_maior, exat_menor = g.loc[g["fonte"] == maior, "certo"].mean(), g.loc[g["fonte"] == menor, "certo"].mean()
+        maioritaria.append(exat_maior)
+        minoritaria.append(exat_menor)
+        linhas.append(f"  {autor:<12} {maior:<10} {exat_maior:.3f} ({contagem[maior]})   "
+                      f"{menor:<10} {exat_menor:.3f} ({contagem[menor]})")
+    if not linhas:
+        return ["Nenhum autor tem obras das duas fontes."]
+    return ["Dependência da fonte: exatidão na fonte maioritária e na minoritária de cada autor (n.º de excertos):",
+            *linhas,
+            f"  Média dos {len(linhas)} autores: maioritária {np.mean(maioritaria):.3f}, "
+            f"minoritária {np.mean(minoritaria):.3f}"]
 
 
 def guardar(nome_ficheiro: str, linhas: Sequence[str]) -> None:
@@ -383,7 +454,7 @@ def comparar(df: pd.DataFrame, representacao: str, passo: int | str, ficheiro: s
     print(f"passo {passo} · baseline...", flush=True)
     previsoes = {"Baseline": prever_por_obra(DummyClassifier(strategy="most_frequent"), X, y, obras)}
 
-    print(f"passo {passo} · {len(grelha)} classificadores com {descricao} (15 voltas)...", flush=True)
+    print(f"passo {passo} · {len(grelha)} classificadores com {descricao} ({VOLTAS} voltas)...", flush=True)
     candidatos = {(nome, valor): classificador(nome, valor)
                   for nome, (_, valores) in grelha.items() for valor in valores}
     prev_candidatos = prever_por_obra_varios(REPRESENTACOES[representacao], candidatos, X, y, obras)
@@ -413,6 +484,10 @@ def comparar(df: pd.DataFrame, representacao: str, passo: int | str, ficheiro: s
         "",
         f"Matriz de confusão do melhor, {vencedor} (linhas = verdadeiro, colunas = previsto):",
         matriz_confusao(y, previsoes[vencedor], autores).to_string(),
+        "",
+        f"País e fonte, {vencedor}:",
+        *por_pais(df, previsoes[vencedor]),
+        *por_fonte(df, previsoes[vencedor]),
         "",
         "Exatidão em cada obra deixada de fora:",
         por_obra.round(3).to_string(),
@@ -501,7 +576,7 @@ def custo_embeddings(textos: pd.Series, n: int = 100) -> list[str]:
 
 
 def passo5(df: pd.DataFrame, finalistas: Sequence[tuple[str, str, float]] = FINALISTAS) -> None:
-    """Treina cada finalista com os 2829 excertos de desenvolvimento e mede o custo."""
+    """Treina cada finalista com todos os excertos de desenvolvimento e mede o custo."""
     textos = versao_texto(df, VERSAO_PRINCIPAL)
     tabela = {}
     for representacao, nome, valor in finalistas:
@@ -609,6 +684,7 @@ def avaliacao_final(df_todos: pd.DataFrame) -> None:
             "Cada obra de teste: exatidão dos excertos e autor escolhido por votação:",
             por_obra.round(3).to_string(),
             f"Obras inteiras certas por votação: {por_obra['certa'].sum()}/{len(por_obra)}",
+            "", *por_pais(teste, prev),
         ]
         previsoes["previsto" if i == 0 else f"previsto {rotulo}"] = prev
     guardar("classificacao_teste.txt", linhas)
