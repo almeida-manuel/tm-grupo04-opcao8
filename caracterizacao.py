@@ -119,8 +119,9 @@ def tabela_autores(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
 
 def latex_autores(t: pd.DataFrame) -> str:
     """A tabela dos autores em LaTeX (booktabs); G = Gutenberg, W = Wikisource."""
-    linhas = [r"\begin{tabular}{llrrrrl}", r"\toprule",
-              r"Autor & País & Obras & Excertos (desenv.) & Excertos (teste) & Fontes (G/W) & Obra de teste \\",
+    linhas = [r"\begin{tabular}{llrrrcl}", r"\toprule",
+              r" & & & \multicolumn{2}{c}{Excertos} & & \\", r"\cmidrule(lr){4-5}",
+              r"Autor & País & Obras & Desenv. & Teste & G/W & Obra de teste \\",
               r"\midrule"]
     for r in t.itertuples():
         linhas.append(rf"{r.autor} & {r.pais} & {r.obras_dev + r.obras_teste} & {r.excertos_dev} & {r.excertos_teste} & "

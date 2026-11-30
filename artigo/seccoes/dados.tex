@@ -1,83 +1,84 @@
-% RASCUNHO escrito com o Claude Code a 06-11-2026, a rever pelo grupo.
-% A ATUALIZAR: este texto descreve o corpus inicial (20 obras, 5 autores). O corpus atual tem 121 obras de 19
-% autores e duas fontes (Gutenberg e Wikisource): ver reports/caracterizacao.txt e docs/fontes_dados.md.
-% Números: reports/caracterizacao.txt, reports/distribuicao.csv, reports/autores.csv, relatório do
-% `python corpus.py report` e reports/corpus_inicial/classificacao_passo4.txt. Datas e fontes: docs/fontes_dados.md.
-% Se o corpus mudar, os números do texto têm de ser atualizados à mão; a tabela atualiza-se sozinha.
+% RASCUNHO escrito com o Claude Code (06-11-2026; reescrito a 30-11-2026 para o corpus de 121 obras), a rever
+% pelo grupo. Números: reports/caracterizacao.txt, reports/tabela_autores.csv, reports/preprocessamento.txt e o
+% relatório do `python corpus.py report`. Fontes, critérios, exclusões e sorteios: docs/fontes_dados.md.
+% Se o corpus mudar, os números do texto têm de ser atualizados à mão; as tabelas atualizam-se sozinhas.
 
 \section{Dados}\label{sec:dados}
 
 \subsection{Origem, licença e período}
 
-O corpus reúne vinte obras de ficção em prosa de cinco autores portugueses do século XIX (Eça de Queirós,
-Camilo Castelo Branco, Júlio Dinis, Alexandre Herculano e Fialho de Almeida), obtidas do Projeto
-Gutenberg\footnote{\url{https://www.gutenberg.org}. Os números dos ebooks estão no ficheiro
-\texttt{corpus.yaml} do repositório.}. As transcrições foram feitas por voluntários a partir de digitalizações
-da Biblioteca Nacional de Portugal e, num caso, da HathiTrust. As notas que as acompanham dizem que os erros
-tipográficos foram corrigidos e que, em caso de dúvida, se manteve a grafia do original. Cada ebook reproduz uma
-edição concreta, identificada na folha de rosto ou no cólofon (Tabela~\ref{tab:obras}).
+O corpus reúne 121 obras de ficção em prosa de 19 autores de língua portuguesa: nove portugueses (Eça de
+Queirós, Camilo Castelo Branco, Júlio Dinis, Alexandre Herculano, Fialho de Almeida, Alberto Pimentel, Pinheiro
+Chagas, Ana de Castro Osório e Teixeira de Queirós) e dez brasileiros (Machado de Assis, José de Alencar, Aluísio
+Azevedo, Joaquim Manuel de Macedo, Bernardo Guimarães, Lima Barreto, Franklin Távora, Coelho Neto, Adolfo Caminha
+e Júlia Lopes de Almeida). As obras foram escritas entre 1844 e 1922. A versão inicial tinha 20 obras de cinco
+autores portugueses; foi alargada, seguindo a recomendação dos docentes, a autores de outras nacionalidades. Não
+foi possível incluir autores dos PALOP: nenhuma das fontes tem prosa de ficção destes autores em domínio público.
 
-O cabeçalho dos ebooks permite a sua utilização sem restrições nos Estados Unidos e remete, fora deles, para a
-lei de cada país. Em Portugal, o direito de autor caduca 70 anos após a morte do autor, mesmo nas obras
-publicadas postumamente\footnote{Código do Direito de Autor e dos Direitos Conexos, art.~31.º.}. O último dos
-cinco autores a morrer foi Fialho de Almeida, em 1911, pelo que todas as obras estão em domínio público. Ainda
-assim, o repositório não redistribui os textos: o script que constrói o corpus descarrega-os do Projeto
-Gutenberg.
+Há duas fontes. 74 obras vêm do Projeto Gutenberg\footnote{\url{https://www.gutenberg.org}. Os números dos ebooks
+e as páginas do Wikisource estão no ficheiro \texttt{corpus.yaml} do repositório.}, em texto transcrito por
+voluntários a partir de edições concretas, quase todas na ortografia anterior à reforma de 1911. As outras 47
+vêm do Wikisource em português\footnote{\url{https://pt.wikisource.org}, através da sua API.}, que indica uma
+edição de referência mas moderniza a ortografia. As obras foram escolhidas com critérios fixos: ficção em prosa,
+sem teatro nem ensaios no meio da obra, pelo menos 10\,000 palavras por obra, e pelo menos três obras e
+60\,000 palavras por autor. As obras excluídas, e porquê, estão documentadas no repositório.
 
-As obras foram publicadas pela primeira vez entre 1844 (\emph{Eurico, o Presbytero}) e 1921 (\emph{Aves
-Migradoras}, póstuma), e as edições transcritas vão de 1858 a 1922; duas não indicam o ano.
-A variante é o português europeu literário, na ortografia anterior à reforma de 1911 (\emph{elle},
-\emph{annos}, \emph{phantasia}). As duas edições posteriores à reforma, \emph{A Morgadinha dos Cannaviaes}
-(1920) e \emph{Aves Migradoras} (1922), mantêm a grafia antiga.
+O cabeçalho dos ebooks do Projeto Gutenberg permite a sua utilização sem restrições nos Estados Unidos e remete,
+fora deles, para a lei de cada país. Em Portugal e no Brasil, os direitos patrimoniais de autor duram 70 anos a
+contar do ano seguinte ao da morte do autor\footnote{Código do Direito de Autor e dos Direitos Conexos, art.~31.º;
+Lei n.º~9.610/1998, art.~41.}. O último dos 19 autores a morrer foi Ana de Castro Osório, em 1935, pelo que todas
+as obras estão em domínio público. O repositório não redistribui os textos: o script que constrói o corpus
+descarrega-os das duas fontes.
 
 \subsection{Construção dos documentos e divisão}
 
-Em cada ebook removeram-se o cabeçalho e a licença do Projeto Gutenberg e manteve-se apenas o texto entre a
-primeira e a última frase da obra. O grupo definiu estes limites lendo o início e o fim de cada obra, o que
-deixa de fora folhas de rosto, dedicatórias, prefácios, índices e notas da transcrição. Removeram-se ainda as
-notas, os números de página, os separadores e os títulos de capítulo. A tipografia da transcrição (itálicos,
-travessões, apóstrofos e aspas) foi uniformizada, porque varia de ebook para ebook e não de autor para autor.
+Em cada obra manteve-se apenas o texto entre a primeira e a última frase do autor. Ficam de fora as folhas de
+rosto, os índices, as erratas, os catálogos dos editores, as notas da transcrição e os prefácios de outras
+pessoas (nas 20 obras iniciais, também os do próprio autor); os limites de cada obra foram validados lendo o seu início e o seu fim e procurando automaticamente
+restos destes elementos a meio do texto. Do Wikisource só se aproveitam os parágrafos do texto, sem o
+cabeçalho da página nem o aviso de direitos. Removeram-se ainda os números de página, os separadores e os títulos
+de capítulo. A tipografia foi uniformizada nas duas fontes, porque depende de quem transcreveu e não do autor:
+por exemplo, o travessão de diálogo aparecia colado à fala no Projeto Gutenberg (\texttt{-{}-Que}) e separado
+por um espaço no Wikisource (\texttt{-{}- Que}), cerca de 18 vezes por mil palavras em cada fonte.
 
-O documento é o excerto: um bloco contíguo de cerca de 400 palavras (entre 200 e 500), sem sobreposição,
-cortado no fim de um parágrafo ou de uma frase; o resto final de cada obra com menos de 200 palavras é
-descartado. Obtêm-se 4\,036 excertos, com uma mediana de 417 palavras (mínimo 203, máximo 500), num total de
-cerca de 1,7 milhões de palavras. Cada excerto tem duas versões: \texttt{text}, com a grafia da edição, e
-\texttt{text\_norm}, com regras conservadoras que a aproximam da ortografia atual (\emph{d'uma}$\to$\emph{duma},
-\emph{ph}$\to$\emph{f}, \emph{th}$\to$\emph{t}, \emph{y}$\to$\emph{i}, consoantes dobradas simplificadas, exceto
-\emph{ss} e \emph{rr}).
+O documento é o excerto: um bloco contíguo de cerca de 400 palavras (entre 200 e 500), sem sobreposição, cortado
+no fim de um parágrafo; o resto final de cada obra com menos de 200 palavras é descartado. Obtêm-se 16\,922
+excertos, com uma mediana de 417 palavras (mínimo 203; um parágrafo muito longo pode levar um excerto até 614),
+num total de cerca de 7,1 milhões de palavras. Cada excerto tem duas versões: \texttt{text}, com a grafia da
+edição, e \texttt{text\_norm}, com a ortografia aproximada da atual (Secção~\ref{sec:preprocessamento}).
 
 O corpus foi dividido por obra e nunca por excerto. Os excertos de uma obra partilham personagens, lugares e a
-grafia da edição: numa divisão aleatória, o modelo poderia reconhecer o livro em vez do autor. Antes de
-qualquer modelo, sorteou-se com uma semente fixa uma obra de cada autor para o teste final (marcadas com $\dagger$
-na Tabela~\ref{tab:obras}). O teste tem 5 obras e 1\,207 excertos; o desenvolvimento tem 15 obras e 2\,829
-excertos.
+grafia da edição: numa divisão aleatória, o modelo poderia reconhecer o livro em vez do autor. De cada autor
+sorteou-se, com uma semente fixa e antes de treinar qualquer modelo com as suas obras, uma obra para o teste
+final. O teste tem 19 obras e 3\,202 excertos; o desenvolvimento tem 102 obras e 13\,720 excertos.
 
 \begin{table}[t]
 \centering
-\caption{Obras do corpus. 1.ª publ.: ano da primeira publicação em livro. Edição: ano da edição transcrita
-(s.d.: o ebook não o indica). Grafia antiga: formas da ortografia anterior a 1911 por mil palavras, em
-\texttt{text}. $\dagger$: obra de teste.}\label{tab:obras}
+\caption{Autores do corpus. Obras: total (desenvolvimento e teste). G/W: obras do Projeto Gutenberg e do
+Wikisource. A lista das 121 obras, com datas e edições, está no repositório
+(\texttt{reports/tabela\_obras.csv}).}\label{tab:autores}
 \small
-\setlength{\tabcolsep}{4pt}
-\input{../reports/tabela_obras.tex}
+\resizebox{\textwidth}{!}{\input{../reports/tabela_autores.tex}}
 \end{table}
 
 \subsection{Estatísticas descritivas}
 
-A distribuição dos rótulos é desequilibrada (Tabela~\ref{tab:obras}). O Eça de Queirós tem sete obras e 44,1\,\%
-dos excertos de desenvolvimento; o Alexandre Herculano tem três obras e 9,2\,\%, quase cinco vezes menos. No
-teste, só \emph{Os Maias} somam 500 excertos (41,4\,\%). Um classificador que respondesse sempre «Eça de
-Queirós» acertaria em 44,1\,\% dos excertos de desenvolvimento, mas teria um F1-macro de apenas 12,2\,\%. Por
-isso, a métrica principal deste trabalho é o F1-macro, que dá o mesmo peso aos cinco autores.
+A distribuição dos rótulos é desequilibrada (Tabela~\ref{tab:autores}). No desenvolvimento, o Camilo Castelo
+Branco tem 20 obras e 2\,127 excertos (15,5\,\%), e o Pinheiro Chagas duas obras e 144 excertos (1,0\,\%),
+quase quinze vezes menos; oito autores têm só duas obras de desenvolvimento. No teste, a maior obra, \emph{Os
+Maias}, tem 500 excertos (15,6\,\%) e a menor, \emph{Cinco Minutos}, 34. Um classificador que respondesse
+sempre «Camilo Castelo Branco» acertaria em 15,5\,\% dos excertos de desenvolvimento, com um F1-macro de 1,4\,\%.
+Por isso, a métrica principal é o F1-macro, que dá o mesmo peso aos 19 autores. Das 121 obras, 101 são romances e
+20 coletâneas de contos.
 
 \subsection{Lei de Zipf}
 
 A Fig.~\ref{fig:zipf} mostra a frequência de cada forma em função da sua posição no ordenamento, em escala
-log-log, nos excertos de desenvolvimento. A reta ajustada às 5\,000 formas mais frequentes tem declive $-1{,}02$,
-muito próximo do valor $-1$ previsto pela lei de Zipf. O ajuste exclui a cauda, onde milhares de formas
-empatam com frequência 1, 2 ou 3. O declive é igual em \texttt{text\_norm} e varia entre $-0{,}94$ e $-1{,}11$ de
-autor para autor, mas estes valores não são diretamente comparáveis, porque a quantidade de texto de cada autor
-é muito diferente.
+log-log, nos excertos de desenvolvimento (5,98 milhões de tokens). A reta ajustada às 5\,000 formas mais
+frequentes tem declive $-1{,}02$, muito próximo do valor $-1$ previsto pela lei de Zipf. O ajuste exclui a cauda,
+onde milhares de formas empatam com frequência 1, 2 ou 3. O declive é igual em \texttt{text\_norm} e varia entre
+$-0{,}94$ e $-1{,}11$ de autor para autor, mas estes valores não são diretamente comparáveis, porque a
+quantidade de texto de cada autor é muito diferente.
 
 \begin{figure}[t]
 \centering
@@ -86,31 +87,31 @@ autor para autor, mas estes valores não são diretamente comparáveis, porque a
 (\texttt{text}), em escala log-log. A tracejado, a reta $f(r) = f(1)/r$ da lei de Zipf.}\label{fig:zipf}
 \end{figure}
 
-A cabeça da distribuição é ocupada por palavras funcionais (\emph{a}, \emph{o}, \emph{de}, \emph{e},
-\emph{que}, \emph{se}, \emph{um}\ldots): as 10 formas mais frequentes valem 23,2\,\% dos tokens, e as 100 mais
-frequentes, apenas 0,2\,\% do vocabulário, valem 47,8\,\%. Em estilometria, é nestas palavras que está o sinal
-do autor, pelo que não foram removidas (Secção~\ref{sec:metodologia}). A cauda é longa: 42,7\,\% das 63\,105 formas aparecem uma
-só vez, embora valham só 2,2\,\% dos tokens. Uma forma vista num único excerto, como muitos nomes de
-personagens, não ajuda a classificar outros, o que justifica ignorar no TF-IDF as formas muito raras. A
-normalização ortográfica reduz o vocabulário em apenas 1,2\,\% (de 63\,105 para 62\,328 formas): muda a forma
-das palavras mais do que junta formas diferentes.
+A cabeça da distribuição é ocupada por palavras funcionais (\emph{a}, \emph{de}, \emph{o}, \emph{que},
+\emph{e}, \emph{se}, \emph{não}\ldots): as 10 formas mais frequentes valem 24,0\,\% dos tokens, e as 100 mais
+frequentes, apenas 0,1\,\% do vocabulário, valem 47,6\,\%. Em estilometria, é nestas palavras que está o sinal do
+autor, pelo que não foram removidas (Secção~\ref{sec:preprocessamento}). A cauda é longa: 38,8\,\% das 133\,698
+formas aparecem uma só vez, embora valham só 0,9\,\% dos tokens. Uma forma vista num único excerto, como muitos
+nomes de personagens, não ajuda a classificar outros. A normalização ortográfica reduz o vocabulário em 4,2\,\%
+(de 133\,698 para 128\,105 formas).
 
 \subsection{Dificuldades}
 
 \begin{itemize}
-\item \textbf{Desequilíbrio}: o número de obras (de três a sete) e de excertos por autor varia muito, tal
-como o tamanho das obras (de 46 excertos em \emph{O Mandarim} a 500 em \emph{Os Maias}).
-\item \textbf{Grafia da edição}: as formas da ortografia antiga variam entre 44 e 69 por mil palavras, de obra
-para obra, e as edições vão de 1858 a 1922. A normalização reduz-nas para entre 0,6 e 1,9 por mil, mas as regras
-não cobrem todas as diferenças (por exemplo, \emph{sancto} ou o acento de \emph{ía}). Um classificador pode,
-assim, aprender a edição em vez do autor, o que obriga a comparar sempre \texttt{text} e \texttt{text\_norm}.
-\item \textbf{Pistas de conteúdo}: os nomes de personagens e de lugares são próprios de cada obra. Uma regra
-simples encontra 1\,545 nomes no desenvolvimento, que somam 3,3\,\% das palavras.
-% A ATUALIZAR quando a extração de nomes (tarefa de clustering e extração de informação) substituir esta regra.
-\item \textbf{Género}: o corpus mistura romances com coletâneas de contos. O Fialho de Almeida só tem
-coletâneas, o que confunde autor e género; o Alexandre Herculano tem um romance histórico e uma coletânea no
-desenvolvimento, e uma coletânea no teste.
-\item \textbf{Ruído residual}: depois da limpeza não há excertos repetidos entre obras nem marcas tipográficas
-da transcrição, e só 8 excertos (0,2\,\%) acabam a meio de uma frase. Persistem artefactos de tokenização: a
-contração \emph{d'elle} é partida em \emph{d} e \emph{elle}, e \emph{d} está entre as 20 formas mais frequentes.
+\item \textbf{Desequilíbrio}: o número de obras por autor vai de 3 a 21 e o tamanho das obras de 25 excertos
+(\emph{A Ultima Ceia do Doutor Fausto}) a 500 (\emph{Os Maias}).
+\item \textbf{Grafia e fonte}: as formas da ortografia antiga variam entre 0 e 69 por mil palavras, de obra para
+obra, conforme a edição e a fonte. Sete autores vêm só do Projeto Gutenberg e três só do Wikisource; os outros
+nove têm obras nas duas fontes. Um classificador pode aprender a edição ou a fonte em vez do autor: a
+uniformização da tipografia, a normalização ortográfica e a remoção dos acentos reduzem estas pistas, e a
+Secção~\ref{sec:resultados} mede o que resta.
+\item \textbf{Pistas de conteúdo}: os nomes de personagens e de lugares são próprios de cada obra. A regra que os
+troca por \texttt{ZZZ} encontra 3\,857 nomes no desenvolvimento, que somam 2,7\,\% dos tokens; a sua qualidade é
+avaliada na extração de informação.
+\item \textbf{Género}: o corpus mistura romances com coletâneas de contos; o Fialho de Almeida e o Teixeira de
+Queirós só têm coletâneas, o que confunde autor e género.
+\item \textbf{Ruído residual}: depois da limpeza não há excertos repetidos entre obras nem marcas tipográficas da
+transcrição, e só 55 excertos (0,3\,\%) acabam a meio de uma frase. Algumas obras citam passagens noutras línguas
+(cartas em francês, versos em inglês), que fazem parte do texto publicado e ficaram. Persistem artefactos de
+tokenização: no texto original, a contração \emph{d'elle} é partida em \emph{d} e \emph{elle}.
 \end{itemize}
