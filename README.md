@@ -7,6 +7,24 @@ Queirós) e 10 brasileiros (Machado de Assis, José de Alencar, Aluísio Azevedo
 Guimarães, Lima Barreto, Franklin Távora, Coelho Neto, Adolfo Caminha, Júlia Lopes de Almeida). Os textos **não** estão
 no repositório: o script descarrega-os.
 
+## Mapa do repositório
+
+Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escreve em `reports/`.
+
+| Passo | Script | O que faz | Resultado |
+|---|---|---|---|
+| 1 | `corpus.py` + `corpus.yaml` | Descarrega as obras, limpa, normaliza e corta em excertos | `data/processed/excerpts.jsonl` (fora do git), `reports/obras.csv` |
+| 2 | `caracterizacao.py` | Caracteriza o corpus (rótulos, Zipf, obras, autores) | `reports/caracterizacao.txt`, tabelas, figuras |
+| 3 | `preprocessamento.py` | Mede o efeito de cada decisão do pré-processamento no vocabulário | `reports/preprocessamento.txt`, `tabela_vocabulario` |
+| 4 | `embeddings.py` | Vetores do BERTimbau (representação alternativa) | `data/processed/embeddings/` (fora do git) |
+| 5 | `classificacao.py` | Classificação por obra, ablação, custo, teste final | `reports/classificacao_*.txt` |
+| 6 | `clustering/` | Agrupamento (KMeans, DBSCAN, HDBSCAN) | em curso |
+| 7 | `extracao.py` + `anotacao/` | Extração de nomes de pessoas e lugares, avaliada em 100 excertos anotados à mão | `reports/extracao.txt` |
+
+Outras pastas: `tests/` (testes, `pytest -q`), `artigo/` (LaTeX, modelo LNCS), `docs/` (fontes dos dados, validação
+das obras, guia do Colab, folha de estudo da classificação), `reports/LEIA-ME.md` (o que é cada relatório e se
+está atual). Com `make`: `make tudo` corre os passos 1, 2, 3 e 5 por ordem.
+
 ## Correr (Colab ou computador)
 
 Repositório: <https://github.com/almeida-manuel/tm-grupo04-opcao8> (privado até à entrega; acesso por convite).

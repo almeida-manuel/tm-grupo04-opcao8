@@ -1,5 +1,9 @@
 # Classificação de autoria: folha de estudo
 
+> **Corpus inicial (20 obras, 5 autores), resultados de 18 e 19-11.** Os relatórios estão em
+> `reports/corpus_inicial/`. O corpus atual tem 121 obras de 19 autores; esta folha será atualizada quando a
+> classificação correr nele (versão principal sem acentos, validação a 5 grupos por obra).
+
 ## Em 30 segundos
 
 - **O que faz:** lê um pedaço de ~400 palavras e diz qual dos 5 autores o escreveu.
@@ -24,7 +28,7 @@ Todos os números são de desenvolvimento (2829 excertos, 15 obras). As 5 obras 
 | 6 | Explicabilidade: o que pesa em cada autor | Pontuação e grafia nas letras; «houvera», «vos», «você» nas palavras funcionais |
 | 7 | Embeddings do BERTimbau | SVM 0,823 |
 
-Ficheiros: [`classificacao.py`](../classificacao.py), [`embeddings.py`](../embeddings.py) e, em `reports/`, `classificacao_passo1.txt` a `classificacao_passo7_embeddings.txt` (o passo 3 em três: `_palavras_bigramas`, `_caracteres` e `_funcionais`). Os passos 2, 3, 5, 6 e 7 foram gerados a 18-11 e o passo 4 a 19-11, todos com o código atual.
+Ficheiros: [`classificacao.py`](../classificacao.py), [`embeddings.py`](../embeddings.py) e, em `reports/corpus_inicial/`, `classificacao_passo1.txt` a `classificacao_passo7_embeddings.txt` (o passo 3 em três: `_palavras_bigramas`, `_caracteres` e `_funcionais`). Os passos 2, 3, 5, 6 e 7 foram gerados a 18-11 e o passo 4 a 19-11, todos com o código atual.
 
 ---
 
