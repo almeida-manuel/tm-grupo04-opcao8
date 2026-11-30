@@ -8,15 +8,15 @@ Responder sempre 'Camilo Castelo Branco' acerta 15.5% dos excertos de desenvolvi
 
 2) Lei de Zipf, só desenvolvimento (figuras/zipf.png; declive log-log nas 5000 formas mais frequentes)
               tokens  vocabulário  declive
-text         5975042       133704    -1.02
-text_norm    5953743       128111    -1.02
+text         5975042       133698    -1.02
+text_norm    5953743       128105    -1.02
 Declive por autor (text): Eça de Queirós -1.00; Camilo Castelo Branco -1.07; Júlio Dinis -1.11; Alexandre Herculano -0.97; Fialho de Almeida -0.94; Machado de Assis -1.09; José de Alencar -1.02; Alberto Pimentel -1.03; Pinheiro Chagas -1.02; Ana de Castro Osório -1.05; Teixeira de Queirós -0.97; Júlia Lopes de Almeida -1.04; Aluísio Azevedo -1.07; Joaquim Manuel de Macedo -1.11; Bernardo Guimarães -1.02; Lima Barreto -1.02; Franklin Távora -1.04; Coelho Neto -1.00; Adolfo Caminha -1.00
 
 3) Cabeça e cauda (text, desenvolvimento)
 20 formas mais frequentes: a, de, o, que, e, se, não, do, da, um, com, os, em, para, uma, as, lhe, é, por, me
 As 10 mais frequentes ocupam 24.0% dos tokens; as 100 mais frequentes (0.1% do vocabulário) ocupam 47.6%
-Frequência 1 (hapax): 51881 formas, 38.8% do vocabulário e 0.9% dos tokens
-Frequência <= 2: 70166 formas, 52.5% do vocabulário
+Frequência 1 (hapax): 51879 formas, 38.8% do vocabulário e 0.9% dos tokens
+Frequência <= 2: 70164 formas, 52.5% do vocabulário
 
 4) Obras, período e ortografia (tabela_obras.csv, tabela_obras.tex)
 1.ª publicação: de 1844 a 1921 (84 obras por preencher no corpus.yaml); edições transcritas: de 1845 a 1924 (37 sem ano no ebook)

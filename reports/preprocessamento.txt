@@ -1,96 +1,135 @@
 Pré-processamento: efeito de cada decisão no vocabulário (gerado por preprocessamento.py)
-Só desenvolvimento: 2829 excertos. Formas = palavras diferentes (vocabulário); tokens = ocorrências.
+Só desenvolvimento: 13720 excertos. Formas = palavras diferentes (vocabulário); tokens = ocorrências.
 
 1) Vocabulário por passo (tabela_vocabulario.csv e .tex). Referência: \w+ em minúsculas, como na
    classificação. As duas primeiras linhas são passos anteriores; as outras mudam uma coisa de cada vez.
    var = variação do vocabulário face à referência (%); tokens = tokens que ficam (% da referência).
    Separar por espaços dá menos tokens porque disse-lhe e d'elle ficam inteiros.
-                            formas_text  var_text  formas_norm  var_norm  tokens_text  tokens_norm
-passo                                                                                             
-Separar por espaços              148432     135.2       146330     134.8         95.7         96.9
-Palavras com maiúsculas           70248      11.3        69497      11.5        100.0        100.0
-Minúsculas (referência)           63105       0.0        62328       0.0        100.0        100.0
-Contrações juntas (d'elle)        64245       1.8        62432       0.2         98.7         99.9
-Sem acentos                       61143      -3.1        60346      -3.2        100.0        100.0
-Sem stopwords                     62927      -0.3        62143      -0.3         57.0         55.8
-Stemming (RSLP)                   23129     -63.3        22436     -64.0        100.0        100.0
-Sem stopwords + stemming          23087     -63.4        22396     -64.1         57.0         55.8
+                                          formas_text  var_text  formas_norm  var_norm  tokens_text  tokens_norm
+passo                                                                                                           
+Separar por espaços                            379223     183.6       367986     187.3         96.9         97.3
+Palavras com maiúsculas                        152680      14.2       146769      14.6        100.0        100.0
+Minúsculas (referência)                        133698       0.0       128105       0.0        100.0        100.0
+Contrações juntas (d'elle)                     135306       1.2       128384       0.2         99.4         99.9
+Sem acentos                                    123873      -7.3       117575      -8.2        100.0        100.0
+Sem stopwords                                  133504      -0.1       127911      -0.2         55.2         54.7
+Stemming (RSLP)                                 45402     -66.0        42719     -66.7        100.0        100.0
+Sem stopwords + stemming                        45364     -66.1        42682     -66.7         55.2         54.7
+Nomes próprios trocados por ZZZ                129987      -2.8       124486      -2.8        100.0        100.0
+Sem nomes nem acentos (versão principal)       120507      -9.9       114330     -10.8        100.0        100.0
 
 2) Tokenização
-Separar por espaços deixa a pontuação colada: «elle» aparece em 27 formas diferentes (elle, elle,, Elle, elle., elle!, elle?, Elle,, elle;, ...).
-\w+ separa a pontuação, os pronomes ligados por hífen e as contrações com apóstrofo. Hífen: 24342 ocorrências em text (disse-lhe 210, ergueu-se 153, el-rei 135, parece-me 110, ha-de 104, sentou-se 103);
+Separar por espaços deixa a pontuação colada: «elle» aparece em 41 formas diferentes (elle, elle,, Elle, elle., elle;, --Elle, elle?, Elle,, ...).
+\w+ separa a pontuação, os pronomes ligados por hífen e as contrações com apóstrofo. Hífen: 130283 ocorrências em text (disse-lhe 989, ergueu-se 710, capitão-mór 531, sentou-se 519, voltou-se 486, sentia-se 461);
   disse-lhe -> disse + lhe: o pronome fica como palavra funcional.
-Contrações com apóstrofo em text: 16332 ocorrências, 1347 formas (n'um 1449, d'um 1154, n'uma 1140, d'uma 881, d'ella 566, d'elle 533, d'esta 320, d'aquella 313).
-  Em text_norm sobram 1538 (lh'o 191, p'ra 179, lh'a 114, outr'ora 105, m'o 95): a normalização junta as de d' e n' (d'elle -> dele, n'um -> num, d'amor -> de amor).
-Token «d» em text: 12219 = 9972 de elisões (d'elle) + 2244 da abreviatura «D.» (Dom, Dona) + 3 outros; em text_norm: 2247 (2244 de «D.»).
-Formas com algarismos: 483 tokens (0.04% da referência em text).
+Contrações com apóstrofo em text: 33000 ocorrências, 1853 formas (n'um 2448, n'uma 1900, d'um 1896, d'uma 1445, d'ella 1286, d'elle 1195, n'este 830, d'esta 821).
+  Em text_norm sobram 4169 (lh'o 563, lh'a 347, m'o 296, p'ra 272, n'o 214): a normalização junta as de d' e n' (d'elle -> dele, n'um -> num, d'amor -> de amor).
+Token «d» em text: 29025 = 19600 de elisões (d'elle) + 8812 da abreviatura «D.» (Dom, Dona) + 613 outros; em text_norm: 9425 (8812 de «D.»).
+Formas com algarismos: 3170 tokens (0.05% da referência em text).
 
 3) Minúsculas e acentos (text)
-Minúsculas: 70248 -> 63105 formas (ex.: Elle 465 + elle 3997 -> elle 4462).
-Tirar os acentos: 63105 -> 61143 formas, mas junta palavras diferentes. Junções que mudam mais tokens (forma: ocorrências):
-  e 38450 / é 7620 / ê 3 / è 2
-  a 46832 / á 5581 / ª 306 / à 60 / â 1
-  esta 1700 / está 1656
-  as 10366 / ás 1568 / às 12 / ªs 1 / ᵃˢ 1
-  nos 2775 / nós 557
-  fôra 483 / fóra 428 / fora 43
-  o 42647 / ó 356 / º 9
-  póde 480 / pôde 159 / pode 133
-  da 14832 / dá 252
-  que 38047 / quê 215 / què 1
+Minúsculas: 152680 -> 133698 formas (ex.: Elle 1244 + elle 12406 -> elle 13651).
+Tirar os acentos: 133698 -> 123873 formas, mas junta palavras diferentes. Junções que mudam mais tokens (forma: ocorrências):
+  e 187807 / é 37393 / ê 7 / è 4 / ë 4
+  a 230080 / á 17656 / à 10992 / â 6 / ã 2
+  esta 7176 / está 6958 / ésta 66 / estã 1
+  as 44635 / ás 4352 / às 2671
+  ha 5360 / há 3274 / hã 6
+  lá 6999 / la 2727 / lã 143 / là 7
+  tambem 3840 / também 2564 / tambêm 67
+  fora 2015 / fôra 1350 / fóra 1243
+  pode 2146 / póde 1610 / pôde 981 / podê 1
+  nos 11706 / nós 2530
 
 4) Normalização ortográfica, palavra a palavra (text -> regras de text_norm)
-Formas que as regras mudam: 5612 (8.9% do vocabulário), 51658 tokens (4.2%).
-Mais frequentes: elle -> ele 4462, ella -> ela 3474, aquella -> aquela 1390, aquelle -> aquele 1310, annos -> anos 868, alli -> ali 824, bertha -> berta 774, elles -> eles 660, jacintho -> jacinto 482, thomé -> tomé 443
+Formas que as regras mudam: 10403 (7.8% do vocabulário), 145668 tokens (2.4%).
+Mais frequentes: elle -> ele 13651, ella -> ela 10738, annos -> anos 3254, aquelle -> aquele 3175, aquella -> aquela 3100, elles -> eles 2185, alli -> ali 1941, ellas -> elas 1082, janella -> janela 942, fallar -> falar 912
 A mesma palavra com duas grafias em text (diferenças entre edições ou dentro da mesma edição):
-  fallar 433 / falar 123
-  valle 150 / vale 70
-  alli 824 / ali 68
-  pena 131 / penna 65
-  acrescentou 129 / accrescentou 61
-  commigo 145 / comigo 59
+  elle 13651 / ele 8647
+  ella 10738 / ela 6798
+  ali 2030 / alli 1941 / aly 1
+  aquelle 3175 / aquele 1738
+  annos 3254 / anos 1734
+  aquella 3100 / aquela 1633
 
 5) Stopwords (lista do NLTK para o português: 207 palavras, na grafia atual)
-Só 178 formas de text estão na lista (0.3% do vocabulário), mas apagam 43.0% dos tokens em text e 44.2% em text_norm: as palavras funcionais são poucas formas e quase metade do texto.
-Na grafia antiga escapam 12855 tokens (1.0%): elle 4462, ella 3474, aquella 1390, aquelle 1310, elles 660, aquelles 394, aquellas 373, ellas 359.
+Só 194 formas de text estão na lista (0.1% do vocabulário), mas apagam 44.8% dos tokens em text e 45.3% em text_norm: as palavras funcionais são poucas formas e quase metade do texto.
+Na grafia antiga escapam 37995 tokens (0.6%): elle 13651, ella 10738, aquelle 3175, aquella 3100, elles 2185, ellas 1082, aquelles 868, aquellas 766.
 Tokens apagados pela lista, por autor (%), em text e text_norm:
-           text  text_norm  diferenca
-autor                                
-Eça        41.5       42.9        1.3
-Camilo     44.4       45.4        1.0
-Dinis      45.7       46.8        1.1
-Herculano  43.6       44.7        1.1
-Fialho     40.3       41.5        1.3
+             text  text_norm  diferenca
+autor                                  
+Eça          41.8       42.9        1.1
+Camilo       44.6       45.4        0.8
+Dinis        46.2       46.8        0.7
+Herculano    43.6       44.7        1.1
+Fialho       40.3       41.4        1.1
+Machado      44.3       45.1        0.9
+Alencar      46.0       46.2        0.2
+Pimentel     43.4       44.0        0.7
+Chagas       44.9       45.5        0.5
+Osório       44.6       45.7        1.1
+Teixeira     43.5       44.2        0.7
+Júlia        45.4       46.3        0.8
+Aluísio      46.4       46.6        0.2
+Macedo       46.0       46.1        0.1
+Bernardo     45.6       45.8        0.2
+Lima         45.6       46.0        0.4
+Távora       44.4       45.3        0.9
+Coelho Neto  44.3       44.6        0.2
+Caminha      43.6       43.7        0.1
 A lista também apaga palavras com sentido (não, nem, só, muito, mais).
 Palavras da lista que mais variam entre autores (por mil tokens, text_norm; razão = máximo / mínimo):
-         Eça  Camilo  Dinis  Herculano  Fialho  razao
-palavra                                              
-num     1.75    0.69   0.27       0.50    2.17   8.13
-isso    0.61    0.89   2.21       0.89    0.39   5.72
-muito   3.32    2.44   2.30       0.62    1.35   5.38
-minha   1.41    2.61   1.86       0.76    0.74   3.52
-está    1.34    1.99   1.58       0.65    0.61   3.27
-é       5.46    6.59   9.22       4.70    2.87   3.21
-ela     2.62    2.62   1.86       0.86    2.34   3.07
-meu     2.14    2.75   1.95       0.90    1.03   3.06
-eu      3.99    5.60   5.60       1.93    1.96   2.90
-tem     1.08    1.46   1.57       0.69    0.58   2.72
+         Eça  Camilo  Dinis  Herculano  Fialho  Machado  Alencar  Pimentel  Chagas  Osório  Teixeira  Júlia  Aluísio  Macedo  Bernardo  Lima  Távora  Coelho Neto  Caminha  razao
+palavra                                                                                                                                                                          
+à       0.56    0.25   0.85       0.00    0.03     0.36     4.32      0.06    0.03    0.04      0.00   1.83     3.88    2.56      2.70  2.67    0.08         6.57     5.26    inf
+me      3.90    7.93   7.52       3.06    3.13     6.28     4.56      5.08   14.95    5.50      3.44   5.74     4.74    8.64      4.79  6.16    3.67         7.03     1.40  10.66
+minha   1.26    3.32   1.71       0.76    0.74     1.30     1.42      1.96    5.35    1.93      0.86   3.70     1.82    4.10      1.72  1.53    1.38         1.44     0.62   8.58
+te      1.05    2.49   2.19       1.33    0.76     0.69     1.09      1.40    1.46    1.15      0.93   2.50     2.06    2.01      3.21  0.39    1.44         1.10     0.92   8.28
+ela     2.44    2.83   1.91       0.86    2.34     3.51     2.85      1.96    1.80    2.63      1.58   6.63     2.97    2.87      2.03  1.98    1.63         2.83     2.32   7.75
+muito   2.96    1.83   2.39       0.62    1.35     1.86     1.18      1.67    1.96    2.96      1.86   3.00     3.34    2.44      2.00  2.56    1.63         1.76     4.12   6.67
+isso    0.56    0.85   2.37       0.89    0.39     1.00     0.78      0.86    1.26    1.69      1.28   1.81     1.51    1.35      1.31  1.36    0.88         0.87     1.31   6.12
+meu     2.02    3.05   1.77       0.90    1.03     1.45     1.41      1.67    4.34    1.54      1.32   1.57     1.96    3.62      0.97  1.63    1.96         2.27     0.84   5.15
+sua     3.85    4.76   2.58       2.62    3.00     1.25     5.79      3.71    4.06    3.39      3.86   4.71     3.73    4.46      5.77  5.39    4.48         1.49     2.47   4.65
+eu      3.89    6.23   5.83       1.93    1.96     3.40     3.15      4.14    7.48    3.34      1.81   5.10     2.95    8.04      3.33  3.23    3.48         5.70     2.01   4.45
 
 6) Stemming (RSLP do NLTK)
-text_norm: 62328 -> 22436 formas. Junta flexões (pessoa, tempo, número, género), que também são estilo. Radicais que juntam mais tokens:
-  est: está, estava, esta, este, estou, estas, estar, estes, estavam, estado
-  com: com, como, comer, comia, comida, come, comendo, comido, comidas, coma
-  do: do, dos, doer, doara, doem
+text_norm: 128105 -> 42719 formas. Junta flexões (pessoa, tempo, número, género), que também são estilo. Radicais que juntam mais tokens:
+  est: estava, está, esta, este, estou, estas, estar, estavam, estes, estado
+  com: com, como, comer, comida, comia, come, comeu, comendo, comando, comiam
+  do: do, dos, doer, doem, doam, doara, doadas, doados, doar
   da: da, das
-  pel: pela, pelo, pelos, pelas, pele, peles, pelado, pelada, pelava, pelens
-Em text, a grafia antiga continua separada: das 5612 formas que a normalização muda, 5612 ficam com radical diferente do da forma normalizada, porque a diferença está no radical (elle -> ell / ele -> ele, ella -> ell / ela -> ela, aquella -> aquell / aquela -> aquel, aquelle -> aquell / aquele -> aquel).
+  tod: todos, toda, todo, todas, todinhas, todinho
+Em text, a grafia antiga continua separada: das 10403 formas que a normalização muda, 10403 ficam com radical diferente do da forma normalizada, porque a diferença está no radical (elle -> ell / ele -> ele, ella -> ell / ela -> ela, annos -> ann / anos -> ano, aquelle -> aquell / aquele -> aquel).
 
 7) Pontuação por mil palavras, por autor (text). As palavras (\w+) perdem-na; os n-gramas de
    caracteres (char_wb) mantêm-na. Parte é da edição (tipografia), não só do autor.
-           vírgula  ponto e vírgula  dois pontos  exclamação  interrogação  reticências  travessão
-autor                                                                                             
-Eça          114.9              6.8         10.8        22.1           6.2         13.5       23.6
-Camilo        89.2              7.8          6.4         9.8           6.6          5.7       26.8
-Dinis         83.8              8.0          3.2         9.0          10.2          7.6       27.5
-Herculano     90.9              7.8          8.5         7.0           3.9          1.7        6.8
-Fialho       123.2              4.2          2.9         8.2           3.2          4.1       11.6
+             vírgula  ponto e vírgula  dois pontos  exclamação  interrogação  reticências  travessão
+autor                                                                                               
+Eça            118.2              6.4         10.7        20.1           5.8         11.7       21.4
+Camilo          90.4              6.8          5.3         9.2           6.8          7.5       22.0
+Dinis           86.6              8.2          3.3         9.1          10.9          7.9       26.1
+Herculano       90.9              7.8          8.5         7.0           3.9          1.7        6.8
+Fialho         123.2              4.2          2.9         8.2           3.2          4.1       11.6
+Machado         99.4             18.8          2.9         3.4           5.7          3.6       14.5
+Alencar         73.8             14.2          3.3         8.0           6.1          3.0       15.9
+Pimentel        90.6              3.8          5.2         7.6           3.5          4.4       10.5
+Chagas         104.1              6.9          2.4        10.6           6.2          2.8       12.6
+Osório          84.7              4.0          2.1        12.1           7.5         12.7       27.2
+Teixeira        89.0              5.2          5.4        11.5           4.6          6.1       14.6
+Júlia           77.1              8.1          5.5        23.1          10.4         24.5       18.8
+Aluísio         91.5             10.7          3.4        25.6           7.1         10.4       19.7
+Macedo          83.3             15.8          7.9        14.0           9.0         23.5       26.2
+Bernardo        83.9              9.0          1.0        10.0           4.8         10.0       15.1
+Lima           105.6             10.3          6.2         6.8           6.8          8.7       13.0
+Távora          85.8              3.9          1.8         2.9           5.7          0.3       14.5
+Coelho Neto    123.2              4.4          9.2         8.3          11.2          5.3       20.5
+Caminha        116.3              4.7          6.2        15.4           6.8         16.2       29.0
+
+8) Decisões do pipeline (aprovadas pelo grupo a 18-11 e 30-11) e efeito das que mudam o texto
+   No corpus.py (build): tipografia das duas fontes uniformizada (docs/fontes_dados.md) e text_norm com a
+   ortografia atualizada, incluindo os pronomes depois do verbo (regra de 30-11).
+   Pronomes: 6593 tokens em text na grafia antiga (2126 formas), já na moderna em text_norm: vêl-a 128, vel-a 98, vel-o 98, vêl-o 89, fazel-o 79, ouvil-o 59.
+   Na classificação: text_norm, nomes trocados por ZZZ, sem acentos (versão principal); \w+ em minúsculas;
+   sem tirar stopwords nem fazer stemming; contrações como estão. Pontuação só nos n-gramas de caracteres.
+   Nomes: 3857 nomes encontrados no desenvolvimento; 162243 tokens trocados por ZZZ (2.7% dos tokens). Mais frequentes: Deus, Maria, João, Jorge, José, Luiz, Lisboa, Gonçalo, Luiza, Berta.
+   Versão principal: 114330 formas (-10.8% face à referência de text_norm) e os mesmos tokens.

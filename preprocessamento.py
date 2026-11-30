@@ -117,10 +117,14 @@ def tabela_vocabulario(dev: pd.DataFrame, sw: set[str], stem: Callable[[str], st
 
     A referência é a tokenização da classificação (\\w+ em minúsculas). As duas primeiras linhas são passos
     anteriores a ela; as seguintes mudam uma só coisa em relação a ela."""
+    from classificacao import lista_nomes, tirar_nomes  # aqui dentro: o classificacao.py importa este ficheiro
+
     linhas = []
     for versao in ["text", "text_norm"]:
         textos = dev[versao]
         ref = contar(textos)
+        nomes = lista_nomes(textos)
+        sem_nomes = contar(textos.map(lambda t: tirar_nomes(t, nomes)))
         passos = {
             "Separar por espaços": Counter(t for x in textos for t in x.split()),
             "Palavras com maiúsculas": contar(textos, minusculas=False),
@@ -130,6 +134,8 @@ def tabela_vocabulario(dev: pd.DataFrame, sw: set[str], stem: Callable[[str], st
             "Sem stopwords": sem_stopwords(ref, sw),
             "Stemming (RSLP)": agrupar(ref, stem),
             "Sem stopwords + stemming": agrupar(sem_stopwords(ref, sw), stem),
+            "Nomes próprios trocados por ZZZ": sem_nomes,
+            "Sem nomes nem acentos (versão principal)": agrupar(sem_nomes, sem_acentos),
         }
         for passo, cnt in passos.items():
             linhas.append({
@@ -326,6 +332,31 @@ def main() -> int:
         "7) Pontuação por mil palavras, por autor (text). As palavras (\\w+) perdem-na; os n-gramas de",
         "   caracteres (char_wb) mantêm-na. Parte é da edição (tipografia), não só do autor.",
         *tabela_texto(pontuacao_por_autor(dev)),
+    ]
+
+    # 8) as decisões do pipeline e o efeito das que mudam o texto
+    from classificacao import lista_nomes, tirar_nomes, MARCADOR
+    antiga = re.compile(r"\b\w*?[aeiouáéíóúâêô]l-(?:os|as|o|a)\b", re.I)  # dizel-o, vel-a (grafia antiga)
+    pron = Counter(m.group(0).lower() for t in dev.text for m in antiga.finditer(t))
+    nomes = lista_nomes(dev.text_norm)
+    trocas = sum(len(re.findall(rf"\b{MARCADOR}\b", tirar_nomes(t, nomes))) for t in dev.text_norm)
+    n_tok = sum(contar(dev.text_norm).values())
+    principal = t[(t.passo == "Sem nomes nem acentos (versão principal)") & (t.versao == "text_norm")].iloc[0]
+    linhas += [
+        "",
+        "8) Decisões do pipeline (aprovadas pelo grupo a 18-11 e 30-11) e efeito das que mudam o texto",
+        "   No corpus.py (build): tipografia das duas fontes uniformizada (docs/fontes_dados.md) e text_norm com a",
+        "   ortografia atualizada, incluindo os pronomes depois do verbo (regra de 30-11).",
+        f"   Pronomes: {sum(pron.values())} tokens em text na grafia antiga ({len(pron)} formas), já na moderna em "
+        f"text_norm: " + ", ".join(f"{p} {n}" for p, n in pron.most_common(6)) + ".",
+        "   Na classificação: text_norm, nomes trocados por ZZZ, sem acentos (versão principal); \\w+ em minúsculas;",
+        "   sem tirar stopwords nem fazer stemming; contrações como estão. Pontuação só nos n-gramas de caracteres.",
+        f"   Nomes: {len(nomes)} nomes encontrados no desenvolvimento; {trocas} tokens trocados por ZZZ "
+        f"({100 * trocas / n_tok:.1f}% dos tokens). Mais frequentes: " + ", ".join(
+            p for p, _ in Counter(w for x in dev.text_norm for w in re.findall(r"\b[A-ZÀ-Ý]\w*", x)
+                                  if w in nomes).most_common(10)) + ".",
+        f"   Versão principal: {principal.formas} formas ({principal.var_formas_pct:+.1f}% face à referência de "
+        f"text_norm) e os mesmos tokens.",
     ]
 
     (c.REPORTS / "preprocessamento.txt").write_text("\n".join(linhas) + "\n", encoding="utf-8", newline="\n")

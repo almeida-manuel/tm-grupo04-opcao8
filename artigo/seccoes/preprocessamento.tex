@@ -1,0 +1,70 @@
+% RASCUNHO escrito com o Claude Code a 30-11-2026, a rever pelo grupo.
+% Números: reports/preprocessamento.txt e reports/tabela_vocabulario.{csv,tex} (python preprocessamento.py, só
+% desenvolvimento) e docs/fontes_dados.md (diferenças entre as fontes). Se o corpus mudar, atualizar os números do
+% texto à mão; a tabela atualiza-se sozinha.
+
+\subsection{Pré-processamento}\label{sec:preprocessamento}
+
+Em estilometria, o pré-processamento decide que sinais chegam ao modelo. Cada decisão foi medida no conjunto de
+desenvolvimento (13\,720 excertos), pelo efeito no vocabulário (Tabela~\ref{tab:vocabulario}) e com exemplos.
+A referência é a tokenização usada na classificação: palavras \texttt{\textbackslash w+} em minúsculas.
+
+\paragraph{Tokenização e minúsculas.} Separar por espaços deixa a pontuação colada às palavras: \emph{elle}
+aparece em 41 formas diferentes (\emph{elle,}, \emph{elle.}, \emph{--Elle}\dots). A expressão
+\texttt{\textbackslash w+} separa a pontuação, os pronomes ligados por hífen (\emph{disse-lhe} dá \emph{disse} e
+\emph{lhe}, que fica como palavra funcional) e as contrações com apóstrofo. Passar a minúsculas reduz o
+vocabulário de 152\,680 para 133\,698 formas. As contrações ficam como estão: juntá-las (\emph{d'elle}) quase não
+muda o vocabulário (+1,2\,\% no texto original, +0,2\,\% no normalizado), porque a normalização já as resolve
+(\emph{d'elle}~$\to$~\emph{dele}).
+
+\paragraph{Normalização ortográfica.} As edições vão de 1845 a 1924; quase todas as do Projeto Gutenberg mantêm a
+grafia anterior à reforma de 1911, e as do Wikisource foram modernizadas pelos transcritores. Para o modelo reconhecer o autor e não a edição, cada excerto tem uma versão
+normalizada (\texttt{text\_norm}), com regras conservadoras: apóstrofos (\emph{n'um}~$\to$~\emph{num}),
+\emph{ph}, \emph{th}, \emph{rh} e \emph{y}, \emph{sc} inicial, consoantes dobradas
+(\emph{elle}~$\to$~\emph{ele}, \emph{annos}~$\to$~\emph{anos}) e os pronomes depois do verbo
+(\emph{vel-a}~$\to$~\emph{vê-la}, \emph{dizel-o}~$\to$~\emph{dizê-lo}). As regras mudam 10\,403 formas (7,8\,\% do
+vocabulário) e 2,4\,\% dos tokens; a dos pronomes, 6\,593 tokens. O vocabulário desce para 128\,105 formas. A
+versão original fica para a ablação, que mede quanto vale a grafia da edição.
+
+\paragraph{Acentos.} Tirar os acentos (e o til e a cedilha) reduz o vocabulário 7 a 8\,\%, mas junta palavras
+diferentes (\emph{e}/\emph{é}, \emph{a}/\emph{á}/\emph{à}, \emph{esta}/\emph{está}). Mesmo assim, a versão
+principal não tem acentos, por duas razões: a acentuação é em parte convenção da edição (o \emph{á} antigo
+corresponde ao \emph{à} de hoje; no texto normalizado do desenvolvimento, o \emph{à} aparece 0,1 vezes por mil
+palavras nas obras do Gutenberg e 4,1 nas do Wikisource, e o \emph{á} isolado 4,7 e 0,8), e no corpus inicial de 20 obras tirar os acentos não mudou o F1-macro do melhor modelo (0,827 com
+acentos, 0,824 sem).
+
+\paragraph{Palavras funcionais.} A lista de \emph{stopwords} do NLTK para o português tem 207 palavras. Só 194
+formas do texto estão na lista (0,1\,\% do vocabulário), mas são 44,8\,\% dos tokens. Em estilometria são o sinal
+principal: quase não dependem do assunto, e o uso que cada autor faz delas varia (por exemplo, \emph{me},
+\emph{minha} e \emph{te} variam mais de oito vezes entre autores). Por isso não são retiradas. A lista está na
+grafia atual, pelo que no texto original deixaria escapar 37\,995 tokens (\emph{elle}, \emph{ella},
+\emph{aquelle}\dots); é mais uma razão para usar o texto normalizado.
+
+\paragraph{Stemming e lematização.} O \emph{stemmer} RSLP reduz o vocabulário em dois terços, mas junta palavras
+sem relação (\emph{com}, \emph{como} e \emph{comer} dão \emph{com}) e apaga as flexões, que também são estilo:
+\emph{houvera}, \emph{houve} e \emph{houveram} dão todas \emph{houv}, e o mais-que-perfeito \emph{houvera} foi,
+no corpus inicial, dos atributos que mais distinguiam Herculano. Não se usa \emph{stemming} nem lematização.
+
+\paragraph{Nomes próprios.} Os nomes de personagens e de lugares são pistas de conteúdo de cada obra, que não
+ajudam numa obra nova. São trocados por \texttt{ZZZ} com uma regra simples: uma palavra é nome se aparece com
+maiúscula a meio da frase pelo menos duas vezes e quase nunca em minúscula. No desenvolvimento, a regra encontra
+3\,857 nomes e troca 2,7\,\% dos tokens; o vocabulário desce 2,8\,\%. A qualidade da regra é avaliada na extração
+de informação (Secção~\ref{sec:extracao}).
+
+\paragraph{Pontuação e tipografia.} A pontuação perde-se nas palavras, mas fica nos n-gramas de caracteres, onde é
+um sinal de estilo. Como parte dela é convenção de quem transcreveu (o travessão de diálogo, as reticências
+espaçadas, o hífen invisível), a tipografia das duas fontes foi uniformizada antes de construir os excertos
+(Secção~\ref{sec:dados}).
+
+\paragraph{Versão principal.} O texto que entra nos modelos é o normalizado, com os nomes trocados por
+\texttt{ZZZ} e sem acentos: 114\,330 formas, menos 10,8\,\% do que a referência normalizada, e os mesmos tokens.
+As outras versões (original, normalizada, sem nomes, normalizada sem nomes) ficam para a ablação.
+
+\begin{table}
+\centering
+\caption{Efeito de cada passo do pré-processamento no vocabulário, no conjunto de desenvolvimento (13\,720
+excertos). Formas: palavras diferentes; Var.: variação face à referência (\texttt{\textbackslash w+} em
+minúsculas); Tokens: ocorrências que ficam, em percentagem da referência.}\label{tab:vocabulario}
+\small
+\input{../reports/tabela_vocabulario.tex}
+\end{table}

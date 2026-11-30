@@ -187,6 +187,7 @@ def test_tipografia_uniformiza_as_convencoes_das_duas_fontes():
     gut = "--Que prazer! disse ela... Despediram-se --Adeus ..."
     assert c.normalize_typography(ws) == c.normalize_typography(gut) == gut
     assert c.normalize_typography("S. exc.^a e as snr.^{as} e S. S.ᵃ e o N.ᵒ 1") == "S. exc.a e as snr.as e S. S.a e o N.o 1"
+    assert c.normalize_typography("a Mᵐᵉ e as D.ᵃˢ") == "a Mme e as D.as"
     assert c.normalize_typography("a <<criada>> <span id=\"chapI\">e o {{d|Livro}} =nome= hom[~e]") == \
         'a "criada" e o Livro nome home'
     assert not c.TYPO_MARKS.search(c.normalize_typography(ws + " " + gut))

@@ -256,10 +256,14 @@ TYPO_RULES = [
 ]
 # Marcas que não podem sobrar. Os espaços de pontuação («-- x», «. . .», « ;») não entram: no excerto, os parágrafos
 # juntam-se com um espaço e uma fala interrompida («--») no fim de um parágrafo seria um falso alarme. O teste cobre-os.
-TYPO_MARKS = re.compile("[_*—’‘«»“”­^{}=|ᵃᵒʳ°ªº~´`–…]|\\[(?:oe|ae)\\]|<<|>>", re.I)
+TYPO_MARKS = re.compile("[_*—’‘«»“”­^{}=|°ªº~´`–…ʰ-ʸˠ-ˤᴬ-ᵪᶛ-ᶿ]"
+                        "|\\[(?:oe|ae)\\]|<<|>>", re.I)
 
 
 def normalize_typography(text: str) -> str:
+    # letras em expoente que sobrem (Mᵐᵉ, D.ᵃˢ): passam à letra normal (categoria Unicode «Lm», forma NFKC)
+    text = "".join(unicodedata.normalize("NFKC", ch) if unicodedata.category(ch) == "Lm" and ch.isalpha() else ch
+                   for ch in text)
     for rx, repl in TYPO_RULES:
         text = rx.sub(repl, text)
     return text.strip()
