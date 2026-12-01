@@ -8,7 +8,7 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 2. O corpus não está no git (`data/` fica de fora). Duas opções:
    - `python corpus.py all` (descarrega as 123 obras; o Wikisource é lento, cerca de uma hora);
    - **ou** copiar o `excerpts.jsonl` partilhado no Drive do grupo para `data/processed/` (mais rápido).
-3. `pytest -q` tem de dar tudo verde (45 testes).
+3. `pytest -q` tem de dar tudo verde (50 testes).
 
 ## Feito
 
@@ -19,6 +19,7 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 | Caracterização (Zipf, rótulos, tabelas) | `caracterizacao.py`, `reports/` | Tabela por autor para o artigo: `reports/tabela_autores.tex` |
 | Pré-processamento | `preprocessamento.py`, `reports/preprocessamento.txt` | Rascunho da secção: `artigo/seccoes/preprocessamento.tex` (a rever) |
 | Kit da extração de informação | `extracao.py`, `anotacao/` | Falta a anotação à mão (ver abaixo) |
+| Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md` | Feita a 01-12: atribui um .txt ou um livro do Gutenberg por votação dos excertos; exemplos e 2 casos de falha preparados no guia. Repetir os exemplos depois de fixar os `MODELOS_TESTE` |
 | Vetores do BERT com GPU | `embeddings.py`, `docs/colab_embeddings.md` | Calculados no Colab (Tesla T4) a 30-11: 5 versões, desenvolvimento e teste, 73 430 vetores em 70 min. Depois das mudanças de 30-11 à noite, os excertos novos e os que mudaram (13 005 textos) foram calculados na CPU (ver o guia): 86 544 vetores, verificados com «0 por calcular» nas 10 linhas. Copiar do Drive (pasta `tm`) o `excerpts.jsonl` (91 488 998 bytes) para `data/processed/` e o `bertimbau.npz` (279 710 720 bytes) para `data/processed/embeddings/`, e confirmar com `python embeddings.py todas` (tudo «0 por calcular») |
 
 ## Decisões do grupo
@@ -39,12 +40,12 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 | Tarefa | Quem | Depende de |
 |---|---|---|
 | Anotar os 100 excertos (um ficheiro cada, ~1 h; regras em `anotacao/LEIA-ME.md`) | os quatro | nada: começar já |
-| Adaptar e correr a classificação (passos 2 a 7) | David | o `excerpts.jsonl` e o `bertimbau.npz` de 30-11 à noite, do Drive (já calculados) |
+| Correr a classificação (passos 2 a 7; o código já foi adaptado pelo David a 30-11, commit 2185035) e atualizar os `FINALISTAS` | David | o `excerpts.jsonl` e o `bertimbau.npz` de 30-11 à noite, do Drive (já calculados) |
 | Clustering no corpus (desenvolvimento) | Domingos | nada |
 | Aprovar os modelos do teste e correr o teste uma vez; 30 falhas | todos | a classificação |
 | Artigo: atualizar «Dados» (ainda descreve o corpus inicial), Introdução, Trabalho relacionado (8+ referências verificadas), Resultados, Discussão, Ética, anexos | por dividir | os resultados, para as partes de resultados |
 | `requirements.lock`, repositório acessível ao docente, comando único da tabela principal | Manuel | o fim |
-| Demonstração: classificar um texto novo e mostrar um caso de falha | por decidir | o modelo final |
+| Demonstração na apresentação (o script e o guia estão feitos): quem a faz e ensaio | por decidir | os `MODELOS_TESTE` fixados |
 
 ## Cuidados
 
