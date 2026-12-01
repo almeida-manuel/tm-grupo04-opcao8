@@ -40,6 +40,72 @@ drive.mount("/content/drive")
   guardados, no computador onde corre a classificação. Para o artigo, convém dar os dois números: CPU (passo 5) e
   GPU (os tempos que `embeddings.py todas` escreve no Colab).
 
+## Corrida de 30-11-2026 (Manuel, Colab, GPU Tesla T4)
+
+`python embeddings.py todas`, com o `excerpts.jsonl` de 30-11 (13 720 excertos de desenvolvimento e 3 202 de
+teste, como no `report`). Cada excerto é partido em pedaços de até 200 palavras (cerca de 2,9 por excerto) e os
+pedaços vão para a GPU em lotes de 64. «Por calcular» é menor do que o número de excertos quando o texto dessa
+versão é igual ao de uma versão já calculada (por exemplo, um excerto sem nada para normalizar).
+
+| Conjunto | Versão | Excertos | Por calcular | Tempo |
+|---|---|---:|---:|---:|
+| desenvolvimento | original | 13 720 | 13 720 | 788 s |
+| desenvolvimento | normalizada | 13 720 | 9 275 | 516 s |
+| desenvolvimento | sem nomes | 13 720 | 13 489 | 784 s |
+| desenvolvimento | normalizada sem nomes | 13 720 | 9 022 | 519 s |
+| desenvolvimento | normalizada sem nomes nem acentos (principal) | 13 720 | 13 720 | 794 s |
+| teste | original | 3 202 | 3 202 | 181 s |
+| teste | normalizada | 3 202 | 2 399 | 133 s |
+| teste | sem nomes | 3 202 | 3 137 | 183 s |
+| teste | normalizada sem nomes | 3 202 | 2 264 | 131 s |
+| teste | normalizada sem nomes nem acentos (principal) | 3 202 | 3 202 | 187 s |
+| **total** | | | **73 430** | **4 216 s (70 min)** |
+
+Resultado: `Feito: 73430 vetores em data/processed/embeddings/bertimbau.npz` (cerca de 230 MB), copiado para a
+pasta `tm` do Drive. O total de vetores é a soma da coluna «Por calcular», o que confirma que não faltou nenhum.
+
+**Verificação no PC do Manuel (30-11, 16:06):** faltavam 26 excertos (23 de desenvolvimento e 3 de teste, em 5 obras
+com letras em expoente, como «Mᵐᵉ»). O `excerpts.jsonl` posto no Drive era anterior à reconstrução das 14:52, que
+passou essas letras a letras normais. Os vetores dos 26 textos atuais, nas versões em que mudavam, são 109 e foram
+calculados na CPU (cerca de 2 min). A seguir, `python embeddings.py todas` deu «0 por calcular» nas 10 linhas
+(73 539 vetores; os 109 dos textos antigos ficam no ficheiro sem uso).
+
+**Depois das mudanças de 30-11 à noite (CPU do PC do Manuel, 17:00–21:25):** com *O Bobo* e *O Sacrifício* e os
+travessões uniformizados, o corpus passou a 17 124 excertos (13 928 de desenvolvimento e 3 196 de teste) e mudaram os
+cortes em 15 obras. Os textos novos ou mudados foram calculados na CPU:
+
+| Conjunto | Versão | Excertos | Por calcular | Tempo |
+|---|---|---:|---:|---:|
+| desenvolvimento | original | 13 928 | 2 944 | 7 266 s |
+| desenvolvimento | normalizada | 13 928 | 819 | 655 s |
+| desenvolvimento | sem nomes | 13 928 | 2 972 | 2 491 s |
+| desenvolvimento | normalizada sem nomes | 13 928 | 834 | 702 s |
+| desenvolvimento | normalizada sem nomes nem acentos (principal) | 13 928 | 3 041 | 2 599 s |
+| teste | original | 3 196 | 686 | 542 s |
+| teste | normalizada | 3 196 | 206 | 169 s |
+| teste | sem nomes | 3 196 | 679 | 559 s |
+| teste | normalizada sem nomes | 3 196 | 138 | 118 s |
+| teste | normalizada sem nomes nem acentos (principal) | 3 196 | 686 | 586 s |
+| **total** | | | **13 005** | **15 687 s (4 h 21 min)** |
+
+Resultado: `Feito: 86544 vetores` (= 73 539 + 13 005). A seguir, `python embeddings.py todas` deu «0 por calcular» nas
+10 linhas. Os vetores dos textos que deixaram de existir ficam no ficheiro sem uso. Os tempos não servem para o
+artigo: a primeira linha levou 2,5 s por excerto e as outras cerca de 0,8 s, e o computador foi transportado durante
+esse cálculo (numa CPU, a velocidade muda com a bateria e com o resto do uso); o custo mede-se no passo 5 da
+classificação.
+
+**No Drive têm de ficar o `excerpts.jsonl` de 30-11 às 17:00 (91 488 998 bytes, 17 124 excertos) e o `bertimbau.npz`
+de 30-11 às 21:25 (279 710 720 bytes, 86 544 vetores).** Os anteriores (14:52 e 16:09) já não servem. Antes de
+correr a classificação, cada pessoa confirma com `python embeddings.py todas` que tudo dá «0 por calcular».
+
+Na T4 são cerca de **57 s por 1000 excertos** (788 s para os 13 720 da versão original). Em CPU, o passo 5 do corpus
+inicial mediu 774 s por 1000 excertos, cerca de 13 vezes mais, mas noutro computador e com outro corpus: para
+o artigo, usar o passo 5 corrido de novo no corpus atual.
+
+Avisos que aparecem e não são erros: `DeprecationWarning` do `sentence_transformers.models` (o caminho do import vai
+mudar numa versão futura), `HF_TOKEN` (só afeta a velocidade da descarga do modelo) e `UNEXPECTED` nas chaves
+`cls.predictions.*` e `cls.seq_relationship.*` (são as cabeças de treino do BERT, que não entram nos vetores).
+
 ## Se o Colab não tiver GPU livre: Kaggle
 
 O Kaggle também dá GPU de graça (cerca de 30 horas por semana). Precisa de conta com o telemóvel confirmado, para

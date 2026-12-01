@@ -15,6 +15,9 @@
 #   catálogos, índices, erratas, notas de transcrição e de editores, prefácios de outros); os prefácios e as
 #   dedicatórias do próprio autor ficam. Obra de teste de cada autor novo: random.Random(20261129).choice, obras por
 #   ordem alfabética do título. `published: null` = por preencher. Critérios em docs/fontes_dados.md.
+# Acrescento de 30-11-2026, antes de correr modelos no corpus novo: O Bobo (Herculano) e O Sacrifício (Franklin
+#   Távora), do Wikisource, as únicas obras que cumpriam os critérios e faltavam aos autores com 2 obras de
+#   desenvolvimento. Ficam no desenvolvimento; as obras de teste não mudam.
 # country: PT (Portugal) ou BR (Brasil), informativo.
 # kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
 # published: ano da 1.ª publicação em livro (confirmado pelo grupo a 06-11-2026).
@@ -97,6 +100,8 @@ authors:
       - {id: 45966, title: "Eurico, o Presbytero", kind: novel, published: 1844, edition: "5.ª ed.; Lisboa: Imprensa Nacional", edition_year: 1864, start_marker: 'A\s+raça\s+dos\s+wisigodos\s+conquistadora', end_marker: 'sangue\s+a\s+dourada\s+vermelhidão\s+da\s+aurora.'}
       - {id: 9654,  title: "Lendas e Narrativas I", kind: collection, published: 1851, edition: "2.ª ed. (nota do transcritor)", edition_year: 1858, test: true, start_marker: 'O\s+guadamellato\s+é\s+uma\s+ribeira', end_marker: '"Olhem\s+que\s+foi\s+forte\s+perda!"'}
       - {id: 17005, title: "Lendas e Narrativas II", kind: collection, published: 1851, edition: "o ebook não indica", edition_year: null, start_marker: 'Vós\s+os\s+que\s+não\s+crêdes\s+em\s+bruxas', end_marker: 'poucas\s+horas\s+aportámos\s+a\s+Granville.'}
+      # acrescentada a 30-11-2026 (desenvolvimento); sem a advertência dos editores e sem o apêndice (fragmento inacabado)
+      - {id: 10034145, title: "O Bobo", kind: novel, published: 1878, edition: "8.ª ed.; Lisboa: Aillaud, Alves, Bastos & C.a", edition_year: 1910, wikisource: "O Bobo", start_marker: 'A[\W_]+morte[\W_]+de[\W_]+Afonso[\W_]+VI[\W_]+rei[\W_]+de[\W_]+Leão', end_marker: 'Deus[\W_]+se[\W_]+lembre[\W_]+de[\W_]+suas[\W_]+almas[^\w\s]*'}
 
   - name: Fialho de Almeida
     key: fialho 
@@ -247,6 +252,8 @@ authors:
       - {id: 10030844, title: "Lourenço", kind: novel, published: null, edition: null, edition_year: null, wikisource: "Lourenço (Franklin Távora)", test: true, start_marker: 'Esta[\W_]+chronica[\W_]+pronta[\W_]+ha[\W_]+mais[\W_]+de', end_marker: 'intitular[\W_]+Trabalho[\W_]+bom[\W_]+senso[\W_]+e[\W_]+virtude[^\w\s]*'}
       - {id: 10030822, title: "O Cabeleira", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Cabeleira", start_marker: 'A[\W_]+casa[\W_]+onde[\W_]+moro[\W_]+está[\W_]+situada', end_marker: 'vir[\W_]+a[\W_]+ser[\W_]+independentes[\W_]+e[\W_]+felizes[^\w\s]*'}
       - {id: 10016214, title: "O Matuto", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Matuto", start_marker: 'Eis[\W_]+o[\W_]+Matuto[\W_]+promettido[\W_]+ha[\W_]+perto', end_marker: 'maio[\W_]+aljofrada[\W_]+pelo[\W_]+orvalho[\W_]+da[\W_]+madrugada[^\w\s]*'}
+      # acrescentada a 30-11-2026 (desenvolvimento)
+      - {id: 10016246, title: "O Sacrifício", kind: novel, published: null, edition: null, edition_year: null, wikisource: "O Sacrifício", start_marker: 'Todas[\W_]+as[\W_]+vezes[\W_]+que[\W_]+passo[\W_]+pela[\W_]+estrada', end_marker: 'que[\W_]+há[\W_]+na[\W_]+terra[\W_]+o[\W_]+esquecimento[^\w\s]*'}
 
   - name: Coelho Neto
     key: coelho

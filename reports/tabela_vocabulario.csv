@@ -1,21 +1,21 @@
 passo,versao,formas,tokens,var_formas_pct,tokens_pct
-Separar por espaços,text,379223,5787174,183.6,96.9
-Palavras com maiúsculas,text,152680,5975042,14.2,100.0
-Minúsculas (referência),text,133698,5975042,0.0,100.0
-Contrações juntas (d'elle),text,135306,5941940,1.2,99.4
-Sem acentos,text,123873,5975042,-7.3,100.0
-Sem stopwords,text,133504,3300561,-0.1,55.2
-Stemming (RSLP),text,45402,5975042,-66.0,100.0
-Sem stopwords + stemming,text,45364,3300561,-66.1,55.2
-Nomes próprios trocados por ZZZ,text,129987,5975042,-2.8,100.0
-Sem nomes nem acentos (versão principal),text,120507,5975042,-9.9,100.0
-Separar por espaços,text_norm,367986,5794727,187.3,97.3
-Palavras com maiúsculas,text_norm,146769,5953743,14.6,100.0
-Minúsculas (referência),text_norm,128105,5953743,0.0,100.0
-Contrações juntas (d'elle),text_norm,128384,5949493,0.2,99.9
-Sem acentos,text_norm,117575,5953743,-8.2,100.0
-Sem stopwords,text_norm,127911,3254069,-0.2,54.7
-Stemming (RSLP),text_norm,42719,5953743,-66.7,100.0
-Sem stopwords + stemming,text_norm,42682,3254069,-66.7,54.7
-Nomes próprios trocados por ZZZ,text_norm,124486,5953743,-2.8,100.0
-Sem nomes nem acentos (versão principal),text_norm,114330,5953743,-10.8,100.0
+Separar por espaços,text,387384,5874936,187.9,96.7
+Palavras com maiúsculas,text,153699,6076448,14.2,100.0
+Minúsculas (referência),text,134549,6076448,0.0,100.0
+Contrações juntas (d'elle),text,136160,6043333,1.2,99.5
+Sem acentos,text,124596,6076448,-7.4,100.0
+Sem stopwords,text,134355,3355235,-0.1,55.2
+Stemming (RSLP),text,45657,6076448,-66.1,100.0
+Sem stopwords + stemming,text,45619,3355235,-66.1,55.2
+Nomes próprios trocados por ZZZ,text,130805,6076448,-2.8,100.0
+Sem nomes nem acentos (versão principal),text,121201,6076448,-9.9,100.0
+Separar por espaços,text_norm,376000,5882498,191.7,97.1
+Palavras com maiúsculas,text_norm,147720,6055149,14.6,100.0
+Minúsculas (referência),text_norm,128893,6055149,0.0,100.0
+Contrações juntas (d'elle),text_norm,129174,6050895,0.2,99.9
+Sem acentos,text_norm,118237,6055149,-8.3,100.0
+Sem stopwords,text_norm,128699,3308731,-0.2,54.6
+Stemming (RSLP),text_norm,42963,6055149,-66.7,100.0
+Sem stopwords + stemming,text_norm,42926,3308731,-66.7,54.6
+Nomes próprios trocados por ZZZ,text_norm,125247,6055149,-2.8,100.0
+Sem nomes nem acentos (versão principal),text_norm,114969,6055149,-10.8,100.0

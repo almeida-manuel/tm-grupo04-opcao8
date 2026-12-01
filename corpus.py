@@ -252,6 +252,9 @@ TYPO_RULES = [
     (re.compile(r"[ \t]*\.(?:[ \t]\.)+"), "..."),  # reticências espaçadas: «ela . . .» -> «ela...»
     (re.compile(r"[ \t]+(?=[;:!?])"), ""),      # espaço antes de ; : ! ?
     (re.compile(r"--[ \t]+"), "--"),            # travessão de diálogo: «-- Que» -> «--Que» (como no Gutenberg)
+    # 30-11-2026: o Wikisource escreve muitos travessões com um só hífen ou com espaços; o Gutenberg cola-os às palavras
+    (re.compile(r"^[ \t]*-(?!-)[ \t]*(?=\S)"), "--"),  # fala começada por um só hífen: «- Temos» -> «--Temos»
+    (re.compile(r"(?<=\S)[ \t]+(?:-[ \t]+|--)(?=\S)"), "--"),  # «homem - disse», «ourives --observou» -> «homem--disse»
     (re.compile(r"\s{2,}"), " "),               # espaços que sobrem
 ]
 # Marcas que não podem sobrar. Os espaços de pontuação («-- x», «. . .», « ;») não entram: no excerto, os parágrafos

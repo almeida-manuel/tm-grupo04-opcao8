@@ -1,30 +1,30 @@
 Caracterização do corpus (gerado por caracterizacao.py)
 
 1) Documentos e rótulos (distribuicao.csv, figuras/distribuicao.png)
-Excertos: 16922 (desenvolvimento 13720, teste 3202) em 121 obras (102 + 19)
+Excertos: 17124 (desenvolvimento 13928, teste 3196) em 123 obras (104 + 19)
 Palavras por excerto: mínimo 203, mediana 417, máximo 614 (alvo 400)
-Desequilíbrio no desenvolvimento: Camilo Castelo Branco 2127 excertos (15.5%), Pinheiro Chagas 144 (1.0%); razão 14.8
-Responder sempre 'Camilo Castelo Branco' acerta 15.5% dos excertos de desenvolvimento, mas tem F1-macro 1.4%
+Desequilíbrio no desenvolvimento: Camilo Castelo Branco 2124 excertos (15.2%), Pinheiro Chagas 144 (1.0%); razão 14.8
+Responder sempre 'Camilo Castelo Branco' acerta 15.2% dos excertos de desenvolvimento, mas tem F1-macro 1.4%
 
 2) Lei de Zipf, só desenvolvimento (figuras/zipf.png; declive log-log nas 5000 formas mais frequentes)
               tokens  vocabulário  declive
-text         5975042       133698    -1.02
-text_norm    5953743       128105    -1.02
-Declive por autor (text): Eça de Queirós -1.00; Camilo Castelo Branco -1.07; Júlio Dinis -1.11; Alexandre Herculano -0.97; Fialho de Almeida -0.94; Machado de Assis -1.09; José de Alencar -1.02; Alberto Pimentel -1.03; Pinheiro Chagas -1.02; Ana de Castro Osório -1.05; Teixeira de Queirós -0.97; Júlia Lopes de Almeida -1.04; Aluísio Azevedo -1.07; Joaquim Manuel de Macedo -1.11; Bernardo Guimarães -1.02; Lima Barreto -1.02; Franklin Távora -1.04; Coelho Neto -1.00; Adolfo Caminha -1.00
+text         6076448       134549    -1.02
+text_norm    6055149       128893    -1.02
+Declive por autor (text): Eça de Queirós -1.00; Camilo Castelo Branco -1.07; Júlio Dinis -1.11; Alexandre Herculano -0.98; Fialho de Almeida -0.94; Machado de Assis -1.09; José de Alencar -1.02; Alberto Pimentel -1.03; Pinheiro Chagas -1.02; Ana de Castro Osório -1.05; Teixeira de Queirós -0.97; Júlia Lopes de Almeida -1.04; Aluísio Azevedo -1.07; Joaquim Manuel de Macedo -1.11; Bernardo Guimarães -1.02; Lima Barreto -1.02; Franklin Távora -1.05; Coelho Neto -1.00; Adolfo Caminha -1.00
 
 3) Cabeça e cauda (text, desenvolvimento)
 20 formas mais frequentes: a, de, o, que, e, se, não, do, da, um, com, os, em, para, uma, as, lhe, é, por, me
 As 10 mais frequentes ocupam 24.0% dos tokens; as 100 mais frequentes (0.1% do vocabulário) ocupam 47.6%
-Frequência 1 (hapax): 51879 formas, 38.8% do vocabulário e 0.9% dos tokens
-Frequência <= 2: 70164 formas, 52.5% do vocabulário
+Frequência 1 (hapax): 52103 formas, 38.7% do vocabulário e 0.9% dos tokens
+Frequência <= 2: 70517 formas, 52.4% do vocabulário
 
 4) Obras, período e ortografia (tabela_obras.csv, tabela_obras.tex)
-1.ª publicação: de 1844 a 1921 (84 obras por preencher no corpus.yaml); edições transcritas: de 1845 a 1924 (37 sem ano no ebook)
+1.ª publicação: de 1844 a 1921 (85 obras por preencher no corpus.yaml); edições transcritas: de 1845 a 1924 (38 sem ano no ebook)
 Edições posteriores à reforma ortográfica de 1911: Contos (1913), O Olho de Vidro (1918), A Morgadinha dos Cannaviaes (1920), Aves Migradoras (1922), A Mão e a Luva (1919), Yayá Garcia (1919), A Mortalha de Alzira (1924), Triste Fim de Polycarpo Quaresma (1915), Vida e Morte de M. J. Gonzaga de Sá (1919), A Capital Federal (1915), Turbilhão (1919)
 Formas antigas por mil palavras, por obra: de 0.0 a 69.1 em text; de 0.0 a 4.2 em text_norm
-Obras por tipo: Eça de Queirós (romance 7, contos 2); Camilo Castelo Branco (romance 20, contos 1); Júlio Dinis (romance 4); Alexandre Herculano (contos 2, romance 1); Fialho de Almeida (contos 3); Machado de Assis (romance 9, contos 2); José de Alencar (romance 16); Alberto Pimentel (romance 4, contos 2); Pinheiro Chagas (romance 2, contos 1); Ana de Castro Osório (contos 2, romance 1); Teixeira de Queirós (contos 3); Júlia Lopes de Almeida (romance 3); Aluísio Azevedo (romance 11); Joaquim Manuel de Macedo (romance 5, contos 1); Bernardo Guimarães (romance 4); Lima Barreto (romance 5); Franklin Távora (romance 3); Coelho Neto (romance 3, contos 1); Adolfo Caminha (romance 3)
+Obras por tipo: Eça de Queirós (romance 7, contos 2); Camilo Castelo Branco (romance 20, contos 1); Júlio Dinis (romance 4); Alexandre Herculano (romance 2, contos 2); Fialho de Almeida (contos 3); Machado de Assis (romance 9, contos 2); José de Alencar (romance 16); Alberto Pimentel (romance 4, contos 2); Pinheiro Chagas (romance 2, contos 1); Ana de Castro Osório (contos 2, romance 1); Teixeira de Queirós (contos 3); Júlia Lopes de Almeida (romance 3); Aluísio Azevedo (romance 11); Joaquim Manuel de Macedo (romance 5, contos 1); Bernardo Guimarães (romance 4); Lima Barreto (romance 5); Franklin Távora (romance 4); Coelho Neto (romance 3, contos 1); Adolfo Caminha (romance 3)
 
 5) Autores (tabela_autores.csv, tabela_autores.tex)
-19 autores: BR 10, PT 9. Fontes: 74 obras do Gutenberg e 47 do Wikisource.
-Só do Gutenberg (7): Eça de Queirós, Alexandre Herculano, Fialho de Almeida, Alberto Pimentel, Pinheiro Chagas, Ana de Castro Osório, Teixeira de Queirós. Só do Wikisource (3): Joaquim Manuel de Macedo, Franklin Távora, Adolfo Caminha.
-Obras de desenvolvimento por autor: de 2 a 20 (8 autores com 2).
+19 autores: BR 10, PT 9. Fontes: 74 obras do Gutenberg e 49 do Wikisource.
+Só do Gutenberg (6): Eça de Queirós, Fialho de Almeida, Alberto Pimentel, Pinheiro Chagas, Ana de Castro Osório, Teixeira de Queirós. Só do Wikisource (3): Joaquim Manuel de Macedo, Franklin Távora, Adolfo Caminha.
+Obras de desenvolvimento por autor: de 2 a 20 (6 autores com 2).

@@ -184,8 +184,13 @@ def test_wikisource_sem_cabecalho_do_gutenberg():
 
 def test_tipografia_uniformiza_as_convencoes_das_duas_fontes():
     ws = "-- Que pra\u00adzer ! disse ela . . . Despediram–se – Adeus …"
-    gut = "--Que prazer! disse ela... Despediram-se --Adeus ..."
+    gut = "--Que prazer! disse ela... Despediram-se--Adeus ..."
     assert c.normalize_typography(ws) == c.normalize_typography(gut) == gut
+    # travessões do Wikisource com um só hífen ou com espaços passam à forma do Gutenberg (colados às palavras)
+    ws2 = "- Temos o homem - disse o reitor; - e tu? -- Vamos -- dizia ela --Adeus. Um homem bem-disposto."
+    gut2 = "--Temos o homem--disse o reitor;--e tu?--Vamos--dizia ela--Adeus. Um homem bem-disposto."
+    assert c.normalize_typography(ws2) == c.normalize_typography(gut2) == gut2
+    assert c.normalize_typography("Calou-se --") == "Calou-se --"  # fala interrompida no fim do parágrafo fica
     assert c.normalize_typography("S. exc.^a e as snr.^{as} e S. S.ᵃ e o N.ᵒ 1") == "S. exc.a e as snr.as e S. S.a e o N.o 1"
     assert c.normalize_typography("a Mᵐᵉ e as D.ᵃˢ") == "a Mme e as D.as"
     assert c.normalize_typography("a <<criada>> <span id=\"chapI\">e o {{d|Livro}} =nome= hom[~e]") == \

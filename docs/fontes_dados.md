@@ -281,3 +281,58 @@ Teste da fonte depois da regra (mesmo método da secção anterior): 9 autores, 
 0,952 (era 0,957); dentro do Alencar, 0,745 e 0,679 (era 0,685). O que ainda separa as obras do Alencar parece
 ser sobretudo o assunto (as do Gutenberg são indianistas: Iracema, Ubirajara) e os nomes, que este teste não tira.
 
+
+## Duas obras acrescentadas e travessões uniformizados (30-11-2026, à noite)
+
+Pedido do grupo: mais obras para os autores com só 2 obras de desenvolvimento (oito, depois do alargamento de
+29-11). Procura no catálogo do Gutenberg e na API do Wikisource (pesquisa por autor e listas de romances):
+
+- **Gutenberg**: já estavam no corpus todas as obras de ficção destes oito autores.
+- **Wikisource**: só duas obras cumprem os critérios e ainda não estavam no corpus:
+  - *O Bobo*, de Alexandre Herculano (página `O Bobo`, id 10034145; edição de referência: 8.ª ed., Lisboa,
+    Aillaud, Alves, Bastos & C.a, 1910). Saiu no semanário *O Panorama* em 1843 e em livro em 1878, depois da
+    morte do autor (dito na própria página e na advertência dos editores): `published: 1878`, **por confirmar pelo
+    grupo**. Ficam de fora a advertência dos editores e o apêndice (fragmento inacabado);
+  - *O Sacrifício*, de Franklin Távora (página `O Sacrifício`, id 10016246; a página não indica a edição). Já
+    estava na lista de romances brasileiros consultada a 29-11, mas ficou de fora por esquecimento.
+- Ficaram de fora: *Os Índios do Jaguaribe* (Távora; no Wikisource só há 930 palavras), *A Intrusa*, *A Falência*
+  e *Ambições* (já no corpus, vindas do Gutenberg), *Histórias maravilhosas da tradição popular portuguesa* (Ana
+  de Castro Osório; contos tradicionais recolhidos, não obra própria) e *Livro das Donas e Donzelas* (Júlia Lopes
+  de Almeida; não é ficção). Para o Fialho, o Pinheiro Chagas, o Teixeira de Queirós e o Adolfo Caminha não há
+  mais nada.
+
+As duas obras ficam no **desenvolvimento**, como as 3 do Camilo a 28-11: as obras de teste foram sorteadas antes e
+não mudam. O Herculano e o Távora passam de 2 para 3 obras de desenvolvimento; ficam seis autores com 2. O
+Herculano passa a ter obras das duas fontes.
+
+**Travessões.** Ao ver as obras novas, apareceu uma pista da fonte que a limpeza de 29-11 não apanhou: a meio do
+parágrafo, o Gutenberg escreve o travessão colado às palavras («fazer mal--disse Jorge»), e o Wikisource escreve-o
+com um só hífen ou entre espaços («Fialho, - aconselhou», «ourives --observou»), e começa muitas falas com um só
+hífen («- Temos o homem»). Por parágrafo, em todas as obras:
+
+| Forma | Gutenberg | Wikisource |
+|---|---:|---:|
+| fala começada por um só hífen | 29 | 691 |
+| `x - y` | 1 | 3 083 |
+| `x --y` | 53 | 5 883 |
+| `x--y` | 26 053 | 601 |
+
+Três regras novas no `normalize_typography` passam tudo à forma do Gutenberg (em `text` e `text_norm`), com teste.
+Nos excertos de desenvolvimento (`text`, por mil palavras), antes → depois:
+
+| Forma | Gutenberg | Wikisource |
+|---|---|---|
+| `x - y` | 0,00 → 0,00 | 1,30 → 0,00 |
+| `x --y` | 0,01 → 0,01 | 0,90 → 0,05 |
+| `x--y` | 2,96 → 2,96 | 0,13 → 1,63 |
+| pontuação seguida de `--y` | 3,23 → 3,24 | 0,03 → 1,59 |
+
+O que resta de diferença é quantas vezes cada obra interrompe a fala com o narrador, que é do autor e da edição.
+Como «homem - disse» eram três palavras e «homem--disse» é uma, os cortes dos excertos mudaram em 15 obras (quase
+todas do Wikisource): cerca de 3 600 excertos têm texto diferente e 32 números de excerto deixaram de existir.
+Os vetores do BERT desses excertos foram calculados de novo.
+
+Corpus depois destas mudanças: 123 obras (74 do Gutenberg, 49 do Wikisource), 17 124 excertos, cerca de 7,2
+milhões de palavras; desenvolvimento com 104 obras (13 928 excertos) e teste com 19 (3 196). `report` todo OK; 45
+testes OK. O «à» no `text_norm` do desenvolvimento: 0,1 por mil no Gutenberg e 4,1 no Wikisource (o «á» isolado,
+4,6 e 0,7).
