@@ -1,39 +1,39 @@
 autor,conjunto,obras,excertos,pct_excertos,palavras,mediana_palavras_excerto
-Eça de Queirós,desenvolvimento,8,1527,11.1,643205,416.0
-Camilo Castelo Branco,desenvolvimento,20,2127,15.5,899470,418.0
-Júlio Dinis,desenvolvimento,3,904,6.6,379679,413.0
-Alexandre Herculano,desenvolvimento,2,261,1.9,109903,421.0
+Eça de Queirós,desenvolvimento,8,1527,11.0,643203,416.0
+Camilo Castelo Branco,desenvolvimento,20,2124,15.2,898745,418.0
+Júlio Dinis,desenvolvimento,3,898,6.4,377349,413.0
+Alexandre Herculano,desenvolvimento,3,387,2.8,163402,420.0
 Fialho de Almeida,desenvolvimento,2,279,2.0,117966,419.0
-Machado de Assis,desenvolvimento,10,1265,9.2,539563,424.0
-José de Alencar,desenvolvimento,15,1979,14.4,832472,417.0
-Alberto Pimentel,desenvolvimento,5,463,3.4,194669,414.0
+Machado de Assis,desenvolvimento,10,1265,9.1,539507,424.0
+José de Alencar,desenvolvimento,15,1979,14.2,832170,417.0
+Alberto Pimentel,desenvolvimento,5,462,3.3,194645,415.0
 Pinheiro Chagas,desenvolvimento,2,144,1.0,60898,419.0
 Ana de Castro Osório,desenvolvimento,2,222,1.6,93456,418.0
-Teixeira de Queirós,desenvolvimento,2,177,1.3,73945,415.0
-Júlia Lopes de Almeida,desenvolvimento,2,212,1.5,89073,412.0
-Aluísio Azevedo,desenvolvimento,10,1683,12.3,707464,415.0
-Joaquim Manuel de Macedo,desenvolvimento,5,901,6.6,377425,414.0
-Bernardo Guimarães,desenvolvimento,3,321,2.3,136197,419.0
-Lima Barreto,desenvolvimento,4,486,3.5,205511,417.0
-Franklin Távora,desenvolvimento,2,302,2.2,128412,420.0
-Coelho Neto,desenvolvimento,3,291,2.1,122977,417.0
-Adolfo Caminha,desenvolvimento,2,176,1.3,74889,420.5
+Teixeira de Queirós,desenvolvimento,2,177,1.3,73943,415.0
+Júlia Lopes de Almeida,desenvolvimento,2,211,1.5,88371,413.0
+Aluísio Azevedo,desenvolvimento,10,1677,12.0,704791,415.0
+Joaquim Manuel de Macedo,desenvolvimento,5,900,6.5,377022,415.0
+Bernardo Guimarães,desenvolvimento,3,320,2.3,135741,419.5
+Lima Barreto,desenvolvimento,4,484,3.5,204517,416.0
+Franklin Távora,desenvolvimento,3,410,2.9,173487,418.0
+Coelho Neto,desenvolvimento,3,287,2.1,121886,418.0
+Adolfo Caminha,desenvolvimento,2,175,1.3,73837,417.0
 Eça de Queirós,teste,1,500,15.6,211751,419.0
 Camilo Castelo Branco,teste,1,115,3.6,48959,423.0
-Júlio Dinis,teste,1,282,8.8,118364,415.0
-Alexandre Herculano,teste,1,129,4.0,54286,421.0
-Fialho de Almeida,teste,1,181,5.7,75860,417.0
-Machado de Assis,teste,1,152,4.7,64963,424.5
+Júlio Dinis,teste,1,282,8.8,118359,415.0
+Alexandre Herculano,teste,1,129,4.0,54280,421.0
+Fialho de Almeida,teste,1,181,5.7,75859,417.0
+Machado de Assis,teste,1,152,4.8,64963,424.5
 José de Alencar,teste,1,34,1.1,14070,410.0
 Alberto Pimentel,teste,1,164,5.1,69155,414.5
-Pinheiro Chagas,teste,1,116,3.6,48594,414.0
+Pinheiro Chagas,teste,1,116,3.6,48593,414.0
 Ana de Castro Osório,teste,1,111,3.5,47269,421.0
-Teixeira de Queirós,teste,1,93,2.9,39017,414.0
+Teixeira de Queirós,teste,1,93,2.9,39016,414.0
 Júlia Lopes de Almeida,teste,1,173,5.4,72354,413.0
-Aluísio Azevedo,teste,1,250,7.8,104562,415.0
-Joaquim Manuel de Macedo,teste,1,226,7.1,95343,417.0
-Bernardo Guimarães,teste,1,101,3.2,42814,417.0
-Lima Barreto,teste,1,198,6.2,83189,416.0
-Franklin Távora,teste,1,142,4.4,60513,423.0
+Aluísio Azevedo,teste,1,250,7.8,104454,414.0
+Joaquim Manuel de Macedo,teste,1,224,7.0,94886,417.5
+Bernardo Guimarães,teste,1,101,3.2,42766,416.0
+Lima Barreto,teste,1,195,6.1,82589,418.0
+Franklin Távora,teste,1,141,4.4,60027,424.0
 Coelho Neto,teste,1,94,2.9,39609,418.5
-Adolfo Caminha,teste,1,141,4.4,59631,419.0
+Adolfo Caminha,teste,1,141,4.4,59358,416.0

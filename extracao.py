@@ -18,7 +18,8 @@ Unidade de avaliação: as palavras com maiúscula dos nomes, num conjunto por e
 «João» e «Ega»; um nome repetido no excerto conta uma vez. Assim anota-se numa folha de cálculo, sem marcar
 posições no texto, e os nomes compostos contam palavra a palavra.
 
-Usa só o desenvolvimento e o texto normalizado (text_norm), o mesmo de onde a classificação tira os nomes.
+Usa só o desenvolvimento e o texto normalizado (text_norm), o mesmo de onde a classificação tira os nomes. Na
+avaliação, os sistemas correm sobre o texto guardado no ficheiro de anotação, o mesmo que os anotadores leram.
 """
 from __future__ import annotations
 
@@ -142,7 +143,8 @@ def avaliar() -> int:
     if feita.empty:
         sys.exit("Ainda não há excertos anotados (escrever os nomes, ou «-» quando não há nenhum).")
     dev = cl.desenvolvimento(cl.carregar())
-    textos = dev.set_index("excerpt_id").loc[feita.excerto, "text_norm"]
+    # o texto que os anotadores leram (o do ficheiro), mesmo que o corpus mude depois (ex.: travessões, 30-11)
+    textos = feita.set_index("excerto")["texto"]
     ouro_p, ouro_l = [palavras(x) for x in feita.pessoas], [palavras(x) for x in feita.locais]
     ouro_n = [a | b for a, b in zip(ouro_p, ouro_l)]
     regra = regra_do_corpus(textos, cl.lista_nomes(dev.text_norm))  # a lista de nomes da classificação

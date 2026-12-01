@@ -176,6 +176,16 @@ Obras acrescentadas a 29-11-2026 (marcadores propostos pelo assistente; ver a re
 | Adolfo Caminha | Bom Crioulo | Wikisource | desenvolvimento | Validado pelo assistente a 30-11 |
 | Adolfo Caminha | Tentação | Wikisource | desenvolvimento | Validado pelo assistente a 30-11 |
 
+## Obras acrescentadas a 30-11-2026
+
+Validadas pelo assistente: leitura do início e do fim no Wikisource e no `reports/primeiros_ultimos.txt`, e procura
+a meio de notas, avisos, títulos e texto de outras pessoas (nada encontrado).
+
+| Autor | Obra | Fonte | Conjunto | Estado |
+|---|---|---|---|---|
+| Alexandre Herculano | O Bobo | Wikisource | desenvolvimento | Validado pelo assistente a 30-11. Sem a advertência assinada «Os Editores» (início) e sem o apêndice: um fragmento inacabado que os editores puseram no fim do volume e que acaba em «(...)». Termina na última frase do capítulo XV |
+| Franklin Távora | O Sacrifício | Wikisource | desenvolvimento | Validado pelo assistente a 30-11. Do primeiro parágrafo à citação final do *Eurico* («...há na terra o esquecimento!»), que faz parte do texto |
+
 ## Outras verificações (2026-11-03)
 
 - Tipografia da transcrição uniformizada em todas as obras: itálicos, negritos, ligaduras, travessões, apóstrofos

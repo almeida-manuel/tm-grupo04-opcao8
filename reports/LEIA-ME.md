@@ -1,7 +1,7 @@
 # Relatórios
 
 Tudo o que está aqui é gerado pelos scripts: não editar à mão (as tabelas `.tex` entram diretamente no artigo).
-Estado a 30-11-2026: corpus de 121 obras, 19 autores, 16 922 excertos.
+Estado a 30-11-2026 (noite): corpus de 123 obras, 19 autores, 17 124 excertos.
 
 | Ficheiro | O que é | Gerado por | Estado |
 |---|---|---|---|
