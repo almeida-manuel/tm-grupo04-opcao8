@@ -1,0 +1,146 @@
+% RASCUNHO escrito com o Claude Code a 01-12-2026, a rever pelo grupo (sobretudo pelo David, que fez a
+% classificação). Descreve o que o classificacao.py faz depois do commit do David de 30-11 (StratifiedGroupKFold,
+% versão principal sem acentos, medidas por país e por fonte). Se o código mudar, o texto tem de mudar também.
+% Não tem resultados: os números das experiências ficam para a Secção de Resultados.
+% «A COMPLETAR» marca o que só se sabe no fim (computador do passo 5, versões, comando único).
+
+\section{Configuração experimental}\label{sec:configuracao}
+
+\subsection{Divisão e validação cruzada}
+
+Todas as escolhas (representação, classificador, hiperparâmetros e versão do texto) foram feitas só com as 104
+obras de desenvolvimento. As 19 obras de teste (Secção~\ref{sec:dados}) foram usadas uma única vez, no fim, com
+os modelos já fixados.
+
+Dentro do desenvolvimento, a validação cruzada também é feita por obra. O \texttt{StratifiedGroupKFold} do
+scikit-learn reparte as obras por cinco voltas, de modo que cada obra fique inteira de um só lado e que a
+proporção de excertos de cada autor seja parecida em todas as voltas. Cada volta deixa de fora 20 ou 21 obras
+(entre 2\,752 e 2\,855 excertos), treina com as restantes e prevê os excertos das obras deixadas de fora. Juntando
+as cinco voltas, cada excerto de desenvolvimento recebe a previsão de um modelo que nunca viu a sua obra. Seis
+autores têm só duas obras de desenvolvimento, por isso verificou-se que nenhuma volta deixa de fora todas as obras
+de um autor: em todas as voltas, os 19 autores estão no treino. Na primeira versão do corpus, com 15 obras de
+desenvolvimento, cada volta deixava de fora uma só obra; com 104 obras, isso daria 104 treinos por cada
+combinação de hiperparâmetros, e as cinco voltas tornaram a pesquisa possível em tempo útil.
+
+Tudo o que se aprende com os dados aprende-se só com as obras de treino de cada volta: o vocabulário e os pesos
+IDF do TF-IDF, a escala dos vetores do BERTimbau e o próprio classificador. A exceção é a lista de nomes próprios
+trocados por \texttt{ZZZ} (Secção~\ref{sec:preprocessamento}), calculada de uma vez sobre todos os textos do
+conjunto. A regra não usa os autores, só a forma como cada palavra aparece escrita. No teste, a lista é calculada
+sobre os textos de teste, porque as personagens das obras novas não aparecem no desenvolvimento.
+
+\subsection{Baseline e modelos}
+
+A baseline prevê sempre o autor com mais excertos no treino (\texttt{DummyClassifier}, estratégia
+\emph{most\_frequent}); no desenvolvimento, é o Camilo Castelo Branco. Compara-se com três classificadores
+lineares: regressão logística, SVM linear e Naive Bayes multinomial. Para nenhum deles favorecer os autores com
+mais excertos, a regressão logística e o SVM pesam os excertos de cada autor de forma inversamente proporcional
+ao seu número, e o Naive Bayes dá a mesma probabilidade inicial a todos os autores. Cada classificador é
+combinado com cada uma das cinco representações da Tabela~\ref{tab:hiperparametros}, descritas na
+Secção~\ref{sec:metodologia}. O Naive Bayes multinomial não se aplica aos vetores do BERTimbau, porque só aceita
+valores não negativos.
+
+\begin{table}[t]
+\centering
+\caption{Representações e classificadores. Os parâmetros fixos são os mesmos em todas as experiências; o
+hiperparâmetro da última coluna é escolhido na validação cruzada por obra, pelo F1-macro.}\label{tab:hiperparametros}
+\small
+\begin{tabular}{@{}p{3.0cm}p{5.6cm}p{2.8cm}@{}}
+\toprule
+ & Parâmetros fixos & Grelha \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Representações}} \\
+TF-IDF de palavras & palavras de uma ou mais letras, em minúsculas & -- \\
+TF-IDF de palavras e bigramas & palavras e pares de palavras seguidas, presentes em pelo menos 2 excertos;
+frequência sublinear & -- \\
+TF-IDF de caracteres & n-gramas de 2 a 4 caracteres dentro de cada palavra, com os espaços à volta, presentes em
+pelo menos 5 excertos; frequência sublinear & -- \\
+TF-IDF de palavras funcionais & só a lista de palavras funcionais do português do NLTK, sem acentos (200
+formas); frequência sublinear & -- \\
+BERTimbau & \texttt{bert-base-portuguese-cased}; média dos vetores dos tokens; excerto partido em pedaços de até
+200 palavras e média dos pedaços; cada dimensão padronizada & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Classificadores}} \\
+Regressão logística & pesos equilibrados por autor; até 5\,000 iterações & $C \in \{10^{-2}, \ldots, 10^{3}\}$ \\
+SVM linear & pesos equilibrados por autor; até 5\,000 iterações; semente fixa & $C \in \{10^{-2}, \ldots,
+10^{3}\}$ \\
+Naive Bayes multinomial & probabilidades iniciais iguais & $\alpha \in \{10^{-3}, \ldots, 1\}$ \\
+Ambos, com o BERTimbau & como acima & $C \in \{10^{-4}, \ldots, 10\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As grelhas usam potências de 10. A de $C$ vai de $10^{-2}$ a $10^{3}$ para que o valor escolhido não fique numa
+das pontas; numa versão anterior, com $10^{-1}$ a $10^{2}$, duas regressões logísticas ficavam na ponta. Com o
+BERTimbau, a grelha desce até $10^{-4}$: depois de padronizados, os vetores têm um comprimento próximo de 28
+($\sqrt{768}$), e não de 1 como os do TF-IDF, pelo que o $C$ adequado é muito menor. Com a grelha do TF-IDF, o SVM
+ficava na ponta inferior.
+
+O modelo é escolhido em três passos, todos pelo F1-macro na validação cruzada por obra, na versão principal do
+texto (normalizada, sem nomes e sem acentos): (1)~para cada representação e classificador, o valor da grelha;
+(2)~para cada representação, o melhor classificador; os das representações de palavras e bigramas, de
+caracteres, de palavras funcionais e do BERTimbau passam a finalistas; (3)~o modelo principal é o finalista com o
+F1-macro mais alto.
+% CONFIRMAR (David): o TF-IDF só de palavras não entra nos FINALISTAS do classificacao.py. Explicar porquê aqui. No teste avaliam-se também, para comparação, o melhor modelo com o BERTimbau e o
+melhor só com palavras funcionais. Ao todo, comparam-se 76 combinações de representação, classificador e valor do
+hiperparâmetro. Como os hiperparâmetros são escolhidos na mesma validação cruzada que mede o desempenho no
+desenvolvimento, os valores dos modelos escolhidos são um pouco otimistas; uma validação cruzada aninhada
+multiplicaria o custo por cinco. A estimativa sem este enviesamento é a do teste.
+
+Para mostrar por que razão a divisão é feita por obra, o primeiro passo da classificação repete a abordagem das
+aulas (TF-IDF de palavras e regressão logística, no texto original) com duas divisões: por obra, como acima, e
+aleatória, com 25\,\% dos excertos para teste.
+
+\subsection{Ablação}
+
+Os finalistas são avaliados de novo, com os mesmos hiperparâmetros e a mesma validação cruzada, em cinco versões
+do texto: original; normalizada; original sem nomes; normalizada sem nomes; e normalizada sem nomes nem acentos (a
+principal). A diferença entre a original e a normalizada mede o peso da ortografia da edição; com e sem nomes, o
+das personagens e dos lugares; com e sem acentos, o das marcas da edição que a normalização não apaga. O modelo de
+palavras funcionais fica de fora, porque a lista está na grafia atual e sem acentos e só se aplica à versão
+principal. Os hiperparâmetros foram escolhidos na versão principal, o que pode favorecê-la ligeiramente.
+
+\subsection{Métricas e incerteza}
+
+A métrica principal é o F1-macro, que dá o mesmo peso aos 19 autores apesar do desequilíbrio
+(Secção~\ref{sec:dados}). Reportam-se também a exatidão, o F1 de cada autor e a matriz de confusão. Como a
+biblioteca do cenário quer atribuir obras, e não excertos soltos, cada obra é atribuída ao autor previsto na maioria
+dos seus excertos e conta-se quantas obras ficam certas. Duas medidas separam o autor de outros fatores:
+\begin{itemize}
+\item \textbf{país}: a proporção de excertos atribuídos a um autor do país certo (Portugal ou Brasil) e o F1-macro
+dentro de cada país;
+\item \textbf{fonte} (só no desenvolvimento, porque no teste cada autor tem uma única obra): para os autores com
+obras de desenvolvimento das duas fontes, a exatidão nas obras da fonte
+com mais excertos e nas da outra. Se o modelo reconhecesse a fonte e não o autor, a exatidão na fonte minoritária
+seria muito mais baixa. Esta medida foi fixada a 30-11-2026, antes de correr os modelos no corpus atual.
+\end{itemize}
+
+No desenvolvimento, o intervalo de confiança de 95\,\% do F1-macro obtém-se por \emph{bootstrap} sobre obras:
+em cada uma de 1\,000 repetições, sorteiam-se com reposição as obras de cada autor, calcula-se o F1-macro com todos
+os excertos das obras sorteadas, e o intervalo vai do percentil 2,5 ao 97,5. Reamostrar excertos daria intervalos
+demasiado estreitos, porque os excertos da mesma obra são parecidos entre si e o que varia de facto é que obras
+calharam no corpus. No teste há uma só obra por autor, pelo que não se podem reamostrar obras: o intervalo da
+exatidão, do F1-macro e do F1 de cada autor obtém-se reamostrando excertos (1\,000 repetições) e é, por isso,
+mais estreito do que a incerteza real.
+
+\subsection{Avaliação final}
+
+% CONFIRMAR depois do teste: a frase seguinte descreve o protocolo; só fica verdadeira se for cumprido.
+Os modelos a avaliar no teste e a regra que escolhe o principal foram fixados e aprovados pelo grupo antes de abrir
+o teste; o código recusa correr a avaliação final enquanto isso não acontece. Cada modelo é treinado com os 13\,928
+excertos de desenvolvimento e prevê uma única vez os 3\,196 excertos das 19 obras de teste, que nenhum modelo nem
+nenhuma decisão anterior usou.
+
+\subsection{Custo computacional e reprodutibilidade}
+
+Cada finalista é treinado com todos os excertos de desenvolvimento, medindo-se o tempo de treino, o tempo de
+previsão por 1\,000 excertos, o pico de memória durante o treino, o tamanho do modelo guardado e o número de
+atributos. O pico de memória mede-se num segundo treino, porque o instrumento que o mede torna o treino cerca de três
+vezes mais lento. No BERTimbau, o custo principal é calcular os vetores: mede-se numa amostra de 100 excertos, no
+mesmo computador, sem os vetores já guardados. Os vetores do corpus foram calculados numa GPU (Tesla T4, Google Colab), a cerca
+de 57\,s por 1\,000 excertos. Não se usaram serviços externos nem modelos de linguagem pagos, pelo que não há custo
+em tokens. % A COMPLETAR: processador e memória do computador onde corre o passo 5.
+
+As sementes estão fixadas no código: 20261031 para as voltas da validação cruzada, o SVM e o \emph{bootstrap}; os
+sorteios das obras de teste usaram as sementes 20261031, 20261128 e 20261129, registadas no ficheiro
+\texttt{corpus.yaml}. % A COMPLETAR: versão do Python e das bibliotecas (requirements.lock) e o comando único que
+% reproduz a tabela principal, com o endereço do repositório.

@@ -43,7 +43,7 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 | Correr a classificação (passos 2 a 7; o código já foi adaptado pelo David a 30-11, commit 2185035) e atualizar os `FINALISTAS` | David | o `excerpts.jsonl` e o `bertimbau.npz` de 30-11 à noite, do Drive (já calculados) |
 | Clustering no corpus (desenvolvimento) | Domingos | nada |
 | Aprovar os modelos do teste e correr o teste uma vez; 30 falhas | todos | a classificação |
-| Artigo: atualizar «Dados» (ainda descreve o corpus inicial), Introdução, Trabalho relacionado (8+ referências verificadas), Resultados, Discussão, Ética, anexos | por dividir | os resultados, para as partes de resultados |
+| Artigo: rever os rascunhos (Introdução, Dados, Pré-processamento e, desde 01-12, Configuração experimental em `artigo/seccoes/configuracao.tex`, com uma pergunta ao David); escrever Trabalho relacionado (8+ referências verificadas), Metodologia (representações, modelos, extração), Resultados, Discussão, Ética, Conclusões, resumo e anexos | por dividir | os resultados, para as partes de resultados |
 | `requirements.lock`, repositório acessível ao docente, comando único da tabela principal | Manuel | o fim |
 | Demonstração na apresentação (o script e o guia estão feitos): quem a faz e ensaio | por decidir | os `MODELOS_TESTE` fixados |
 
