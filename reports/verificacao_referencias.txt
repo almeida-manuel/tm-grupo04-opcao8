@@ -1,0 +1,31 @@
+Verificação de referências (artigo/verificar_referencias.py) em 2026-12-02
+Cada DOI foi pedida à API da Crossref e conferida com o que está no .bib
+13 entradas em referencias.bib; tex lidos: artigo.tex, configuracao.tex, dados.tex, discussao.tex, etica.tex, introducao.tex, preprocessamento.tex, trabalho_relacionado.tex
+
+  stamatatos09     10.1002/asi.21001 -> ano do .bib 2009, da Crossref 2008 (registrado online antes do impresso)
+  juola08          10.1561/1500000005 -> OK
+  koppel09         10.1002/asi.20961 -> ano do .bib 2009, da Crossref 2008 (registrado online antes do impresso)
+  koppel12         10.1080/0013838x.2012.668794 -> OK
+  vanhalteren19    10.1017/s1351324919000445 -> OK
+  eder16           10.32614/rj-2016-007 -> OK
+  shrestha17       10.18653/v1/e17-2106 -> OK
+  souza20          10.1007/978-3-030-61377-8_28 -> OK
+  bartolomei20     10.1007/978-3-030-61377-8_27 -> OK
+  franco24         10.1016/j.nlp.2024.100107 -> OK
+  ma25             10.1609/aaai.v39i23.34659 -> OK
+  rgpd2016         (sem DOI) -> sem DOI, URL respondeu 202; fonte oficial, conferir à mão
+  aiact2024        (sem DOI) -> sem DOI, URL respondeu 202; fonte oficial, conferir à mão
+
+DOI confirmadas na Crossref: 11 de 11
+Citações nos .tex: 27 ocorrências de 13 chaves
+Citações sem entrada no .bib: -
+Entradas do .bib nunca citadas: -
+Chaves repetidas no .bib: -
+DOI por confirmar (sem rede): -
+
+Problemas: 0
+  (nenhum)
+
+Avisos (não falham a verificação):
+  ? stamatatos09: ano do .bib 2009, da Crossref 2008 (registrado online antes do impresso)
+  ? koppel09: ano do .bib 2009, da Crossref 2008 (registrado online antes do impresso)

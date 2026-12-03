@@ -35,6 +35,36 @@ ficheiros são essa anotação: 100 excertos de desenvolvimento (5 de cada autor
 **Casos duvidosos**: um nome que é pessoa e lugar (*S. Francisco* como igreja) vai para `locais` se, no texto,
 for o lugar. Se não houver maneira de decidir, escolher e explicar em `notas`.
 
+## Estado da anotação (01-12-2026)
+
+| Ficheiro | Estado |
+|---|---|
+| `anotacao_1.csv` | por anotar |
+| `anotacao_2.csv` | por anotar |
+| `anotacao_3.csv` | por anotar |
+| `anotacao_4.csv` | **pré-anotado por assistente de IA** (Claude Code) com estas regras: 28 linhas com `pessoas`, `locais` e `notas` preenchidos, `-` quando não há nomes. Só essas três colunas foram tocadas; o `texto` ficou igual byte a byte. **Não vale como anotação manual enquanto o elemento responsável não a rever linha a linha.** |
+
+A pré-anotação conta como trabalho de IA e está declarada no artigo (Anexo B) e em
+`docs/registo_uso_ia.md`. Para que a avaliação sirva para dizer «anotação do grupo»:
+
+1. o elemento responsável lê os 28 excertos outra vez e corrige o que estiver mal (é ele que assina a
+   anotação, não o assistente);
+2. os três excertos com `dupla = sim` são anotados por outra pessoa, **sem ver esta pré-anotação**, senão
+   a concordância entre anotadores passa a medir duas cópias do mesmo assistente em vez de duas pessoas;
+3. os outros três ficheiros são anotados à mão, como pede este guia.
+
+Duas convenções que estas regras não decidem, aplicadas na pré-anotação e que o grupo tem de confirmar
+(cada caso está também explicado na coluna `notas` do ficheiro):
+
+* **títulos de nobreza**: um topónimo dentro de um título é a única forma de nomear a pessoa? então vai
+  para `pessoas` e nunca para `locais` («o abade de Priscos» → `Priscos`; «o duque de Bragança» →
+  `Bragança`). Se a pessoa já tem nome dito, o título fica de fora («Jacques de Armagnac, duque de
+  Nemours» → só `Jacques de Armagnac`).
+* **o que não é lugar**: direções cartográficas com maiúscula (*Sul*, *Norte*, *Oriente*) e edifícios ou
+  instituições com nome (a Torre, a Alcaçova, o recolhimento, a loja, o jornal). Exceção do caso
+  duvidoso acima: quando o texto fala do sítio como lugar, o nome vai para `locais` (a igreja de
+  `S. José`, o recolhimento de `S. Lazaro`).
+
 ## Como se avalia
 
 `python extracao.py avaliar` compara a anotação com dois programas: a regra que troca os nomes por `ZZZ` na

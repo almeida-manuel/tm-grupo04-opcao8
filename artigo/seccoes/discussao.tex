@@ -1,0 +1,84 @@
+% RASCUNHO escrito com o Claude Code a 01-12-2026, a rever pelo grupo.
+% IMPORTANTE: as categorias desta secção e a regra de escolha das falhas (em `falhas.py`) foram fixadas a
+% 01-12-2026, antes de o teste final ter sido corrido, quando `reports/previsoes_teste.csv` ainda não existia.
+% Assim a análise não pode ser ajustada ao que as falhas mostram. Tudo o que depende dos números está marcado
+% «A COMPLETAR (teste)». Os factos a preencher vêm de `python falhas.py` (reports/falhas_teste.txt).
+
+\section{Discussão}\label{sec:discussao}
+
+\subsection{Como as falhas foram escolhidas}
+
+O teste final é corrido uma única vez, com os modelos aprovados pelo grupo. Depois disso,
+\texttt{falhas.py} lê \texttt{reports/previsoes_teste.csv} e escolhe as 30 falhas analisadas com uma
+regra escrita antes do teste: ordenar os excertos do teste pelo seu \texttt{excerpt_id} e tomar as 30
+primeiras em que o modelo principal errou. É uma amostra sistemática, não uma escolha a olho nu: não
+pode ser escolhida por ser interessante, e repete-se igual em qualquer computador.
+% A COMPLETAR (teste): quantos excertos errados tinha o modelo principal, e em quantas obras, para se
+% poder dizer o que estas 30 representam.
+
+Cada falha é classificada nas categorias da Tabela~\ref{tab:falhas}. As categorias não são
+exclusivas: uma falha pode ter três. O objetivo não é arranjar desculpas, é saber o que mudar.
+
+\begin{table}[t]
+\centering
+\caption{Categorias de falha, fixadas a 01-12-2026 antes de abrir o teste. A ortografia antiga é medida
+no texto original da edição; os nomes e \texttt{ZZZ}, no texto principal (normalizado, com \texttt{ZZZ}
+e sem acentos); o resto compara o excerto com o autor previsto. Valores exatos em
+\texttt{falhas.py}.}\label{tab:falhas}
+\small
+\begin{tabular}{@{}p{3.3cm}p{5.4cm}p{4.0cm}@{}}
+\toprule
+Categoria & Como se mede no excerto & O que significaria ser frequente \\
+\midrule
+País & o autor previsto é do outro país (Portugal ou Brasil) & o modelo usa a variante do português,
+não o autor \\
+Fonte & o excerto vem de uma fonte (Gutenberg, Wikisource) diferente da fonte com mais obras do autor
+previsto & aprendeu a fonte, não o autor \\
+Tipo de obra & o género da obra (romance, contos) difere do género com mais obras do autor previsto &
+aprendeu o género que um autor costuma escrever, não o estilo \\
+Obra & 50 \% ou mais dos excertos dessa obra estão mal previstos & é a obra que falha, não o autor:
+perder uma obra não é perder o autor \\
+Comprimento & menos de 250 ou mais de 500 palavras & excertos fora da medida habitual deixam de ter
+estilo suficiente \\
+Ortografia antiga & formas arcaicas por mil palavras acima da mediana do teste & a normalização não
+chegou para uniformizar a edição \\
+Nomes e \texttt{ZZZ} & ocorrências de \texttt{ZZZ} por mil palavras acima da mediana do teste & ainda havia
+pistas de conteúdo, ou a obra é muito cheia de nomes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Duas comparações completam a tabela. A primeira é a sobreposição: quantas das 30 falhas do modelo
+principal são também falhas dos outros modelos levados ao teste (a lista \texttt{MODELOS\_TESTE}:
+representações diferentes do mesmo texto, na mesma máquina). Falhas comuns a representações tão
+diferentes são as duras, e são elas que dizem o que falta. A segunda é a
+linha de referência: as mesmas categorias medidas em 30 excertos \emph{certos}, escolhidos pela mesma
+regra, para saber se uma categoria é mesmo um fator de erro ou só uma característica do corpus.
+% A COMPLETAR (teste): as duas comparações.
+
+\subsection{O que as falhas mostram}
+
+% A COMPLETAR (teste): um parágrafo por categoria com número e exemplo (o exemplo vem do
+% reports/falhas_teste.txt, que traz os primeiros 240 caracteres de cada excerto).
+% Escrever só depois de correr `python falhas.py`, e não escolher os exemplos bonitos: usar os que a
+% regra determinística deu.
+
+\subsection{Três conclusões para a biblioteca}
+
+A organização pediu respostas acionáveis. % A COMPLETAR (teste): as três conclusões, cada uma com a
+% evidência que a sustenta (número da tabela de falhas, medida de custo ou medida por fonte/país) e com
+% o que a biblioteca teria de fazer. Se uma das três não se sustentar nos números, dizer que não se
+% sustenta.
+
+\subsection{Custo computacional}
+
+% A COMPLETAR (teste): tempo de treino e de previsão por 1 000 excertos, pico de memória e tamanho do
+% modelo guardado para cada finalista, do relatório do passo 5, e o custo de calcular os vetores do
+% BERTimbau (cerca de 57 s por 1 000 excertos na GPU usada). Terminar com uma frase sobre o que isto
+% quer dizer para a biblioteca: quantas obras por hora e o que se paga em cada opção.
+
+\subsection{O que fica por responder}
+
+% A COMPLETAR (teste): o autor de teste com pior resultado e porquê; se alguma obra de teste é um caso
+% perdido; e o que a biblioteca devia juntar ao corpus para a próxima versão (por exemplo, mais obras
+% de cada autor, ou autores de outra língua).

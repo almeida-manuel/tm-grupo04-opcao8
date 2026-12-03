@@ -8,7 +8,8 @@ __pycache__/
 
 # Notas de trabalho locais (não fazem parte da entrega)
 CLAUDE.md
-docs/registo_uso_ia.md
+# O registo de uso de IA NÃO é nota local: o anexo B do artigo aponta para ele,
+# por isso tem de viajar no repositório entregue.
 
 # LaTeX: ficheiros gerados ao compilar o artigo (o PDF da entrega compila-se a partir de artigo/)
 artigo/*.aux
