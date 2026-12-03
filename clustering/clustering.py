@@ -1,15 +1,21 @@
 from __future__ import annotations
 
-from typing import Any, ClassVar, Dict, Optional, Tuple
+from typing import Any, ClassVar, Dict, Optional, Sequence, Tuple
 
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
+from hdbscan.validity import validity_index
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from numpy.typing import NDArray
 from sklearn.base import ClusterMixin
 from sklearn.cluster import KMeans, DBSCAN, HDBSCAN
 from sklearn.decomposition import PCA
-from sklearn.metrics import silhouette_score, calinski_harabasz_score
+from sklearn.metrics import (
+    adjusted_rand_score,
+    calinski_harabasz_score,
+    normalized_mutual_info_score,
+    silhouette_score,
+)
 from sklearn.neighbors import NearestNeighbors
 
 FloatArray = NDArray[np.float64]
@@ -31,14 +37,26 @@ class ClusterComparison:
       usada nos gráficos.
     - coords (ndarray, opcional): coordenadas 2D usadas APENAS para os gráficos.
       Se for None, usa-se X quando tem 2 colunas; caso contrário, o PCA(2) de X.
+    - true_labels (sequence, opcional): rótulos reais usados apenas por evaluate()
+      para calcular ARI e NMI; nunca são usados para ajustar os modelos.
     '''
 
     NAMES: ClassVar[Tuple[str, ...]] = ('KMeans', 'DBSCAN', 'HDBSCAN')
 
     def __init__(self, X: FloatArray, metric: str = 'euclidean',
                  random_state: int = 79,
-                 coords: Optional[FloatArray] = None) -> None:
+                 coords: Optional[FloatArray] = None,
+                 true_labels: Optional[Sequence[Any]] = None) -> None:
         self.X: FloatArray = np.asarray(X)
+        self.true_labels: Optional[NDArray[Any]] = (
+            None if true_labels is None else np.asarray(true_labels)
+        )
+        if (self.true_labels is not None
+                and (self.true_labels.ndim != 1
+                     or len(self.true_labels) != len(self.X))):
+            raise ValueError(
+                f'true_labels must be a 1D sequence with {len(self.X)} labels.'
+            )
         self.metric: str = metric
         self.random_state: int = random_state
         self.coords: FloatArray = self._plot_coords(coords)
@@ -124,7 +142,8 @@ class ClusterComparison:
         DataFrame com uma linha por método, ordenado por silhueta (melhor primeiro).
 
         As métricas usam apenas os pontos que não são ruído (etiqueta != -1); a
-        percentagem de ruído é indicada à parte em 'Noise (%)'.
+        percentagem de ruído é indicada à parte em 'Noise (%)'. Se true_labels
+        foi fornecido, ARI e NMI também são calculados nesses pontos atribuídos.
         Silhueta e Calinski-Harabasz: quanto mais alto, melhor.
         '''
         if not self.labels:
@@ -135,11 +154,22 @@ class ClusterComparison:
             n_clusters = len(set(lab[mask]))
             row = {'Clusters': n_clusters,
                    'Noise (%)': int(round(100 * (1 - mask.mean()))),
-                   'Silhouette': np.nan, 'Calinski-Harabasz': np.nan}
+                   'Silhouette': np.nan, 'Calinski-Harabasz': np.nan,
+                   'DBCV': np.nan}
+            if self.true_labels is not None:
+                row['ARI'] = np.nan
+                row['NMI'] = np.nan
+                if mask.any():
+                    y_true = self.true_labels[mask]
+                    row['ARI'] = adjusted_rand_score(y_true, lab[mask])
+                    row['NMI'] = normalized_mutual_info_score(y_true, lab[mask])
             if n_clusters >= 2:
                 Xm, lm = self.X[mask], lab[mask]
                 row['Silhouette'] = silhouette_score(Xm, lm, metric=self.metric)
                 row['Calinski-Harabasz'] = calinski_harabasz_score(Xm, lm)
+                if name in ('DBSCAN', 'HDBSCAN'):
+                    row['DBCV'] = validity_index(
+                        Xm.astype(np.float64, copy=False), lm, metric=self.metric)
             rows[name] = row
         self.results = (pd.DataFrame(rows).T
                         .sort_values('Silhouette', ascending=False, na_position='last')
@@ -174,8 +204,7 @@ class ClusterComparison:
                        c='lightgrey', s=12, label='Noise')
             for i, g in enumerate(sorted(set(lab[~noise]))):
                 pts = self.coords[lab == g]
-                ax.scatter(pts[:, 0], pts[:, 1], color=cmap(i % n_col), s=12,
-                           label=f'Group {g}')
+                ax.scatter(pts[:, 0], pts[:, 1], color=cmap(i % n_col), s=12)
             if name == 'KMeans' and self.coords.shape[1] == 2 and self.X.shape[1] == 2:
                 c = self.models['KMeans'].cluster_centers_
                 ax.scatter(c[:, 0], c[:, 1], c='k', marker='x', s=60)
@@ -183,6 +212,5 @@ class ClusterComparison:
             ax.set_title(f'{name} | silhouette = {sil:.2f}' if not np.isnan(sil)
                          else f'{name} | silhouette = n/a', fontsize=10.5)
             ax.set_xticks([]); ax.set_yticks([])
-            ax.legend(fontsize=8, markerscale=1.5)
         fig.tight_layout()
         return fig, axes
