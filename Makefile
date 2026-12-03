@@ -1,4 +1,4 @@
-.PHONY: tudo corpus caracterizacao preprocessamento embeddings classificacao extracao test
+.PHONY: tudo corpus caracterizacao preprocessamento embeddings classificacao extracao verificar falhas demo test
 
 # o pipeline todo, por ordem (os vetores do BERT, se faltarem, calculam-se dentro da classificação)
 tudo: corpus caracterizacao preprocessamento classificacao
@@ -22,6 +22,20 @@ classificacao:
 # depois da anotação à mão em anotacao/
 extracao:
 	python extracao.py avaliar
+
+# referências: confirma cada DOI na Crossref e a coerência entre os \cite e o referencias.bib
+# (escreve reports/verificacao_referencias.txt; --offline faz só a estrutura, sem rede)
+verificar:
+	python artigo/verificar_referencias.py
+	python artigo/verificar_tex.py
+
+# as 30 falhas do teste final, nas categorias fixadas antes do teste (precisa do teste corrido)
+falhas:
+	python falhas.py
+
+# um documento novo: make demo DOC=texto.txt
+demo:
+	python demonstracao.py $(DOC)
 
 test:
 	pytest -q

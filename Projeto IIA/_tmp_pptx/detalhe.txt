@@ -1,0 +1,279 @@
+﻿
+########## SLIDE 4 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Pr├®-processamento e representa├º├Áes
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | M├ëTODO
+
+[TextBox 4] pos=1.91,3.43 13.46x11.94 cm
+    | ÔÇó  Preserva├º├úo do texto original e cria├º├úo de vers├Áes normalizadas.
+    | ÔÇó  Tokeniza├º├úo e lematiza├º├úo com spaCy pt_core_news_sm.
+    | ÔÇó  TF-IDF de palavras: unigramas e bigramas.
+    | ÔÇó  TF-IDF de caracteres: n-gramas de 3 a 5 caracteres.
+    | ÔÇó  TF-IDF de lemas: unigramas e bigramas.
+    | ÔÇó  Vocabul├írio ajustado apenas nos dados de treino de cada itera├º├úo.
+
+[Rounded Rectangle 5] pos=16.51,3.68 14.73x5.08 cm
+    | [ IMAGEM ]
+    | Fluxo de pr├®-processamento
+    | Texto PDF ÔåÆ texto extra├¡do ÔåÆ tokens/lemas ÔåÆ TF-IDF
+
+[Rounded Rectangle 6] pos=16.51,9.65 14.73x5.08 cm
+    | [ IMAGEM ]
+    | Exemplo ilustrativo
+    | Opcional: excerto original vs. texto processado
+
+[TextBox 7] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 8] pos=30.73,17.98 1.40x0.56 cm
+    | 4
+
+########## SLIDE 5 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Atribui├º├úo de autoria: avalia├º├úo
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | CLASSIFICA├ç├âO
+
+[TextBox 4] pos=1.91,3.43 14.48x1.27 cm
+    | Valida├º├úo Leave-One-Work-Out (LOWO)
+
+[TextBox 5] pos=1.91,4.95 14.22x9.14 cm
+    | ÔÇó  Uma obra completa ├® retirada para teste em cada itera├º├úo.
+    | ÔÇó  As restantes obras s├úo usadas para treinar o modelo.
+    | ÔÇó  O processo repete-se pelas 27 obras eleg├¡veis.
+    | ÔÇó  Evita que excertos da mesma obra apare├ºam simultaneamente no treino e no teste.
+
+[Rounded Rectangle 6] pos=17.14,3.68 14.10x9.53 cm
+    | [ IMAGEM ]
+    | Esquema da valida├º├úo LOWO
+    | Mostrar 1 obra em teste e as restantes em treino
+
+[TextBox 7] pos=2.16,14.99 28.96x1.52 cm
+    | Modelo final destacado: LinearSVC com TF-IDF de caracteres (n-gramas 3ÔÇô5) e pondera├º├úo balanceada das classes.
+
+[TextBox 8] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 9] pos=30.73,17.98 1.40x0.56 cm
+    | 5
+
+########## SLIDE 6 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Resultados: atribui├º├úo de autoria
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | RESULTADOS
+
+[Rounded Rectangle 4] pos=2.03,3.43 7.62x3.94 cm
+
+[TextBox 5] pos=2.34,3.73 7.01x1.22 cm
+    | 78,75%
+
+[TextBox 6] pos=2.34,5.16 7.01x1.96 cm
+    | Accuracy
+
+[Rounded Rectangle 7] pos=10.16,3.43 7.62x3.94 cm
+
+[TextBox 8] pos=10.46,3.73 7.01x1.22 cm
+    | 69,75%
+
+[TextBox 9] pos=10.46,5.16 7.01x1.96 cm
+    | Macro-F1
+
+[TextBox 10] pos=2.29,8.26 10.92x1.02 cm
+    | F1 por autor ÔÇö destaques
+
+[TextBox 11] pos=2.29,9.53 11.18x5.59 cm
+    | ÔÇó  M├írio de S├í-Carneiro: 0,962
+    | ÔÇó  Rocha Martins: 0,893
+    | ÔÇó  Alice Pestana: 0,888
+    | ÔÇó  Maria Paula de Azevedo: 0,058
+
+[Rounded Rectangle 12] pos=14.10,3.43 17.27x12.32 cm
+    | [ IMAGEM ]
+    | Gr├ífico F1 por autor
+    | Inserir f1_por_autor.png; manter os nomes completos
+
+[TextBox 13] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 14] pos=30.73,17.98 1.40x0.56 cm
+    | 6
+
+########## SLIDE 7 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Onde ocorrem os erros?
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | RESULTADOS
+
+[Rounded Rectangle 4] pos=1.78,3.43 18.29x12.45 cm
+    | [ IMAGEM ]
+    | Matriz de confus├úo ÔÇö SVM caracteres
+    | Inserir matriz_confusao_svm_caracteres_logo.png (a matriz correta do modelo final)
+
+[TextBox 5] pos=20.95,3.94 10.92x1.27 cm
+    | Padr├Áes observados
+
+[TextBox 6] pos=20.95,5.46 10.79x9.65 cm
+    | ÔÇó  Desempenho desigual entre autores.
+    | ÔÇó  Maria Paula ├® frequentemente confundida com Virg├¡nia, Maria OÔÇÖNeill e Alice.
+    | ÔÇó  Excertos de J├║lio Dinis s├úo por vezes classificados como Camilo Castelo Branco.
+    | ÔÇó  A accuracy global n├úo revela, por si s├│, este desequil├¡brio.
+
+[TextBox 7] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 8] pos=30.73,17.98 1.40x0.56 cm
+    | 7
+
+########## SLIDE 8 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Resultados: clustering
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | RESULTADOS
+
+[Rounded Rectangle 4] pos=2.03,3.56 6.86x3.68 cm
+
+[TextBox 5] pos=2.34,3.86 6.25x1.22 cm
+    | 0,6212
+
+[TextBox 6] pos=2.34,5.28 6.25x1.70 cm
+    | ARI ÔÇö caracteres
+
+[Rounded Rectangle 7] pos=9.53,3.56 6.86x3.68 cm
+
+[TextBox 8] pos=9.83,3.86 6.25x1.22 cm
+    | 0,7546
+
+[TextBox 9] pos=9.83,5.28 6.25x1.70 cm
+    | NMI ÔÇö caracteres
+
+[Rounded Rectangle 10] pos=17.02,3.56 6.86x3.68 cm
+
+[TextBox 11] pos=17.32,3.86 6.25x1.22 cm
+    | 0,5741
+
+[TextBox 12] pos=17.32,5.28 6.25x1.70 cm
+    | ARI ÔÇö palavras
+
+[Rounded Rectangle 13] pos=24.51,3.56 6.86x3.68 cm
+
+[TextBox 14] pos=24.82,3.86 6.25x1.22 cm
+    | 0,7693
+
+[TextBox 15] pos=24.82,5.28 6.25x1.70 cm
+    | NMI ÔÇö palavras
+
+[TextBox 16] pos=2.29,8.51 12.95x1.14 cm
+    | Interpreta├º├úo
+
+[TextBox 17] pos=2.29,9.91 13.21x5.08 cm
+    | ÔÇó  Caracteres obt├¬m ARI superior.
+    | ÔÇó  Palavras obt├¬m NMI ligeiramente superior.
+    | ÔÇó  N├úo h├í uma representa├º├úo vencedora nas duas m├®tricas.
+
+[Rounded Rectangle 18] pos=16.51,8.13 14.73x7.11 cm
+    | [ IMAGEM ]
+    | Compara├º├úo do clustering
+    | Inserir comparacao_representacoes_clustering.png
+
+[TextBox 19] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 20] pos=30.73,17.98 1.40x0.56 cm
+    | 8
+
+########## SLIDE 9 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Resultados: entidades nomeadas
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | RESULTADOS
+
+[Rounded Rectangle 4] pos=2.03,3.43 7.87x3.81 cm
+
+[TextBox 5] pos=2.34,3.73 7.26x1.22 cm
+    | 75 642
+
+[TextBox 6] pos=2.34,5.16 7.26x1.83 cm
+    | ocorr├¬ncias identificadas
+
+[Rounded Rectangle 7] pos=10.54,3.43 7.87x3.81 cm
+
+[TextBox 8] pos=10.85,3.73 7.26x1.22 cm
+    | 20 417
+
+[TextBox 9] pos=10.85,5.16 7.26x1.83 cm
+    | formas distintas normalizadas
+
+[TextBox 10] pos=2.29,8.26 12.70x1.02 cm
+    | Distribui├º├úo das categorias
+
+[TextBox 11] pos=2.29,9.65 11.94x5.08 cm
+    | ÔÇó  Pessoas (PER): 43 414 ┬À 57,39%
+    | ÔÇó  Localiza├º├Áes (LOC): 27 011 ┬À 35,71%
+    | ÔÇó  Organiza├º├Áes (ORG): 5 217 ┬À 6,90%
+
+[Rounded Rectangle 12] pos=17.32,5.49 16.00x11.94 cm
+    | [ IMAGEM ]
+    | Entidades por autor ou categoria
+    | Inserir entidades_por_autor.png ou gr├ífico de categorias
+
+[TextBox 13] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 14] pos=30.73,17.98 1.40x0.56 cm
+    | 9
+
+########## SLIDE 12 ##########
+
+[TextBox 1] pos=1.40,0.71 30.99x1.40 cm
+    | Guia r├ípido para inserir as imagens
+
+[Rectangle 2] pos=1.47,2.39 1.83x0.14 cm
+
+[TextBox 3] pos=26.42,0.86 5.84x0.76 cm
+    | APOIO
+
+[TextBox 4] pos=2.03,3.17 29.97x1.14 cm
+    | Correspond├¬ncia entre os espa├ºos reservados e os ficheiros do projeto
+  TABELA:
+    Slide | Imagem a inserir | Ficheiro / origem
+    Slide 3 | Distribui├º├úo do corpus por autor | Gr├ífico a exportar do Notebook 1
+    Slide 4 | Fluxo de pr├®-processamento | Diagrama simples ou esquema pr├│prio
+    Slide 6 | F1 por autor | f1_por_autor.png
+    Slide 7 | Matriz de confus├úo do modelo final | matriz_confusao_svm_caracteres_logo.png
+    Slide 8 | Compara├º├úo do clustering | comparacao_representacoes_clustering.png
+    Slide 9 | Entidades por autor/categoria | entidades_por_autor.png
+
+[TextBox 6] pos=2.16,16.13 29.21x1.02 cm
+    | Nota: a matriz antiga do SVM com palavras n├úo deve ser usada no slide 7.
+
+[TextBox 7] pos=1.47,18.08 27.43x0.46 cm
+    | Introdu├º├úo ├á Intelig├¬ncia Artificial ┬À Mestrado em Intelig├¬ncia Artificial ┬À 2026/2027
+
+[TextBox 8] pos=30.73,17.98 1.40x0.56 cm
+    | 12

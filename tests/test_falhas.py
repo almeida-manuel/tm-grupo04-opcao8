@@ -1,0 +1,108 @@
+"""Testes do falhas.py com dados inventados.
+
+O teste final ainda não foi corrido, por isso o `falhas.py` recusa trabalhar (e há um teste para
+isso). Estes testes montam um mini-corpus em memória, com um autor português e um brasileiro, e
+verificam as coisas que têm de estar certas antes de alguém usar o relatório:
+
+  * a recusa enquanto o teste não estiver aprovado;
+  * a regra determinística de escolha das falhas (ordem de excerpt_id);
+  * as categorias país e comprimento;
+  * que a linha de referência (excertos certos) não entra nas categorias de falha.
+"""
+import pandas as pd
+import pytest
+
+import classificacao as cl
+import falhas as fh
+
+
+def dois_por_pais() -> tuple[str, str]:
+    """Um author_key de Portugal e um do Brasil, do corpus.yaml (o falhas.py usa os dois)."""
+    paises = fh.paises()
+    pt = next(k for k, v in paises.items() if v == "PT")
+    br = next(k for k, v in paises.items() if v == "BR")
+    return pt, br
+
+
+def mini_corpus(n_por_obra: int = 4) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Duas obras de desenvolvimento e duas de teste; na obra de teste do português, um erro."""
+    pt, br = dois_por_pais()
+    planos = [(1, pt, "desenvolvimento", "romance"), (2, pt, "teste", "romance"),
+              (3, br, "desenvolvimento", "collection"), (4, br, "teste", "collection")]
+    linhas = []
+    for obra, autor, split, kind in planos:
+        for i in range(n_por_obra):
+            texto = f"Casa de sala de jantar, e uma outra sala com muita gente. {i}"
+            linhas.append({"excerpt_id": f"{obra}-{i:04d}", "author_key": autor, "author": autor,
+                           "work_id": obra, "work_title": f"Obra {obra}", "kind": kind,
+                           "split": split, "n_words": 400 - obra, "text": texto, "text_norm": texto})
+    todos = pd.DataFrame(linhas)
+    previsoes = pd.DataFrame({"excerpt_id": todos[todos.split == "teste"].excerpt_id,
+                              "obra": todos[todos.split == "teste"].work_title,
+                              "autor": todos[todos.split == "teste"].author_key})
+    errado = previsoes.excerpt_id.eq(f"2-{0:04d}")
+    previsoes["previsto"] = previsoes["autor"].mask(errado, br)
+    previsoes[f"previsto palavras funcionais (SVM linear, 1)"] = previsoes["previsto"]
+    return todos, previsoes
+
+
+@pytest.fixture
+def monta(tmp_path, monkeypatch):
+    """Aponta o falhas.py para o mini-corpus e faz de conta que o teste foi aprovado."""
+    todos, previsoes = mini_corpus()
+    caminho = tmp_path / "previsoes_teste.csv"
+    previsoes.to_csv(caminho, index=False)
+    monkeypatch.setattr(cl, "TESTE_APROVADO", True)
+    monkeypatch.setattr(cl, "carregar", lambda *a, **k: todos)
+    monkeypatch.setattr(fh, "PREVISOES", caminho)
+    monkeypatch.setattr(fh, "SAIDA_TXT", tmp_path / "falhas_teste.txt")
+    monkeypatch.setattr(fh, "SAIDA_CSV", tmp_path / "falhas_teste.csv")
+    return todos, previsoes
+
+
+def test_recusa_antes_do_teste_aprovado(monkeypatch, tmp_path):
+    monkeypatch.setattr(cl, "TESTE_APROVADO", False)
+    monkeypatch.setattr(fh, "PREVISOES", tmp_path / "previsoes_teste.csv")
+    with pytest.raises(SystemExit, match="não foi aprovado"):
+        fh.prepara()
+
+
+def test_escolhe_as_primeiras_falhas_por_excerpt_id(monta):
+    df, _ = fh.prepara()
+    assert len(df) == 8                                          # só os excertos de teste
+    falhas, certos = fh.escolhe(df)
+    assert list(falhas.excerpt_id) == ["2-0000"]                  # o único errado
+    assert list(certos.excerpt_id)[0] == "2-0001"                 # por ordem, o primeiro certo
+    assert not certos["errado"].any()
+
+
+def test_categoria_pais_e_comprimento(monta):
+    df, _ = fh.prepara()
+    falha = df[df["errado"]].iloc[0]
+    assert falha["c_pais"]                                        # português previsto como brasileiro
+    assert not falha["c_comprimento"]                             # 396 palavras, dentro das regras
+    assert not df[~df["errado"]]["c_pais"].any()                  # os certos não contam como falha
+
+
+def test_categoria_comprimento_so_em_falhas(monta, monkeypatch):
+    """Comprimento só conta nos errados: curto e certo não conta, curto e errado conta."""
+    todos, _ = monta
+    todos.loc[todos.excerpt_id == "2-0000", "n_words"] = 120      # curto e errado
+    todos.loc[todos.excerpt_id == "2-0001", "n_words"] = 130      # curto e certo
+    df, _ = fh.prepara()
+    assert df[df.excerpt_id == "2-0000"]["c_comprimento"].iloc[0]
+    assert not df[df.excerpt_id == "2-0001"]["c_comprimento"].iloc[0]
+
+
+def test_relatorio_e_csv(monta):
+    df, cortes = fh.prepara()
+    falhas, certos = fh.escolhe(df)
+    texto = fh.relatorio(df, falhas, certos, cortes, fh.modelos_extra(df))
+    assert "Categorias e regra de escolha fixadas a 01-12-2026" in texto
+    assert "Errados pelo modelo principal: 1" in texto
+    assert "também erra em 1 de 1" in texto                  # o modelo de comparação erra o mesmo
+    fh.SAIDA_TXT.write_text(texto, encoding="utf-8", newline="\n")
+    falhas[["excerpt_id", "author_key", "previsto"] + fh.COLUNAS_CATEGORIA].to_csv(
+        fh.SAIDA_CSV, index=False, lineterminator="\n")
+    lido = pd.read_csv(fh.SAIDA_CSV, dtype={"excerpt_id": str})
+    assert list(lido.excerpt_id) == ["2-0000"] and lido["c_pais"].iloc[0]

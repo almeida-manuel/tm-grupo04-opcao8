@@ -1,0 +1,107 @@
+% RASCUNHO escrito com o Claude Code a 01-12-2026, a rever pelo grupo.
+% As partes marcadas «A COMPLETAR (teste)» só se escrevem depois do teste final.
+% Fontes legais: RGPD (Regulamento (UE) 2016/679) e Lei da IA (Regulamento (UE) 2024/1689), do Jornal Oficial da
+% União Europeia. São as duas entradas do .bib sem DOI (fonte oficial EUR-Lex): o verificador assinala-as e a
+% ligação é conferida à mão. Ver docs/fontes_dados.md (fontes e licenças) e docs/registo_uso_ia.md (uso de IA).
+
+\section{Considerações éticas e limitações}\label{sec:etica}
+
+\subsection{Direitos de autor e base legal dos textos}
+
+Os 19 autores morreram até 1935, inclusive (os últimos foram Coelho Neto, em 1934, e Ana de Castro
+Osório, em 1935, segundo as datas do catálogo do Gutenberg; ver \\texttt{docs/fontes\\_dados.md}). Em
+Portugal e no Brasil os direitos patrimoniais duram 70 anos contados do ano seguinte à morte, pelo que
+as obras estão em domínio público e a sua utilização para investigação não exige autorização. Os
+direitos morais não caducam: por isso o sistema não é apresentado como ``prova'' de autoria, cada obra
+é identificada pela edição de que veio, e os resultados são publicados com as fontes.
+
+O repositório não redistribui textos. O \texttt{corpus.py} descarrega as obras do Projeto Gutenberg
+e do Wikisource no computador de quem o corre; no git ficam apenas os identificadores, as edições,
+os marcadores de início e fim e medidas sobre o texto. Esta decisão protege também as transcrições:
+um ebook transcrito por voluntários e uma página do Wikisource têm condições de utilização próprias,
+ainda que o texto que transcrevem seja de domínio público. Os relatórios internos citam excertos
+curtos, o suficiente para ler uma falha; o artigo não reproduce passos longos de nenhuma obra.
+
+\subsection{Proteção de dados}
+
+O Regulamento Geral sobre a Proteção de Dados~\cite{rgpd2016} protege pessoas singulares vivas, o
+que exclui os autores do corpus e as suas personagens. O único dado pessoal tratado no projeto é
+universitário e mínimo: nomes e números de estudante na divisão de trabalho e no anexo da avaliação
+pelos pares, e o registo de utilização de assistentes de IA. Não há inquéritos nem participantes.
+Nada é enviado para serviços externos no pipeline de classificação: os modelos correm localmente e
+o único modelo externo, o BERTimbau, é descarregado de um repositório público de pesos sem que
+nenhum texto nosso lhe seja enviado.
+
+\subsection{Nível de risco e utilização prevista}
+
+O sistema é um protótipo de investigação que apoia a decisão de um especialista. Não entra nas
+categorias do Regulamento (UE) 2024/1689 sobre inteligência artificial~\cite{aiact2024}: não é
+identificação biométrica, não decide sobre acesso a serviços essenciais, emprego, educação, justiça
+ou migração, e não gera conteúdo sintético nem interage com pessoas como se fosse humana, pelo que
+também não lhe chamam as obrigações de transparência do artigo~50. Classificámo-lo como sistema de
+risco mínimo. A classificação depende do uso: se uma biblioteca o usasse para decidir, com base na
+atribuição automática, o mérito de uma obra, a sua retirada do acervo ou uma acusação de plágio a um
+autor vivo, o uso deixaria de ser o nosso e a avaliação de risco teria de ser refeita, com controlo
+humano efetivo e direito a revisão humana da decisão.
+
+\subsection{Enviesamentos do corpus e dos modelos}
+
+\begin{itemize}
+\item \textbf{Cânone e origem.} O que está digitalizado não é a literatura dos dezanove séculos de
+prosa portuguesa: é a parte que duas comunidades de voluntários transcreveram. Não encontrámos prosa
+de ficção de autores dos PALOP em domínio público nas duas fontes, e há duas mulheres entre 19
+autores. Um sistema treinado com este conjunto aprende esse recorte, e apresentá-lo como ``a
+literatura portuguesa'' seria passar o recorte como se fosse o todo.
+\item \textbf{Desequilíbrio.} No desenvolvimento, o autor com mais excertos tem cerca de quinze vezes
+mais do que o menor (Secção~\ref{sec:dados}). As métricas macro, os pesos por autor e o
+\emph{bootstrap} por obra corrigem a contagem, não a quantidade de estilo de que cada autor se pode
+ver.
+\item \textbf{Género, fonte, variante e época.} Dois autores só têm coletâneas de contos, o que
+confunde autor com género; a grafia depende da edição e da fonte; e a variante, europeia ou
+brasileira, coincide em parte com o autor. Cada um destes fatores pode ser aprendido no lugar da
+autoria. A Secção~\ref{sec:configuracao} mede o país e a fonte, e a Secção~\ref{sec:discussao}
+classifica as falhas por esses eixos.
+\item \textbf{Modelo de linguagem do lado errado da língua.} O BERTimbau foi treinado sobretudo em
+português do Brasil e em texto atual~\cite{souza20}; aplicá-lo a prosa portuguesa de oitocentos com
+ortografia antiga é um desfasamento que pode pesar de forma diferente consoante o autor.
+\end{itemize}
+
+\subsection{Conteúdo sensível e riscos de utilização indevida}
+
+Os textos são oitocentistas e trazem insultos raciais e étnicos, linguagem sobre pessoas
+escravizadas, estereótipos de género e sátira religiosa, frequentes em várias obras do corpus. Não os
+apagámos: apagá-los alteraria o estilo que se pretende medir. Tratámo-los como conteúdo sensível:
+quem anota sabe à partida que os encontrará, e os relatórios citam o mínimo necessário.
+
+Há três riscos de uso indevido. O primeiro são as acusações erradas: um F1-macro alto não quer dizer
+que uma previsão isolada seja fiável, e atribuir automaticamente um texto a um autor vivo, ou a um
+autor morto de que alguém depende, tem consequências reputacionais. O segundo é o uso forense: os
+próprios trabalhos da área avisam que a atribuição em conjunto fechado é frágil e que um sistema pode
+acertar por pistas de domínio~\cite{koppel12,vanhalteren19}; num processo, onde o ónus da prova é
+outro, a nossa previsão não é prova. O terceiro é a evasão: o mesmo modelo que reconhece um autor
+serve para testar quanto é preciso reescrever para deixar de o reconhecer, como mostram os estudos de
+ocultação de autoria em textos de língua portuguesa~\cite{franco24}. O destino proposto é por isso o
+de apoio ao curador: \emph{top-3} com pontuações, nomes que sustentaram a decisão, obras usadas no
+treino e, sempre, a decisão final de quem percebe do assunto.
+
+\subsection{Limitações}
+
+\begin{itemize}
+\item O teste tem uma só obra por autor, pelo que não se pode ver se o modelo reconhece o mesmo autor
+em duas obras novas, nem separar a variância entre obras da variância entre autores.
+% A COMPLETAR (teste): quantas e quais as obras de teste não recuperadas.
+\item Conjunto fechado de 19 autores: um texto de autor fora do corpus seria sempre atribuído a um
+dos 19, e essa taxa não foi medida, embora seja a situação mais comum numa biblioteca real.
+\item Os hiperparâmetros são escolhidos na mesma validação cruzada que mede o desenvolvimento
+(Secção~\ref{sec:configuracao}): esses números são um pouco otimistas; a estimativa limpa é a do
+teste, que corre uma única vez.
+\item A anotação de referência tem um ficheiro pré-anotado por assistente de IA e ainda não revisto
+pelo elemento responsável (Anexo~\ref{sec:ia}): enquanto a revisão não estiver feita, os números da
+extração de informação são preliminares.
+\item Só duas fontes de transcrição e duas variantes da língua. Não sabemos até que ponto os
+resultados passam para manuscritos, para OCR de periódicos ou para outras línguas românicas.
+% A COMPLETAR (teste): acrescentar aqui uma \item com as limitações que só se veem nas falhas (autores
+% sem nenhuma obra recuperada, confundimentos entre autores próximos, obras cujo resultado se explica
+% pela fonte). Ver reports/falhas_teste.txt.
+\end{itemize}
+

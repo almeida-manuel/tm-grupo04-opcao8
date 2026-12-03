@@ -12,12 +12,14 @@ essa decisão, não para a substituir.
 
 A atribuição de autoria parte da ideia de que cada autor tem hábitos de escrita, em grande parte inconscientes,
 que se repetem de obra para obra: as palavras funcionais que prefere, a pontuação, as terminações, o ritmo das
-frases. % REFERÊNCIA (Carlos): um trabalho clássico de estilometria e um levantamento dos métodos de atribuição.
+frases. É o pressuposto que está por cima dos levantamentos de Stamatatos~\cite{stamatatos09} e
+Juola~\cite{juola08} e dos métodos que esses levantamentos ordenam~\cite{koppel09}.
 O risco é o sistema acertar pelas razões erradas. Um excerto de uma obra traz consigo os nomes das personagens e
 dos lugares, o assunto e a grafia da edição em que foi transcrito; se o modelo aprender estas pistas, reconhece
 o livro ou a edição, e não o autor, e falha numa obra nova. Por isso, neste trabalho, o modelo é sempre avaliado
-em obras que não viu no treino, e as pistas de conteúdo e de edição são retiradas e medidas uma a uma.
-% REFERÊNCIA (Carlos): trabalhos sobre atribuição entre obras ou temas diferentes (cross-topic, cross-domain).
+em obras que não viu no treino, e as pistas de conteúdo e de edição são retiradas e medidas uma a uma. É o problema
+que a literatura chama ``fundamental'': quando treino e teste diferem por domínio ou género, grande parte do que o
+modelo aprendera deixa de ser estilo~\cite{koppel12,vanhalteren19,ma25}.
 
 O trabalho responde à seguinte pergunta: \emph{que características estilométricas permitem atribuir um excerto
 de uma obra nunca vista ao autor correto, e até que ponto a atribuição resiste à remoção das pistas de
@@ -48,7 +50,8 @@ intervalos de confiança que reamostram obras, e não excertos;
 \item uma ablação que separa o estilo das pistas de conteúdo, de ortografia e de fonte;
 \item uma comparação entre representações TF-IDF e os vetores do BERTimbau, com o custo computacional de cada uma;
 \item um agrupamento não supervisionado dos excertos e uma extração de nomes de pessoas e de lugares avaliada em
-100 excertos anotados à mão, que mede também a qualidade da remoção dos nomes.
+100 excertos anotados como padrão-ouro, que mede também a qualidade da remoção dos nomes (um dos
+ficheiros foi pré-anotado por assistente de IA e está a rever: Anexo~\ref{sec:ia}).
 \end{enumerate}
 % A COMPLETAR depois do teste: o resultado principal numa frase (F1-macro no teste, com o intervalo) e a resposta
 % curta à pergunta (o que resiste e o que não resiste às pistas).

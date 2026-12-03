@@ -20,6 +20,7 @@ Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escrev
 | 5 | `classificacao.py` | Classificação por obra, ablação, custo, teste final | `reports/classificacao_*.txt` |
 | 6 | `clustering/` | Agrupamento (KMeans, DBSCAN, HDBSCAN) | em curso |
 | 7 | `extracao.py` + `anotacao/` | Extração de nomes de pessoas e lugares, avaliada em 100 excertos anotados à mão | `reports/extracao.txt` |
+| 8 | `demonstracao.py` | Atribui um documento novo a um dos 19 autores (demonstração da apresentação) | no ecrã |
 
 Outras pastas: `tests/` (testes, `pytest -q`), `artigo/` (LaTeX, modelo LNCS), `docs/` (fontes dos dados, validação
 das obras, guia do Colab, folha de estudo da classificação), `reports/LEIA-ME.md` (o que é cada relatório e se
@@ -40,6 +41,22 @@ Repositório: <https://github.com/almeida-manuel/tm-grupo04-opcao8> (privado at�
 
 Num terminal: `pip install -r requirements.txt && python corpus.py all` (ou `make corpus`).
 Passos separados: `python corpus.py download | build | report`.
+
+Para substituir os dados locais pelo dataset pré-processado do Kaggle, no Git Bash, a partir da raiz do repositório:
+
+```bash
+rm -rf data
+cd src && python download_data.py
+```
+
+O script descarrega `domingosdeeularia/processed`, do Kaggle, para `data/`. Para configurar o acesso:
+
+1. Criar uma conta em <https://www.kaggle.com/> e iniciar sessão.
+2. No perfil, abrir **Settings** > **API** e selecionar **Create New Token** para descarregar `kaggle.json`.
+3. Guardar o ficheiro fora do repositório, em `C:\Users\<utilizador>\.kaggle\kaggle.json` no Windows (ou
+   `~/.kaggle/kaggle.json` em Linux/macOS).
+
+Não partilhar nem adicionar `kaggle.json` ao repositório: contém credenciais pessoais.
 
 O que acontece:
 
@@ -122,6 +139,21 @@ concordância). Depois da anotação, `python extracao.py avaliar` compara dois 
 `reports/extracao.txt` (precisão, revocação e F1, com intervalos de 95 %): a regra que troca os nomes por `ZZZ`
 na classificação e o reconhecimento de entidades do spaCy (`pt_core_news_sm`, instalado pelo `requirements.txt`).
 
+## Demonstração: um documento novo
+
+```bash
+python demonstracao.py texto.txt              # o documento num ficheiro de texto
+python demonstracao.py --gutenberg 29740      # ou o número de um livro do Gutenberg (descarrega-o)
+python demonstracao.py texto.txt --modelo 3   # outro modelo da lista MODELOS_TESTE (1 = o principal)
+```
+
+O documento passa pelo mesmo caminho que as obras do corpus: limpeza, excertos de cerca de 400 palavras, ortografia
+normalizada, nomes trocados por `ZZZ` e sem acentos. Cada excerto é atribuído a um autor e o documento fica com o
+mais votado. Mostra a votação, os nomes trocados, os atributos que mais pesaram e o autor de cada excerto. O modelo
+é treinado só com o desenvolvimento (cerca de 1 min da primeira vez) e fica guardado em `data/processed/`. Avisa se o
+texto estiver no desenvolvimento e recusa as obras de teste até ao teste final. Guia e exemplos para a apresentação:
+`docs/demonstracao.md`.
+
 ## Artigo
 
 O artigo (LaTeX, modelo LNCS da Springer) está em `artigo/`: ver `artigo/LEIA-ME.md` para compilar. As tabelas e
@@ -158,7 +190,8 @@ atualizar os ebooks: se `reports/` mudar depois de uma nova descarga, ver o que 
 ## Testes
 
 `pytest -q` (limpeza, normalização, segmentação, configuração, medidas da caracterização e do pré-processamento,
-versões do texto e intervalos da classificação; usam texto sintético, não precisam de rede).
+versões do texto e intervalos da classificação, extração e demonstração; usam texto sintético, não precisam de
+rede).
 
 ## Materiais de apoio
 

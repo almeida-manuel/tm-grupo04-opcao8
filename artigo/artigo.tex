@@ -30,8 +30,7 @@
 
 \input{seccoes/introducao}
 
-\section{Trabalho relacionado}\label{sec:trabalho}
-% A FAZER: pelo menos 8 referências científicas, comentadas criticamente e não apenas enumeradas.
+\input{seccoes/trabalho_relacionado}
 
 \input{seccoes/dados}
 
@@ -40,34 +39,73 @@
 % A FAZER: representações (TF-IDF e alternativa), modelos e extração de informação (\label{sec:extracao}),
 % com as decisões tomadas e as alternativas postas de lado.
 
-\section{Configuração experimental}\label{sec:configuracao}
-% A FAZER: divisão por obra, validação cruzada, baseline, métricas e hiperparâmetros.
+\input{seccoes/configuracao}
 
 \section{Resultados}\label{sec:resultados}
 % A FAZER: tarefa supervisionada face à baseline, ablação, tarefa não supervisionada e extração de
 % informação, em tabelas e gráficos com a incerteza das medições.
 
-\section{Discussão}\label{sec:discussao}
-% A FAZER: análise de pelo menos 30 falhas por categorias, resposta à pergunta da organização com pelo menos
-% três conclusões acionáveis, e custo computacional.
+\input{seccoes/discussao}
 
-\section{Considerações éticas e limitações}\label{sec:etica}
-% A FAZER: RGPD, enviesamentos do corpus e dos modelos, riscos de utilização indevida e nível de risco segundo
-% o Regulamento (UE) 2024/1689.
+\input{seccoes/etica}
 
 \section{Conclusões e trabalho futuro}\label{sec:conclusoes}
 % A FAZER
 
-% Referências no estilo numérico da Springer, todas verificadas. Ativar quando houver \cite no texto:
-% \bibliographystyle{splncs04}
-% \bibliography{referencias}
+% Referências no estilo numérico da Springer. Antes de submeter, correr `make verificar`
+% (artigo/verificar_referencias.py): confirma cada DOI na Crossref e a coerência entre os \cite do
+% texto e o referencias.bib. Relatório: reports/verificacao_referencias.txt.
+\bibliographystyle{splncs04}
+\bibliography{referencias}
 
 \appendix
 \section{Avaliação pelos pares}
 % A FAZER: delta de cada elemento (número de estudante, nome, DELTA); a soma dos deltas tem de ser 0.
 
-\section{Declaração de utilização de assistentes de IA}
-% A FAZER: ferramentas, para quê, e um caso concreto em que o assistente errou e como o grupo deu por isso
-% (base: o registo de uso de IA do grupo).
+\section{Declaração de utilização de assistentes de IA}\label{sec:ia}
+
+O grupo usou um assistente de IA (Claude, através do Claude Code) em três tarefas, sempre com um
+elemento responsável pelo resultado: redigir rascunhos de secções (Introdução, Dados,
+Pré-processamento, Configuração experimental, Trabalho relacionado, Ética e o esqueleto da
+Discussão), escrever e rever código de apoio (\texttt{falhas.py} e
+\texttt{artigo/verificar\_referencias.py}) e preparar a pré-anotação de um dos ficheiros de anotação.
+Nenhuma decisão de método veio do assistente: a divisão por obra, as versões do texto, os modelos a
+levar ao teste e as métricas são decisões do grupo, datadas em \texttt{docs/estado.md}. As obras de
+teste não foram lidas pelo assistente antes do teste final. O registo completo do que foi feito,
+incluindo o que foi rejeitado na revisão, está em \texttt{docs/registo\_uso\_ia.md}.
+
+\textbf{Um caso em que o assistente errou.} Para o trabalho relacionado, o assistente propôs
+referências com DOI escritas de memória, e três estavam erradas: a DOI \texttt{10.1561/1500000010} não
+era o levantamento de Juola sobre atribuição de autoria, era um artigo sobre pesquisa federada; a DOI
+\texttt{10.1145/1141797.1141821} não existe na Crossref; e os autores do artigo do BERTimbau estavam
+mal escritos. O grupo deu por isso porque nenhuma referência entra no \texttt{referencias.bib} sem
+passar por \texttt{python artigo/verificar\_referencias.py}, que pede cada DOI à Crossref e escreve o
+resultado em \texttt{reports/verificacao\_referencias.txt}. As duas primeiras entradas foram
+eliminadas e as entradas que ficaram foram escritas a partir do que a API devolveu, não da memória do
+assistente. A regra que fica é esta: referências, números e nomes de obras citam-se a partir dos
+ficheiros gerados ou da fonte primária, nunca de memória de assistente.
+
+\textbf{Outros erros apanhados na revisão.} Na tabela das categorias de falha, a primeira versão tinha
+uma categoria que nenhum código media (``errar também nos modelos de comparação''), que não é uma
+característica do excerto: caiu na comparação da tabela com o \texttt{falhas.py}, antes do teste, e
+entraram as duas que o código media e a tabela não tinha --- o género da obra e a concentração de erros
+numa mesma obra. Na secção de ética, ``morreram entre 1811 e 1935'' não dizia se 1935 entrava, que é
+justamente o ano da autora mais recente; passou a ``até 1935, inclusive''. E dois scripts escondiam o
+que se passava: um rebentava com um erro de leitura quando falta o ficheiro dos excertos, e o outro
+dava a avaliação da extração como se a anotação fosse manual quando ainda está pré-anotada; os dois
+passaram a dizer o que falta. Os três casos estão descritos em \texttt{docs/registo\_uso\_ia.md}.
+
+\textbf{A anotação de referência.} O \texttt{anotacao/anotacao\_4.csv} foi pré-anotado pelo assistente
+com as regras do \texttt{anotacao/LEIA-ME.md}, e as dúvidas ficaram escritas na coluna \texttt{notas}.
+Só as colunas \texttt{pessoas}, \texttt{locais} e \texttt{notas} foram alteradas; as outras, incluindo
+o \texttt{texto}, ficaram iguais byte a byte. Esta anotação é uma pré-anotação: tem de ser revista
+linha a linha pelo elemento responsável, e os três excertos com \texttt{dupla=sim} têm de ser anotados
+por outra pessoa, sem ver esta, para que a concordância entre anotadores meça pessoas e não duas
+cópias do mesmo assistente. Enquanto a revisão não estiver feita, os números da extração de informação
+são preliminares, e a frase ``100 excertos anotados'' deste artigo lê-se com esta ressalva. O
+assistente aplicou duas convenções que o \texttt{LEIA-ME.md} não decide e que pedem confirmação do
+grupo: topónimos dentro de títulos de nobreza que são a única forma de nomear a pessoa (``o abade de
+Priscos'', ``o duque de Bragança'') vão para \texttt{pessoas}; direções cartográficas com maiúscula
+(\textit{Sul}, \textit{Norte}, \textit{Oriente}) não são lugares.
 
 \end{document}

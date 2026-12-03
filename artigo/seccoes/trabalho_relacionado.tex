@@ -1,0 +1,80 @@
+% Escrevida com o Claude Code a 01-12-2026, a rever pelo grupo (Carlos).
+% Todas as referências citadas aqui constam de `referencias.bib` com DOI verificada na
+% Crossref; `python artigo/verificar_referencias.py` confirma a lista e a coerência
+% entre \cite e o .bib (reports/verificacao_referencias.txt).
+
+\section{Trabalho relacionado}\label{sec:trabalho}
+
+\subsection{Métodos de atribuição e o que cada avaliação mostra}
+
+A atribuição de autoria automatizada parte da comparação de um texto de autoria duvidosa
+com textos de autoria conhecida, medida por alguma distância entre perfis estilísticos.
+O levantamento de Stamatatos~\cite{stamatatos09} organiza os métodos por famílias (léxicos,
+características funcionais, estruturas de superfície, compressão e, mais tarde, vetores
+contextuais) e mostra uma coisa incómoda: não há um método uniformemente melhor. O resultado
+muda com o número de autores candidatos, com o tamanho dos documentos e com o modo como os
+textos de referência são escolhidos. Juola~\cite{juola08} descreve o problema como um fluxo
+com etapas independentes (seleção do conjunto, pré-processamento, seleção de variáveis,
+aprendizagem, decisão) e argumenta que a fase que costuma decidir o resultado é a da
+representação, não a do classificador. Koppel, Schler e Argamon~\cite{koppel09}, no mesmo
+tom, insistem em que a tarefa bem posta (muitos candidatos, texto de referência escasso) é
+mais difícil do que as demonstrações habituais.
+
+Estas comparações são feitas quase sempre em inglês e em coleções organizadas pelo próprio
+autor do experimento, o que deixa em aberto duas perguntas que para nós são centrais: se o
+mesmo ordenamento de métodos se obtém em português, com grafia de oitocentista, e se ele se
+mantém quando o documento é curto. Para a segunda, os trabalhos com excertos curtos apontam
+para as representações subpalavra: as redes convolucionais sobre \emph{n}-gramas de
+caracteres de Shrestha \emph{et al.}~\cite{shrestha17} batem métodos de palavras em
+documentos breves justamente porque não dependem do vocabulário, que num excerto de 400
+palavras é pobre. É a razão de testarmos, lado a lado, palavras, \emph{n}-gramas de
+caracteres, palavras funcionais e vetores contextuais, e de não darmos como certo que o
+melhor método de documentos longos o é para excertos.
+
+\subsection{A pista errada: domínio, género e edição}
+
+A crítica mais séria a estas avaliações é que o modelo pode acertar sem olhar para o autor.
+Koppel \emph{et al.}~\cite{koppel12} chamam-lhe o ``problema fundamental'': num conjunto
+fechado de autores, um sistema pode aprender o assunto, a época ou o género em vez do estilo,
+e a métrica não o denuncia. van Halteren~\cite{vanhalteren19} mede isso mesmo num caso
+vizinho do nosso (distinguir textos de dois países que partilham a língua) e mostra que uma
+parte do acerto vem do domínio de onde os textos foram recolhidos, não da autoria: ao
+controlar o domínio, o desempenho desce. O banco CROSSNEWS de Ma \emph{et al.}~\cite{ma25}
+constrói o problema ao contrário, pondo o mesmo autor em géneros diferentes para obrigar o
+modelo a mudar de tema, e verifica que os métodos degradam quando o texto de teste é de outro
+género. Eder \emph{et al.}~\cite{eder16}, na ferramenta de referência da estilometria em
+linguística, documentam o mesmo risco pelo lado da prática: as decisões de pré-processamento
+(quantas palavras guardar, que lista usar, como medir a distância) alteram o resultado tanto
+como o modelo, pelo que têm de ser relatadas e testadas, não escondidas.
+
+Foi desta literatura que veio o desenho da Secção~\ref{sec:metodologia}: divisão por obra
+(muito mais forte do que a divisão aleatória que aqueles trabalhos denunciam), remoção dos
+nomes de pessoas e lugares, normalização ortográfica, ablação dessas mesmas operações e
+medição da dependência da fonte de transcrição. A diferença é que, num corpus de domínio
+público como este, a pista não é só o género: é também a edição de que a transcrição veio.
+
+\subsection{Português e brasileiro}
+
+Para português europeu não temos um benchmark de atribuição equivalente. Para português
+brasileiro, Souza \emph{et al.}~\cite{souza20} publicaram o BERTimbau, um modelo de linguagem
+pré-treinado que dá representações contextuais para a língua, mas não avalia a atribuição:
+serve-nos de representação, não de comparação. Bartolomei e Drummond~\cite{bartolomei20}
+avaliam métodos de aprendizagem máquina em literatura brasileira e obtêm resultados altos,
+com o limite, reconhecido pelos próprios autores, de conjuntos pequenos de autores e de
+textos de uma só proveniência. Franco \emph{et al.}~\cite{franco24} aproximam-se do problema
+pelo lado adversarial e mostram que arquiteturas profundas treinadas para reconhecer
+autoria em português perdem acerto quando o texto é deliberadamente adulterado. É um resultado
+com consequência para o nosso cenário de biblioteca: se o sistema é sensível a reescritas
+modernas (como as que o Wikisource aplica à ortografia), parte do seu acerto pode não ser
+estilo de autor.
+
+\subsection{O que falta}
+
+Fica um intervalo por cobrir: um corpus de romances e contos dos séculos XIX e XX, em duas
+variantes do português, transcrito de duas fontes que tratam a ortografia de modo diferente,
+com atribuição avaliada em obras nunca vistas e com as pistas de conteúdo, de língua e de
+edição retiradas e medidas uma a uma. Os trabalhos citados tratam umas partes deste
+intervalo~\cite{vanhalteren19,ma25,koppel12,shrestha17} ou uma das línguas~\cite{souza20,%
+bartolomei20,franco24}, mas não o conjunto. É esse o trabalho descrito nas secções seguintes.
+% A COMPLETAR (teste): comparar explicitamente os nossos números com os das duas avaliações
+% brasileiras citadas, se as suas condições o permitirem.

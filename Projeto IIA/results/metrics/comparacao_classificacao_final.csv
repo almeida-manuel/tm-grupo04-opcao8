@@ -1,0 +1,3 @@
+﻿Experiência,Classificador,Representação,Accuracy,Macro-F1
+Divisão fixa treino/teste,SGD Classifier,Lemas,0.8757,0.749
+Leave-One-Work-Out,SVM,Caracteres (3-5),0.7875,0.6975

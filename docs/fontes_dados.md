@@ -81,6 +81,11 @@ No checkpoint, os docentes recomendaram alargar o corpus, também com autores de
 (brasileiros, angolanos). Tudo vem do Projeto Gutenberg, a mesma fonte das 20 obras iniciais, para a fonte não
 servir de pista ao classificador. O gutenberg.org esteve em manutenção; os ebooks vieram do espelho oficial
 gutenberg.pglaf.org, que dá os mesmos ficheiros (o 16425 veio igual, byte a byte, ao que já tínhamos).
+A 01-12-2026, com o gutenberg.org ainda em baixo (HTTP 503), as 74 obras do Gutenberg em `data/raw/` foram
+comparadas com as do espelho: 71 iguais byte a byte; nas outras 3 (30176, 55797 e 67780) os ficheiros diferem,
+mas o texto da obra depois da limpeza (`clean_work`) é igual. Reconstruir o corpus pelo espelho dá, portanto, os
+mesmos excertos. O `corpus.py` tenta primeiro o gutenberg.org e, com o erro 503, passa ao espelho em poucos
+segundos.
 
 **Que obras havia** (catálogo do Gutenberg, `pg_catalog.csv`, descarregado a 23-11 do mesmo espelho):
 

@@ -155,6 +155,8 @@ def avaliar() -> int:
         "Extração de informação: nomes de pessoas e de lugares (gerado por extracao.py)",
         f"Excertos anotados à mão: {len(feita)} (de desenvolvimento, texto normalizado); por anotar: {por_anotar}.",
         "Unidade: palavras com maiúscula dos nomes, um conjunto por excerto. Intervalos de 95 % sorteando excertos.",
+        "A anotação só conta quando revista por uma pessoa: o estado de cada ficheiro está na tabela de "
+        "anotacao/LEIA-ME.md (um ficheiro pode ser pré-anotação de assistente, e então estes números são preliminares).",
         "",
         "Nomes próprios (pessoas e lugares juntos)",
         linha("1. Regra do corpus (a que troca nomes por ZZZ)", ouro_n, regra),
