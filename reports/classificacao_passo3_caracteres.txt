@@ -1,0 +1,159 @@
+TF-IDF de caracteres, texto normalizada sem nomes nem acentos.
+Escolha do hiperparâmetro (F1-macro na validação por obra):
+  Regressão logística  C=0.01: 0.551   C=0.1: 0.594   C=1: 0.663   C=10: 0.688   C=100: 0.688   C=1000: 0.614   -> escolhido C=100
+  SVM linear           C=0.01: 0.687   C=0.1: 0.754   C=1: 0.765   C=10: 0.761   C=100: 0.763   C=1000: 0.763   -> escolhido C=1
+  Naive Bayes          alpha=1: 0.151   alpha=0.1: 0.382   alpha=0.01: 0.551   alpha=0.001: 0.471   -> escolhido alpha=0.01
+
+Comparação (validação por obra; IC = intervalo de 95 % reamostrando obras; F1 de cada autor nas últimas 19 colunas):
+                             exatidão  F1-macro IC 95 % F1-macro  alencar  aluisio  bernardo  camilo  caminha  chagas  coelho  dinis    eca  fialho  herculano  julia   lima  macedo  machado  osorio  pimentel  tavora  teixeira
+Baseline                        0.152     0.014   [0.013, 0.015]    0.000    0.000     0.000   0.265    0.000   0.000   0.000  0.000  0.000   0.000      0.000  0.000  0.000   0.000    0.000   0.000     0.000   0.000     0.000
+Regressão logística (C=100)     0.846     0.688   [0.652, 0.729]    0.930    0.893     0.419   0.856    0.085   0.287   0.686  0.825  0.926   0.838      0.777  0.449  0.840   0.891    0.958   0.371     0.581   0.844     0.612
+SVM linear (C=1)                0.878     0.765   [0.736, 0.790]    0.945    0.919     0.574   0.883    0.307   0.459   0.826  0.848  0.943   0.865      0.851  0.563  0.864   0.935    0.964   0.596     0.587   0.890     0.707
+Naive Bayes (alpha=0.01)        0.740     0.551   [0.510, 0.585]    0.831    0.783     0.187   0.790    0.103   0.168   0.460  0.663  0.834   0.566      0.704  0.096  0.668   0.758    0.930   0.390     0.436   0.765     0.346
+
+Matriz de confusão do melhor, SVM linear (C=1) (linhas = verdadeiro, colunas = previsto):
+           alencar  aluisio  bernardo  camilo  caminha  chagas  coelho  dinis   eca  fialho  herculano  julia  lima  macedo  machado  osorio  pimentel  tavora  teixeira
+alencar       1935        9         5       1        0       0       1      2     0       0          1      0     1      11        3       0         2       8         0
+aluisio          6     1644         1       2        1       0       0      0     5       2          0      1     3       7        0       1         2       1         1
+bernardo        85       18       135      29        0       0       0     11     0       1          6      1     2      18        9       0         0       5         0
+camilo           1        3         1    2014        0      24       2      8    27       1          1      0     0       2        7       2        23       5         3
+caminha          3       80         0       4       33       1       2      5    11       2          0      1    30       0        0       2         0       1         0
+chagas           8        1         0      26        0      53       2     16     8       1          3      1     0       0        1       1        23       0         0
+coelho           1       33         0       2        3       0     211      3    11       0          1      3    17       1        0       0         0       0         1
+dinis            3       17         1      90        0       2       0    754     1       2          4      1     7       1        4       0         3       5         3
+eca              0        6         0      15        0       0       3      4  1467      12          4      1     1       0        1       0        12       0         1
+fialho           0        1         0       9        0       1       0      1     9     254          0      0     1       0        1       1         1       0         0
+herculano        7        0         6      18        0       0       0      7     9       7        306      0     1       1        9       1        11       1         3
+julia            3       54         0       5        0       0       1     12    11       2          0     89    14       7        5       0         4       0         4
+lima             1        8         0       1        1       0       0      0     1       0          0      1   437       2       29       2         1       0         0
+macedo          20        6         0      21        0       1       0      0     2       1          3      0     3     835        4       0         3       1         0
+machado          9        0         0       1        0       0       0      0     0       0          0      0     0       0     1254       1         0       0         0
+osorio           1        8         0      13        1       2       0     27     4      13          0      3     3       0        1     102        26       0        18
+pimentel         2        7         0     156        1       2       1     18     6       5          3      2     4       1        8       2       240       3         1
+tavora          32        2         0      10        0       0       1      6     0       0          0      0     2       1        1       0         2     353         0
+teixeira         0        5         1      20        0       1       0      6    12       5          0      1     2       0        0       5         3       0       116
+
+País e fonte, SVM linear (C=1):
+País certo (PT ou BR): 0.973 dos excertos
+F1-macro só com os 10 autores BR: 0.789
+F1-macro só com os 9 autores PT: 0.761
+Dependência da fonte: exatidão na fonte maioritária e na minoritária de cada autor (n.º de excertos):
+  alencar      Wikisource 0.976 (1791)   Gutenberg  0.995 (188)
+  aluisio      Wikisource 0.982 (1488)   Gutenberg  0.968 (189)
+  bernardo     Wikisource 0.350 (197)   Gutenberg  0.537 (123)
+  camilo       Gutenberg  0.945 (2015)   Wikisource 1.000 (109)
+  coelho       Wikisource 0.710 (252)   Gutenberg  0.914 (35)
+  dinis        Gutenberg  0.828 (679)   Wikisource 0.877 (219)
+  herculano    Gutenberg  0.766 (261)   Wikisource 0.841 (126)
+  julia        Gutenberg  0.519 (129)   Wikisource 0.268 (82)
+  lima         Wikisource 0.961 (330)   Gutenberg  0.779 (154)
+  machado      Gutenberg  0.998 (1180)   Wikisource 0.894 (85)
+  Média dos 10 autores: maioritária 0.804, minoritária 0.807
+
+Exatidão em cada obra deixada de fora:
+                                                                 Regressão logística (C=100)  SVM linear (C=1)  Naive Bayes (alpha=0.01)
+author_key work_title                                                                                                                   
+alencar    A Pata da Gazella                                                           0.988             1.000                     0.802
+           A Viuvinha                                                                  0.951             0.951                     0.683
+           Diva                                                                        0.846             0.949                     0.564
+           Encarnação                                                                  1.000             1.000                     0.971
+           Guerra dos Mascates                                                         0.947             0.947                     0.760
+           Iracema                                                                     1.000             0.981                     1.000
+           Lucíola                                                                     0.925             0.953                     0.670
+           O Gaúcho                                                                    1.000             1.000                     0.970
+           O Guarani                                                                   0.937             0.937                     0.795
+           O Sertanejo                                                                 0.995             1.000                     0.955
+           O Tronco do Ipê                                                             0.976             0.982                     0.841
+           Senhora                                                                     0.994             0.994                     0.972
+           Sonhos d'Ouro                                                               0.994             0.989                     0.665
+           Til                                                                         1.000             0.994                     0.988
+           Ubirajara                                                                   1.000             1.000                     0.963
+aluisio    A Mortalha de Alzira                                                        0.899             0.941                     0.773
+           Casa de Pensão                                                              0.995             0.995                     0.968
+           Filomena Borges                                                             1.000             1.000                     0.960
+           Girândola de Amores                                                         0.991             0.991                     0.941
+           Livro de uma Sogra                                                          0.928             0.952                     0.736
+           O Cortiço                                                                   0.958             0.968                     0.481
+           O Coruja                                                                    0.984             0.992                     0.922
+           O Homem                                                                     1.000             1.000                     0.960
+           O Mulato                                                                    0.973             0.982                     0.932
+           Uma Lágrima de Mulher                                                       0.922             0.935                     0.714
+bernardo   A Escrava Isaura                                                            0.244             0.537                     0.089
+           O Ermitão de Muquém                                                         0.179             0.255                     0.019
+           O Seminarista                                                               0.473             0.462                     0.264
+camilo     A Brazileira de Prazins                                                     0.854             0.877                     0.762
+           A Gratidão                                                                  0.412             0.353                     0.735
+           Agulha em Palheiro                                                          0.990             0.990                     0.951
+           Amor de Perdição                                                            1.000             1.000                     0.973
+           Amor de Salvação                                                            1.000             1.000                     0.983
+           Carlota Angela                                                              0.982             0.982                     0.973
+           Estrellas Funestas                                                          1.000             1.000                     0.991
+           Estrellas Propicias                                                         0.990             0.990                     0.971
+           Fanny                                                                       0.427             0.387                     0.573
+           Lagrimas Abençoadas                                                         0.962             0.981                     0.971
+           Novellas do Minho                                                           0.991             0.991                     0.849
+           O Bem e o Mal                                                               1.000             1.000                     0.983
+           O Carrasco de Victor Hugo José Alves                                        0.957             0.957                     0.914
+           O Esqueleto                                                                 0.977             0.984                     0.961
+           O Olho de Vidro                                                             0.979             0.958                     0.896
+           O Regicida                                                                  0.927             0.935                     0.806
+           O Romance d'um Homem Rico                                                   1.000             1.000                     0.977
+           O Sangue                                                                    0.992             0.992                     0.975
+           O que fazem mulheres                                                        1.000             1.000                     0.958
+           Os Brilhantes do Brasileiro                                                 0.991             1.000                     0.780
+caminha    Bom Crioulo                                                                 0.024             0.146                     0.073
+           Tentação                                                                    0.065             0.226                     0.043
+chagas     A Flor Secca                                                                0.075             0.255                     0.009
+           Astucias de Namorada, e Um Melodrama em Santo Thyrso                        0.605             0.684                     0.395
+coelho     Esfinge                                                                     0.892             0.935                     0.516
+           Mysterio do Natal                                                           0.886             0.914                     0.371
+           Turbilhão                                                                   0.302             0.579                     0.226
+dinis      A Morgadinha dos Cannaviaes                                                 0.867             0.884                     0.655
+           As Pupilas do Senhor Reitor                                                 0.863             0.877                     0.548
+           Os Fidalgos da Casa Mourisca                                                0.737             0.769                     0.593
+eca        A Cidade e as Serras                                                        0.988             0.994                     0.944
+           A Illustre Casa de Ramires                                                  0.996             0.996                     0.968
+           A Relíquia                                                                  1.000             1.000                     0.969
+           Contos                                                                      0.963             0.988                     0.804
+           O Crime do Padre Amaro                                                      0.954             0.960                     0.865
+           O Mandarim                                                                  1.000             1.000                     0.957
+           O Primo Bazilio                                                             0.920             0.953                     0.810
+           Prosas Barbaras                                                             0.647             0.741                     0.362
+fialho     A Cidade do Vicio                                                           0.904             0.929                     0.827
+           Aves Migradoras                                                             0.870             0.886                     0.756
+herculano  Eurico, o Presbytero                                                        1.000             1.000                     0.984
+           Lendas e Narrativas II                                                      0.486             0.558                     0.355
+           O Bobo                                                                      0.627             0.841                     0.508
+julia      A Intrusa                                                                   0.426             0.519                     0.085
+           A Viúva Simões                                                              0.183             0.268                     0.024
+lima       Clara dos Anjos                                                             0.791             0.930                     0.757
+           Recordações do Escrivão Isaías Caminha                                      1.000             0.993                     0.934
+           Triste Fim de Polycarpo Quaresma                                            0.766             0.779                     0.403
+           Vida e Morte de M. J. Gonzaga de Sá                                         0.962             0.949                     0.923
+macedo     A Luneta Mágica                                                             0.736             0.845                     0.651
+           A Moreninha                                                                 0.928             0.955                     0.820
+           As Mulheres de Mantilha                                                     0.532             0.779                     0.097
+           O Moço Loiro                                                                0.974             0.989                     0.909
+           Os Dois Amores                                                              0.979             0.988                     0.880
+machado    A Mão e a Luva                                                              1.000             1.000                     1.000
+           Esaú e Jacob                                                                1.000             1.000                     1.000
+           Helena                                                                      1.000             1.000                     1.000
+           Historias sem Data                                                          1.000             1.000                     0.991
+           Memorial de Ayres                                                           1.000             1.000                     0.991
+           Memorias Posthumas de Braz Cubas                                            0.993             1.000                     0.979
+           Papeis Avulsos                                                              0.960             0.984                     0.921
+           Quincas Borba                                                               0.994             1.000                     0.989
+           Ressurreição                                                                0.835             0.894                     0.600
+           Yayá Garcia                                                                 1.000             1.000                     0.992
+osorio     Ambições                                                                    0.183             0.433                     0.250
+           Infelizes                                                                   0.500             0.571                     0.238
+pimentel   A Ultima Ceia do Doutor Fausto                                              0.640             0.640                     0.800
+           Historias de Reis e Principes                                               0.536             0.517                     0.510
+           Idyllios á Beira d'Agua                                                     0.278             0.304                     0.215
+           Noites de Cintra                                                            0.592             0.592                     0.395
+           O Annel Mysterioso                                                          0.618             0.588                     0.405
+tavora     O Cabeleira                                                                 0.927             0.960                     0.895
+           O Matuto                                                                    0.961             0.972                     0.944
+           O Sacrifício                                                                0.380             0.565                     0.102
+teixeira   A Nossa Gente                                                               0.545             0.703                     0.257
+           Novos Contos                                                                0.566             0.592                     0.316
