@@ -1,0 +1,19 @@
+Sem nomes próprios (text_norm): 3883 nomes encontrados; 165567 palavras trocadas por ZZZ (2.8% das palavras).
+Os 30 mais frequentes: Deus, Maria, João, Jorge, José, Luiz, Lisboa, Gonçalo, Luiza, Berta, Margarida, Henrique, Miguel, Francisco, Antonio, Pedro, Portugal, Manuel, Paulo, Alvaro, Augusto, Ricardo, Porto, Fernando, Amelia, Amaro, Félix, Jesus, Ana, Peri
+Sem acentos: tira também o til e a cedilha (é -> e, ã -> a, ç -> c).
+
+F1-macro na validação por obra [intervalo de 95 %, reamostrando obras] · obras inteiras certas por votação:
+                                  SVM linear (palavras e bigramas)        SVM linear (caracteres)         SVM linear (embeddings)
+original                             0.554 [0.506, 0.593] · 84/104  0.647 [0.604, 0.677] · 89/104   0.701 [0.666, 0.728] · 99/104
+normalizada                          0.568 [0.527, 0.606] · 87/104  0.656 [0.617, 0.682] · 92/104  0.703 [0.670, 0.731] · 100/104
+sem nomes                            0.595 [0.551, 0.633] · 85/104  0.727 [0.689, 0.756] · 97/104  0.733 [0.696, 0.760] · 101/104
+normalizada sem nomes                0.615 [0.577, 0.651] · 88/104  0.739 [0.705, 0.765] · 97/104  0.743 [0.710, 0.771] · 101/104
+normalizada sem nomes nem acentos    0.646 [0.613, 0.684] · 91/104  0.765 [0.736, 0.790] · 99/104  0.753 [0.724, 0.781] · 102/104
+
+Exatidão (excertos certos):
+                                   SVM linear (palavras e bigramas)  SVM linear (caracteres)  SVM linear (embeddings)
+original                                                      0.759                    0.804                    0.818
+normalizada                                                   0.777                    0.816                    0.822
+sem nomes                                                     0.785                    0.850                    0.834
+normalizada sem nomes                                         0.805                    0.861                    0.843
+normalizada sem nomes nem acentos                             0.826                    0.878                    0.849

@@ -84,8 +84,8 @@ VERSAO_PRINCIPAL = "normalizada sem nomes nem acentos"
 # Passos 4, 5 e 6: o melhor modelo de cada representação nos passos 3 e 7 (representação, classificador, valor),
 # na versão principal (18-11). Se o corpus ou a versão principal mudarem, correr de novo os passos 2, 3 e 7 e
 # atualizar esta lista.
-FINALISTAS = [("palavras e bigramas", "Naive Bayes", 0.01), ("caracteres", "SVM linear", 1),
-              ("palavras funcionais", "SVM linear", 1), ("embeddings", "SVM linear", 0.001)]
+FINALISTAS = [("palavras e bigramas", "SVM linear", 0.1), ("caracteres", "SVM linear", 1),
+              ("palavras funcionais", "SVM linear", 1), ("embeddings", "SVM linear", 0.01)]
 # A lista de palavras funcionais está na grafia atual e sem acentos: só se aplica à versão principal,
 # por isso fica fora da ablação do passo 4.
 SO_TEXTO_NORMALIZADO = {"palavras funcionais"}
@@ -94,8 +94,8 @@ SO_TEXTO_NORMALIZADO = {"palavras funcionais"}
 # O primeiro é o principal: o de melhor F1-macro no desenvolvimento, na versão principal. Os outros (a melhor
 # representação alternativa e a de palavras funcionais) são reportados para comparação.
 # O teste só corre depois de o grupo aprovar esta lista e pôr TESTE_APROVADO = True.
-# Proposta de 18-11 (por aprovar): caracteres 0,827 no desenvolvimento, embeddings 0,823, palavras funcionais 0,551.
-MODELOS_TESTE = [("caracteres", "SVM linear", 1), ("embeddings", "SVM linear", 0.001),
+# Proposta de 01-12 (por aprovar): caracteres 0,765 no desenvolvimento, embeddings 0,753, palavras funcionais 0,342.
+MODELOS_TESTE = [("caracteres", "SVM linear", 1), ("embeddings", "SVM linear", 0.01),
                  ("palavras funcionais", "SVM linear", 1)]
 TESTE_APROVADO = False
 

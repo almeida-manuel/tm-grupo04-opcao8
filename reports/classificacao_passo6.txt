@@ -1,0 +1,65 @@
+Os 15 atributos com mais peso em cada autor (treino com os 13928 excertos, texto normalizada sem nomes nem acentos).
+Nos n-gramas de caracteres, «_» marca o espaço no início ou no fim de uma palavra.
+
+SVM linear (palavras e bigramas):
+  alencar    de_sua · moca · capitao_mor · capitao · a_moca · de_seu · menina · flor · indio · essa · a_menina · gaucho · dessa · o_indio · guerreiro
+  aluisio    zzz_rosa · coruja · afinal · defronte · coqueiro · coisa · lado · o_coruja · diabo · ao_lado · comendador · ah · logo · ai · muito
+  bernardo   seo · meo · escrava · seos · de_seo · cacique · o_seo · teo · uma_escrava · senhor_zzz · meo_pae · tabas · meos · salao · estrangeiro
+  camilo     zzz_de · pae · e_disse · de_zzz · zzz_zzz · esposa · domingos_leite · lagrimas · vossa · zzz_da · convento · marido · anos · lh · que_eu
+  caminha    bom_crioulo · crioulo · d_branca · secretario · branca · grumete · bacharel · o_bacharel · o_secretario · do_secretario · bom · visconde · o_grumete · marinheiro · numa
+  chagas     condessa · d_zzz · senhora_d · a_condessa · do_rosario · meu_marido · minha_senhora · senhora · d · minha · tornei_eu · forma · rosario · me · tornei
+  coelho     dona_zzz · miss · miss_zzz · dona · pos_se · pos · de_olhos · vosmece · a_negra · mamae · negra · mesa · houvesse · mulato · olhos
+  dinis      reitor · aldeia · o_reitor · clara · morgadinha · casa_mourisca · conselheiro · herbanario · o_conselheiro · a_morgadinha · mourisca · d_victoria · zzz_semana · quasi · rapariga
+  eca        dum · duma · snr · parocho · numa · sob · num · entao · emfim · snr_a · titi · tam · torre · conego · com_uma
+  fialho     inda · num · numa · oiro · dum · esculptor · banda · co · o_esculptor · marqueza · grandes · marquez · vinham · nas · pondo
+  herculano  cavaleiro · cavaleiros · prior · conde · godos · o_cavaleiro · arabes · moleiro · padre_prior · vos · infante · de_armas · armas · porque · dous
+  julia      gloria · filha · baroneza · a_baroneza · viuva · governante · a_viuva · sinha · ela · o_rosas · moca · sogra · rosas · minha_filha · neta
+  lima       quaresma · major · jornal · o_major · jornais · doutor · general · violao · voce · redacao · quase · a_sua · diretor · grandes · um_pouco
+  macedo     bela · enfim · vice_rei · luneta · vice · mancebo · oh · visao_do · magica · a_bela · bela_orfa · portanto · jovem · pois · conde_da
+  machado    cousa · dous · cousas · ou · alguma_cousa · nada · era · veiu · alguns · outra · mas · minutos · nem · moca · viuva
+  osorio     viscondessa · candida · a_viscondessa · a_candida · visconde · bela · pilar · quasi · a_pilar · numa · o_visconde · o_zzz · duma · num · cura
+  pimentel   graca_zzz · zzz_zzz · graca · imperatriz · francezes · frei_domingos · rei · rainha · augusta · a_imperatriz · imperador · em_zzz · principe · princeza · vivandeira
+  tavora     engenho · cabeleira · si · o_cabeleira · coelho · do_engenho · sargento_mor · sinao · matuto · mascates · sargento · lugar · de_engenho · bandido · dentro
+  teixeira   dum · do_corcovado · corcovado · lhes · duma · corpo · porem · ceu · num · egreja · juncto · centuriao · coisas · penedias · pregador
+
+SVM linear (caracteres):
+  alencar    _ess · _moc · ssa_ · moc · ;_ · meni · alhe · tao- · itao · dess · _cou · ao-m · moca · nina · rrei
+  aluisio    _e,_ · _e, · _lad · defr · efro · _so_ · o!_ · !_ · afin · ?.. · efr · _afi · o! · ?... · ?.
+  bernardo   _seo · seo · seo_ · eo_ · _meo · meo · meo_ · seos · eos_ · semi · aciq · ciq · ciqu · taba · adre
+  camilo     '-l · '- · -dis · oens · _eu_ · _eu · ...- · ..-- · ..- · _pae · arta · rimo · a'- · --di · a'-l
+  caminha    om-c · m-cr · bach · -cri · bom- · om- · oulo · secr · m-c · hare · ioul · cret · crio · rel_ · ecre
+  chagas     _d._ · _d. · d._ · d. · _tia · minh · osar · h!_ · dess · torn · _min · rma_ · _tor · h! · rnou
+  coelho     _e,_ · _e, · ndo, · iss_ · ss_ · ona_ · ndo- · do- · do-o · mesa · hand · o-o · dona · o-me · ulat
+  dinis      itor · _ald · ldei · _rei · ract · morg · deia · act · quas · mane · gadi · herb · ct · _poi · alde
+  eca        _dum · dum · dum_ · ocho · a:_ · a: · :_ · ntao · aroc · --e_ · -e_ · s: · s:_ · duma · titi
+  fialho     marq · h, · h,_ · oir · quez · _num · crea · num · _art · endo · numa · boca · beci · indo · ptor
+  herculano  leir · alei · alev · anct · sanc · vale · nct · olei · prio · rior · lei · _god · ncto · aval · cond
+  julia      a... · a.. · iuv · viuv · iuva · ?!_ · uva_ · s... · s.. · .. · glor · o... · o.. · ..._ · .._
+  lima       uare · resm · jor · ares · _e,_ · _e, · modi · utor · u" · ubu · seu" · eu" · eu"_ · eral · u"_
+  macedo     bela · ?.. · ?. · ?... · avao · _lun · nfim · _bel · lun · unet · lune · :_ · e-r · enfi · e-re
+  machado    ,- · ,-- · ous · dous · cous · _cou · ous_ · _ou_ · _era · ousa · o; · o;_ · _er · _nad · _mas
+  osorio     _--" · --" · -" · visc · isco · -"e · --"e · bela · numa · !.. · !. · uasi · ?!.. · ?!. · !...
+  pimentel   cez · ncez · aca_ · ceza · rei_ · ratr · _rei · _dum · _ane · rain · dum · uque · duq · duqu · sold
+  tavora     _si_ · genh · si_ · enge · elei · ngen · coel · _coe · atut · matu · bele · _eng · inao · leir · ndic
+  teixeira   dum · _dum · dum_ · ened · rem_ · ned · _rab · crea · pore · orem · cto_ · _eg · eant · dean · ampl
+
+SVM linear (palavras funcionais):
+  alencar    o · se · um · que · uma · nao · sua · essa · do · como · a · tinha · esse · quando · seu
+  aluisio    e · se · de · muito · so · ja · tiveramos · aquilo · mais · lhe · estivessem · sem · um · por · seria
+  bernardo   e · em · mais · sua · entre · te · por · tuas · teria · lhe · estou · se · pelas · nem · tambem
+  camilo     de · lhe · da · que · com · sua · eu · do · ser · houveram · sejamos · as · hajam · em · minha
+  caminha    o · nao · uma · de · no · muito · um · estivessemos · do · numa · como · houvessem · voces · num · mesmo
+  chagas     se · que · estejamos · me · minha · os · esse · das · essas · tinhamos · estava · lhe · essa · mas · nosso
+  coelho     a · em · com · se · como · um · houvesse · os · as · e · foi · eu · quando · tenho · uma
+  dinis      que · lhe · para · por · mais · a · isso · ja · se · estas · esta · aquelas · quem · isto · este
+  eca        com · o · mas · uma · na · numa · eu · num · as · muito · depois · tu · nosso · um · aquela
+  fialho     de · e · em · na · sem · por · numa · num · lhe · nos · essa · nas · estiveram · houvera · mesmo
+  herculano  o · do · que · houvera · dos · estejam · vos · ao · os · houveram · e · nos · houvessem · eramos · pelas
+  julia      a · ela · para · aquilo · teremos · tua · serao · seu · tivemos · tivesse · sejam · tivessemos · minha · tivessem · terei
+  lima       e · nao · sua · ele · estivessemos · aquelas · tinha · voce · nossa · ha · houve · um · era · tive · fomos
+  macedo     e · se · que · seus · eu · mesmo · minha · tambem · seu · ou · estava · teremos · suas · tinha · tenhamos
+  machado    nao · mas · a · era · lhe · um · ou · foi · e · ele · nem · eramos · houver · eram · tambem
+  osorio     que · a · como · numa · num · para · mais · seriamos · terao · muito · nao · pelo · pela · ja · seriam
+  pimentel   que · a · de · estiveramos · tivemos · houvermos · haver · fomos · estivessemos · o · da · tiveram · como · numa · serei
+  tavora     por · que · para · nao · em · tinha · esta · estas · estava · do · seu · tinham · das · tenhamos · este
+  teixeira   para · era · como · num · fossemos · no · lhes · se · teriam · o · tenho · lhe · com · isso · este
