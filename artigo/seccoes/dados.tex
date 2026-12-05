@@ -30,6 +30,22 @@ Lei n.º~9.610/1998, art.~41.}. O último dos 19 autores a morrer foi Ana de Cas
 as obras estão em domínio público. O repositório não redistribui os textos: o script que constrói o corpus
 descarrega-os das duas fontes.
 
+% Parágrafo escrito a 05-12-2026 (Manuel, com o Claude Code) a partir dos ficheiros do Carlos em Projeto IIA/
+% (notebooks 02 e 06; results/metrics/comparacao_classificacao_final.csv e
+% comparacao_modelos_leave_one_work_out.csv). CONFIRMAR (Carlos): os números, que o texto vem de OCR, e a
+% descrição. Se a pasta mudar de nome, mudar a última frase.
+Para ter mais obras de treino, experimentou-se também uma terceira fonte: a Biblioteca Nacional Digital, da
+Biblioteca Nacional de Portugal. Reuniram-se 30 obras de 11 autores portugueses, com cerca de 1,9 milhões de
+palavras, com o texto extraído dos PDFs das obras digitalizadas. Deixando de fora uma obra de cada vez (nos oito
+autores com mais de uma obra), um SVM com n-gramas de caracteres obteve um F1-macro de 0,70, à frente das
+representações de palavras e de lemas, como no nosso corpus. A fonte não entrou no corpus por três razões. Só três
+dos 11 autores coincidem com os nossos (Camilo Castelo Branco, Júlio Dinis e Eça de Queirós) e, das suas dez
+obras, oito já estavam no corpus, uma delas a obra de teste de Júlio Dinis; as novas eram duas, ambas de Camilo,
+que já era o autor com mais excertos. O texto extraído dos PDFs traz os erros do reconhecimento ótico de
+caracteres, que as transcrições revistas das outras duas fontes não têm. E a recomendação era juntar autores de
+outras nacionalidades, enquanto esta fonte só tinha autores portugueses. Os cadernos e os resultados desta
+tentativa estão no repositório, na pasta \texttt{Projeto IIA/}.
+
 \subsection{Construção dos documentos e divisão}
 
 Em cada obra manteve-se apenas o texto entre a primeira e a última frase do autor. Ficam de fora as folhas de
