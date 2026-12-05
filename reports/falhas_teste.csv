@@ -1,31 +1,61 @@
-excerpt_id,work_title,author_key,previsto,n_words,arcaico_por_mil,zzz_por_mil,pais_verdadeiro,pais_previsto,fonte_excerto,fonte_previsto,tipo_obra,tipo_previsto,c_pais,c_fonte,c_obra,c_comprimento,c_ortografia,c_zzz,c_tipo
-10002100-0019,O Garimpeiro,bernardo,alencar,464,2.100840336134454,8.620689655172415,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
-10002100-0024,O Garimpeiro,bernardo,alencar,417,0.0,31.17505995203837,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
-10002100-0044,O Garimpeiro,bernardo,alencar,409,0.0,17.114914425427873,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
-10002100-0045,O Garimpeiro,bernardo,lima,442,0.0,11.312217194570136,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
-10002100-0073,O Garimpeiro,bernardo,macedo,357,0.0,19.607843137254903,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
-10002100-0089,O Garimpeiro,bernardo,aluisio,416,2.4038461538461537,26.442307692307693,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
-10007963-0088,A Normalista,caminha,aluisio,409,0.0,29.339853300733495,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,False,False
-10007963-0094,A Normalista,caminha,aluisio,424,0.0,25.943396226415093,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,False,False
-10007963-0096,A Normalista,caminha,aluisio,421,0.0,16.6270783847981,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,False,False
-10007963-0102,A Normalista,caminha,aluisio,404,0.0,34.65346534653465,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,True,False
-10007963-0128,A Normalista,caminha,aluisio,405,0.0,51.851851851851855,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,True,False
-17927-0026,A Queda d'um Anjo,camilo,pimentel,407,47.50593824228029,41.76904176904177,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
-23400-0033,A Lenda da Meia-Noite,chagas,herculano,492,56.0,16.260162601626018,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
-23400-0069,A Lenda da Meia-Noite,chagas,osorio,414,44.18604651162791,12.077294685990339,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
-23400-0078,A Lenda da Meia-Noite,chagas,osorio,410,49.549549549549546,7.317073170731708,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
-40409-0324,Os Maias,eca,pimentel,400,51.344743276283616,47.5,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
-62574-0064,A Guerrilha de Frei Simão,pimentel,camilo,403,54.89260143198091,74.44168734491315,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
-62574-0089,A Guerrilha de Frei Simão,pimentel,teixeira,424,42.410714285714285,23.58490566037736,PT,PT,gutenberg,gutenberg,novel,collection,False,False,False,False,True,False,True
-63034-0040,Comedia do Campo III,teixeira,camilo,357,72.19251336898395,16.80672268907563,PT,PT,gutenberg,gutenberg,collection,novel,False,False,False,False,True,False,True
-63034-0088,Comedia do Campo III,teixeira,dinis,340,30.64066852367688,11.764705882352942,PT,PT,gutenberg,gutenberg,collection,novel,False,False,False,False,False,False,True
-69229-0006,A Fallencia,julia,lima,419,68.39622641509433,31.026252983293556,BR,BR,gutenberg,wikisource,novel,novel,False,True,False,False,True,True,False
-69229-0131,A Fallencia,julia,eca,412,65.72769953051643,50.970873786407765,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,True,False
-69229-0147,A Fallencia,julia,camilo,418,46.18937644341801,31.10047846889952,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,True,False
-69229-0150,A Fallencia,julia,teixeira,409,47.7326968973747,29.339853300733495,BR,PT,gutenberg,gutenberg,novel,collection,True,False,False,False,True,False,True
-70121-0000,A Capital Federal,coelho,camilo,451,37.362637362637365,26.607538802660756,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,False,False,False
-70121-0039,A Capital Federal,coelho,eca,413,40.86538461538461,14.527845036319613,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,False,False
-70121-0044,A Capital Federal,coelho,pimentel,416,48.95104895104895,4.8076923076923075,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,False,False
-70121-0063,A Capital Federal,coelho,lima,440,60.267857142857146,11.363636363636363,BR,BR,gutenberg,wikisource,novel,novel,False,True,False,False,True,False,False
-70121-0083,A Capital Federal,coelho,eca,404,55.8252427184466,24.752475247524753,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,False,False
-70819-0018,Contos,fialho,eca,412,55.29953917050691,24.271844660194176,PT,PT,gutenberg,gutenberg,collection,novel,False,False,False,False,True,False,True
+excerpt_id,work_title,author_key,previsto,errado,n_words,arcaico_por_mil,zzz_por_mil,pais_verdadeiro,pais_previsto,fonte_excerto,fonte_previsto,tipo_obra,tipo_previsto,c_pais,c_fonte,c_obra,c_comprimento,c_ortografia,c_zzz,c_tipo
+10002100-0019,O Garimpeiro,bernardo,alencar,True,464,2.100840336134454,8.620689655172415,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10002100-0024,O Garimpeiro,bernardo,alencar,True,417,0.0,31.17505995203837,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
+10002100-0044,O Garimpeiro,bernardo,alencar,True,409,0.0,17.114914425427873,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10002100-0045,O Garimpeiro,bernardo,lima,True,442,0.0,11.312217194570136,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10002100-0073,O Garimpeiro,bernardo,macedo,True,357,0.0,19.607843137254903,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10002100-0089,O Garimpeiro,bernardo,aluisio,True,416,2.4038461538461537,26.442307692307693,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10007963-0088,A Normalista,caminha,aluisio,True,409,0.0,29.339853300733495,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,False,False
+10007963-0094,A Normalista,caminha,aluisio,True,424,0.0,25.943396226415093,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,False,False
+10007963-0096,A Normalista,caminha,aluisio,True,421,0.0,16.6270783847981,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,False,False
+10007963-0102,A Normalista,caminha,aluisio,True,404,0.0,34.65346534653465,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,True,False
+10007963-0128,A Normalista,caminha,aluisio,True,405,0.0,51.851851851851855,BR,BR,wikisource,wikisource,novel,novel,False,False,True,False,False,True,False
+17927-0026,A Queda d'um Anjo,camilo,pimentel,True,407,47.50593824228029,41.76904176904177,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+23400-0033,A Lenda da Meia-Noite,chagas,herculano,True,492,56.0,16.260162601626018,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
+23400-0069,A Lenda da Meia-Noite,chagas,osorio,True,414,44.18604651162791,12.077294685990339,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
+23400-0078,A Lenda da Meia-Noite,chagas,osorio,True,410,49.549549549549546,7.317073170731708,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
+40409-0324,Os Maias,eca,pimentel,True,400,51.344743276283616,47.5,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+62574-0064,A Guerrilha de Frei Simão,pimentel,camilo,True,403,54.89260143198091,74.44168734491315,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+62574-0089,A Guerrilha de Frei Simão,pimentel,teixeira,True,424,42.410714285714285,23.58490566037736,PT,PT,gutenberg,gutenberg,novel,collection,False,False,False,False,True,False,True
+63034-0040,Comedia do Campo III,teixeira,camilo,True,357,72.19251336898395,16.80672268907563,PT,PT,gutenberg,gutenberg,collection,novel,False,False,False,False,True,False,True
+63034-0088,Comedia do Campo III,teixeira,dinis,True,340,30.64066852367688,11.764705882352942,PT,PT,gutenberg,gutenberg,collection,novel,False,False,False,False,False,False,True
+69229-0006,A Fallencia,julia,lima,True,419,68.39622641509433,31.026252983293556,BR,BR,gutenberg,wikisource,novel,novel,False,True,False,False,True,True,False
+69229-0131,A Fallencia,julia,eca,True,412,65.72769953051643,50.970873786407765,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,True,False
+69229-0147,A Fallencia,julia,camilo,True,418,46.18937644341801,31.10047846889952,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,True,False
+69229-0150,A Fallencia,julia,teixeira,True,409,47.7326968973747,29.339853300733495,BR,PT,gutenberg,gutenberg,novel,collection,True,False,False,False,True,False,True
+70121-0000,A Capital Federal,coelho,camilo,True,451,37.362637362637365,26.607538802660756,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,False,False,False
+70121-0039,A Capital Federal,coelho,eca,True,413,40.86538461538461,14.527845036319613,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,False,False
+70121-0044,A Capital Federal,coelho,pimentel,True,416,48.95104895104895,4.8076923076923075,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,False,False
+70121-0063,A Capital Federal,coelho,lima,True,440,60.267857142857146,11.363636363636363,BR,BR,gutenberg,wikisource,novel,novel,False,True,False,False,True,False,False
+70121-0083,A Capital Federal,coelho,eca,True,404,55.8252427184466,24.752475247524753,BR,PT,gutenberg,gutenberg,novel,novel,True,False,False,False,True,False,False
+70819-0018,Contos,fialho,eca,True,412,55.29953917050691,24.271844660194176,PT,PT,gutenberg,gutenberg,collection,novel,False,False,False,False,True,False,True
+10002100-0013,O Garimpeiro,bernardo,bernardo,False,412,0.0,21.844660194174757,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10016308-0036,A Condessa Vésper,aluisio,aluisio,False,414,7.1258907363420425,50.72463768115942,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
+10016308-0127,A Condessa Vésper,aluisio,aluisio,False,417,0.0,47.961630695443645,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
+10018442-0038,As Vítimas-Algozes,macedo,macedo,False,409,0.0,48.899755501222494,BR,BR,wikisource,wikisource,collection,novel,False,False,False,False,False,True,True
+10018442-0071,As Vítimas-Algozes,macedo,macedo,False,404,0.0,32.17821782178218,BR,BR,wikisource,wikisource,collection,novel,False,False,False,False,False,True,True
+10018442-0115,As Vítimas-Algozes,macedo,macedo,False,437,0.0,27.45995423340961,BR,BR,wikisource,wikisource,collection,novel,False,False,False,False,False,False,True
+10018442-0141,As Vítimas-Algozes,macedo,macedo,False,405,0.0,34.5679012345679,BR,BR,wikisource,wikisource,collection,novel,False,False,False,False,False,True,True
+10018442-0176,As Vítimas-Algozes,macedo,macedo,False,437,0.0,54.91990846681922,BR,BR,wikisource,wikisource,collection,novel,False,False,False,False,False,True,True
+10028902-0114,Numa e a Ninfa,lima,lima,False,403,0.0,39.702233250620345,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
+10028902-0130,Numa e a Ninfa,lima,lima,False,423,2.3255813953488373,49.645390070921984,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
+10028902-0178,Numa e a Ninfa,lima,lima,False,448,0.0,15.625,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,False,False
+10030844-0135,Lourenço,tavora,tavora,False,456,0.0,37.280701754385966,BR,BR,wikisource,wikisource,novel,novel,False,False,False,False,False,True,False
+16443-0114,Uma Família Ingleza,dinis,dinis,False,408,86.65105386416862,44.11764705882353,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+17927-0023,A Queda d'um Anjo,camilo,camilo,False,403,33.333333333333336,19.851116625310173,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,False,False,False
+17927-0027,A Queda d'um Anjo,camilo,camilo,False,418,46.403712296983755,38.27751196172249,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+17927-0055,A Queda d'um Anjo,camilo,camilo,False,464,47.916666666666664,28.017241379310345,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
+17927-0078,A Queda d'um Anjo,camilo,camilo,False,412,46.2962962962963,14.563106796116505,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
+40409-0004,Os Maias,eca,eca,False,347,60.43956043956044,23.054755043227665,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,False,False
+40409-0046,Os Maias,eca,eca,False,401,72.11538461538461,32.418952618453865,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+40409-0094,Os Maias,eca,eca,False,419,41.76334106728538,52.50596658711217,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+40409-0214,Os Maias,eca,eca,False,444,55.06607929515418,40.54054054054054,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+40409-0225,Os Maias,eca,eca,False,436,58.8235294117647,48.1651376146789,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+40409-0330,Os Maias,eca,eca,False,403,58.8235294117647,52.10918114143921,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+44540-0002,Cinco Minutos,alencar,alencar,False,409,42.857142857142854,14.669926650366747,BR,BR,gutenberg,wikisource,novel,novel,False,True,False,False,True,False,False
+55752-0091,Dom Casmurro,machado,machado,False,405,45.78313253012048,29.62962962962963,BR,BR,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+62574-0088,A Guerrilha de Frei Simão,pimentel,pimentel,False,400,63.981042654028435,32.5,PT,PT,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+63034-0083,Comedia do Campo III,teixeira,teixeira,False,305,48.701298701298704,3.278688524590164,PT,PT,gutenberg,gutenberg,collection,collection,False,False,False,False,True,False,False
+69229-0101,A Fallencia,julia,julia,False,402,48.19277108433735,32.33830845771144,BR,BR,gutenberg,gutenberg,novel,novel,False,False,False,False,True,True,False
+70121-0057,A Capital Federal,coelho,coelho,False,418,29.27927927927928,9.569377990430622,BR,BR,gutenberg,wikisource,novel,novel,False,True,False,False,False,False,False
+70819-0174,Contos,fialho,fialho,False,423,29.680365296803654,2.3640661938534278,PT,PT,gutenberg,gutenberg,collection,collection,False,False,False,False,False,False,False

@@ -59,6 +59,11 @@ representações diferentes do mesmo texto, na mesma máquina). Falhas comuns a 
 diferentes são as duras, e são elas que dizem o que falta. A segunda é a
 linha de referência: as mesmas categorias medidas em 30 excertos \emph{certos}, escolhidos pela mesma
 regra, para saber se uma categoria é mesmo um fator de erro ou só uma característica do corpus.
+% Frase acrescentada a 05-12-2026 (Manuel, com o Claude Code) com a correção do falhas.py; rever (Carlos).
+Na primeira versão do \texttt{falhas.py}, as categorias só se mediam nos excertos errados, e a linha de
+referência dava sempre zero. Demos por isso ao ler o primeiro relatório, já depois do teste, e corrigimos a
+05-12-2026: as categorias passaram a medir-se em todos os excertos de teste, e cada uma compara-se também com
+todos os errados e todos os certos do teste. As categorias, os cortes e os excertos sorteados ficaram iguais.
 % A COMPLETAR (teste): as duas comparações.
 
 \subsection{O que as falhas mostram}

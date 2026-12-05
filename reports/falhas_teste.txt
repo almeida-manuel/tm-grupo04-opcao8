@@ -1,28 +1,22 @@
 Análise de falhas do teste final (gerado por falhas.py)
 Categorias fixadas a 01-12-2026 e regra de escolha a 05-12-2026, antes do teste: ver o cabeçalho do falhas.py
+Correção de 05-12-2026, depois do teste: as categorias passam a medir-se em todos os excertos (antes, só nos errados, e a linha de referência dava sempre 0); categorias, cortes e sorteio iguais.
 Regra: 30 falhas do modelo principal sorteadas com a semente 20261031; e 30 excertos certos, sorteados da mesma maneira, como linha de referência.
 
 Teste: 3196 excertos de 19 obras. Errados pelo modelo principal: 358 (11.2 %).
 
-As 30 falhas analisadas: 30 excertos (0.9 % do teste)
-  pais           7  (23 %) vs 78 no teste todo
-  fonte          2  (7 %) vs 67 no teste todo
-  obra           5  (17 %) vs 97 no teste todo
-  comprimento    0  (0 %) vs 1 no teste todo
-  ortografia    17  (57 %) vs 152 no teste todo
-  zzz            9  (30 %) vs 146 no teste todo
-  tipo           5  (17 %) vs 63 no teste todo
-  mediana do teste: ortografia antiga 40.7 por mil, ZZZ 29.3 por mil
-
-Os 30 excertos certos de referência: 30 excertos (0.9 % do teste)
-  pais           0  (0 %) vs 78 no teste todo
-  fonte          0  (0 %) vs 67 no teste todo
-  obra           0  (0 %) vs 97 no teste todo
-  comprimento    0  (0 %) vs 1 no teste todo
-  ortografia     0  (0 %) vs 152 no teste todo
-  zzz            0  (0 %) vs 146 no teste todo
-  tipo           0  (0 %) vs 63 no teste todo
-  mediana do teste: ortografia antiga 40.7 por mil, ZZZ 29.3 por mil
+Categorias (não exclusivas): excertos com a categoria em cada grupo
+                          sorteados                     teste todo          
+  categoria         30 falhas      30 certos    358 errados    2838 certos
+  pais               7 (23 %)        0 (0 %)      78 (22 %)        0 (0 %)
+  fonte               2 (7 %)        2 (7 %)      67 (19 %)       86 (3 %)
+  obra               5 (17 %)        0 (0 %)      97 (27 %)       44 (2 %)
+  comprimento         0 (0 %)        0 (0 %)        1 (0 %)        0 (0 %)
+  ortografia        17 (57 %)      15 (50 %)     152 (42 %)    1446 (51 %)
+  zzz                9 (30 %)      19 (63 %)     146 (41 %)    1451 (51 %)
+  tipo               5 (17 %)       5 (17 %)      63 (18 %)     446 (16 %)
+  mediana do teste: ortografia antiga 40.7 por mil, ZZZ 29.3 por mil (por definição, cerca de metade do teste fica acima)
+  país só pode acontecer num erro: num excerto certo, o autor previsto é o verdadeiro
 
 Sobreposição com os modelos de comparação (das falhas escolhidas):
   previsto SVM linear (embeddings, 0.01)         também erra em 10 de 30

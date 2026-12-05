@@ -22,6 +22,14 @@ QUEM É ESCOLHIDO
   ficariam enviesadas. O sorteio dá a cada falha a mesma probabilidade e repete-se igual em
   qualquer computador.
 
+CORREÇÃO DE 05-12-2026, DEPOIS DO TESTE (commit à parte; dita na Discussão do artigo)
+  Até aqui cada categoria era «errado & ...»: só se media nos excertos errados. Os 30 certos de
+  referência davam sempre 0 em tudo, e a linha de referência não comparava nada. Deu-se por isso ao
+  ler o primeiro relatório. Agora as categorias medem-se em todos os excertos de teste, e o relatório
+  compara as 30 falhas com os 30 certos e com todos os errados e todos os certos do teste. Não mudam
+  as categorias, os cortes (as medianas) nem os excertos sorteados. País só pode acontecer num erro:
+  num excerto certo, o autor previsto é o verdadeiro.
+
 CATEGORIAS (não exclusivas: uma falha pode ter três; as medianas são as do conjunto de teste)
   país         o autor previsto é do outro país (Portugal/Brasil), do corpus.yaml
   fonte        a fonte do excerto (Gutenberg < 10 000 000 / Wikisource) é diferente da fonte com
@@ -34,7 +42,8 @@ CATEGORIAS (não exclusivas: uma falha pode ter três; as medianas são as do co
 
 SAÍDA
   reports/falhas_teste.txt  o relatório para ler e para citar na Discussão
-  reports/falhas_teste.csv  as falhas com as categorias, uma linha por excerto
+  reports/falhas_teste.csv  as 30 falhas e os 30 certos de referência com as categorias, uma linha
+                            por excerto (coluna `errado`)
 
 Os excertos aparecem truncados a 240 caracteres: o suficiente para ler a falha, sem reproduzir as
 obras de teste no repositório (ver artigo/seccoes/etica.tex).
@@ -118,13 +127,14 @@ def prepara() -> tuple[pd.DataFrame, dict[str, float]]:
 
     # os cortes «acima da mediana» definem-se aqui, uma vez, sobre o teste todo
     cortes = {"arcaico": mediana(df["arcaico_por_mil"]), "zzz": mediana(df["zzz_por_mil"])}
-    df["c_pais"] = df["errado"] & (df["pais_verdadeiro"] != df["pais_previsto"])
-    df["c_fonte"] = df["errado"] & df["fonte_previsto"].notna() & (df["fonte_excerto"] != df["fonte_previsto"])
-    df["c_obra"] = df["errado"] & df["obra_muito_mal"]
-    df["c_comprimento"] = df["errado"] & ((df["n_words"] < CURTO) | (df["n_words"] > LONGO))
-    df["c_ortografia"] = df["errado"] & (df["arcaico_por_mil"] > cortes["arcaico"])
-    df["c_zzz"] = df["errado"] & (df["zzz_por_mil"] > cortes["zzz"])
-    df["c_tipo"] = df["errado"] & df["tipo_previsto"].notna() & (df["tipo_obra"] != df["tipo_previsto"])
+    # medidas em TODOS os excertos, certos e errados (correção de 05-12, ver o cabeçalho)
+    df["c_pais"] = df["pais_verdadeiro"] != df["pais_previsto"]
+    df["c_fonte"] = df["fonte_previsto"].notna() & (df["fonte_excerto"] != df["fonte_previsto"])
+    df["c_obra"] = df["obra_muito_mal"]
+    df["c_comprimento"] = (df["n_words"] < CURTO) | (df["n_words"] > LONGO)
+    df["c_ortografia"] = df["arcaico_por_mil"] > cortes["arcaico"]
+    df["c_zzz"] = df["zzz_por_mil"] > cortes["zzz"]
+    df["c_tipo"] = df["tipo_previsto"].notna() & (df["tipo_obra"] != df["tipo_previsto"])
     df = df.sort_values("excerpt_id", kind="stable").reset_index(drop=True)
     return df, cortes
 
@@ -148,14 +158,23 @@ def escolhe(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return sorteia(df[df["errado"]]), sorteia(df[~df["errado"]])
 
 
-def contagens(df: pd.DataFrame, grupo: pd.DataFrame, nome: str, cortes: dict[str, float]) -> list[str]:
-    linhas = [f"{nome}: {len(grupo)} excertos ({100 * len(grupo) / max(len(df), 1):.1f} % do teste)"]
+def contagens(df: pd.DataFrame, falhas: pd.DataFrame, certos: pd.DataFrame, cortes: dict[str, float]) -> list[str]:
+    """Cada categoria nas falhas e nos certos sorteados, e em todos os errados e todos os certos do teste."""
+    grupos = [(f"{len(falhas)} falhas", falhas), (f"{len(certos)} certos", certos),
+              (f"{int(df['errado'].sum())} errados", df[df["errado"]]),
+              (f"{int((~df['errado']).sum())} certos", df[~df["errado"]])]
+    linhas = ["Categorias (não exclusivas): excertos com a categoria em cada grupo",
+              f"  {'':<12}  {'sorteados':^29}  {'teste todo':^29}",
+              f"  {'categoria':<12}" + "".join(f"  {nome:>13}" for nome, _ in grupos)]
     for coluna in COLUNAS_CATEGORIA:
-        n = int(grupo[coluna].sum())
-        linhas.append(f"  {coluna[2:]:<12} {n:>3}  ({100 * n / max(len(grupo), 1):.0f} %) "
-                      f"vs {int(df[coluna].sum())} no teste todo")
-    linhas.append(f"  mediana do teste: ortografia antiga {cortes['arcaico']:.1f} por mil, "
-                  f"ZZZ {cortes['zzz']:.1f} por mil")
+        celulas = []
+        for _, grupo in grupos:
+            n = int(grupo[coluna].sum())
+            celulas.append(f"{n} ({100 * n / max(len(grupo), 1):.0f} %)")
+        linhas.append(f"  {coluna[2:]:<12}" + "".join(f"  {cel:>13}" for cel in celulas))
+    linhas += [f"  mediana do teste: ortografia antiga {cortes['arcaico']:.1f} por mil, "
+               f"ZZZ {cortes['zzz']:.1f} por mil (por definição, cerca de metade do teste fica acima)",
+               "  país só pode acontecer num erro: num excerto certo, o autor previsto é o verdadeiro"]
     return linhas
 
 
@@ -174,6 +193,8 @@ def relatorio(df: pd.DataFrame, falhas: pd.DataFrame, certos: pd.DataFrame,
         "Análise de falhas do teste final (gerado por falhas.py)",
         "Categorias fixadas a 01-12-2026 e regra de escolha a 05-12-2026, antes do teste: ver o "
         "cabeçalho do falhas.py",
+        "Correção de 05-12-2026, depois do teste: as categorias passam a medir-se em todos os excertos "
+        "(antes, só nos errados, e a linha de referência dava sempre 0); categorias, cortes e sorteio iguais.",
         f"Regra: {N_FALHAS} falhas do modelo principal sorteadas com a semente {cl.SEMENTE}; e "
         f"{N_FALHAS} excertos certos, sorteados da mesma maneira, como linha de referência.",
         "",
@@ -181,9 +202,7 @@ def relatorio(df: pd.DataFrame, falhas: pd.DataFrame, certos: pd.DataFrame,
         f"Errados pelo modelo principal: {int(df['errado'].sum())} "
         f"({100 * df['errado'].mean():.1f} %).",
         "",
-        *contagens(df, falhas, f"As {len(falhas)} falhas analisadas", cortes),
-        "",
-        *contagens(df, certos, f"Os {len(certos)} excertos certos de referência", cortes),
+        *contagens(df, falhas, certos, cortes),
         "",
         "Sobreposição com os modelos de comparação (das falhas escolhidas):",
     ]
@@ -216,10 +235,10 @@ def main() -> int:
     texto = relatorio(df, falhas, certos, cortes, extras)
     cl.RELATORIOS.mkdir(exist_ok=True)
     SAIDA_TXT.write_text(texto, encoding="utf-8", newline="\n")
-    colunas = (["excerpt_id", "work_title", "author_key", "previsto", "n_words", "arcaico_por_mil",
+    colunas = (["excerpt_id", "work_title", "author_key", "previsto", "errado", "n_words", "arcaico_por_mil",
                 "zzz_por_mil", "pais_verdadeiro", "pais_previsto", "fonte_excerto", "fonte_previsto",
                 "tipo_obra", "tipo_previsto"] + COLUNAS_CATEGORIA)
-    falhas[colunas].to_csv(SAIDA_CSV, index=False, lineterminator="\n")
+    pd.concat([falhas, certos])[colunas].to_csv(SAIDA_CSV, index=False, lineterminator="\n")
     print(texto)
     print(f"\nescritos: {SAIDA_TXT.name} e {SAIDA_CSV.name} em {cl.RELATORIOS}")
     return 0

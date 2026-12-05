@@ -333,10 +333,12 @@ Neto) 36 %; *A Lenda da Meia-Noite* (Chagas) 34 %; *O Garimpeiro* (Bernardo Guim
 *Numa e a Ninfa* não têm erros. Nas 30 falhas sorteadas: ortografia antiga acima da mediana 17, `ZZZ` acima
 da mediana 9, país errado 7, obra mal atribuída 5 (todas de *A Normalista*), tipo de obra 5, fonte 2,
 comprimento 0; 5 falhas não cabem em nenhuma categoria e são todas de *O Garimpeiro*. O BERTimbau erra 10
-das 30, as palavras funcionais 21. **Cuidado ao defender as categorias:** as de ortografia e de `ZZZ` usam a
-mediana do teste, por isso cerca de metade de todos os excertos (certos e errados) estaria acima dela; 17 de
-30 (57 %) não é muito mais do que isso. E a linha dos 30 certos dá sempre 0, porque o `falhas.py` só marca
-categorias nos erros; não serve de comparação tal como está (decisão do Carlos).
+das 30, as palavras funcionais 21. **O que conta é a comparação com todo o teste** (errados vs certos):
+fonte 19 % vs 3 % (está associada aos erros); ortografia antiga 42 % vs 51 % e `ZZZ` 41 % vs 51 % (não estão:
+os 17 de 30 da amostra eram acaso, porque «acima da mediana» apanha metade do teste por definição); tipo 18 %
+vs 16 % (igual). **Se perguntarem pela correção:** na primeira versão do `falhas.py` as categorias só se
+mediam nos erros e a linha dos 30 certos dava sempre 0; demos por isso ao ler o relatório, depois do teste, e
+corrigimos à vista (commit próprio e uma frase no artigo), sem mudar categorias, cortes nem o sorteio.
 
 **RGPD?**
 Protege pessoas vivas: os autores e as personagens ficam de fora. Os únicos dados pessoais são os dos alunos

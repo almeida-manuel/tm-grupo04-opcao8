@@ -1,14 +1,14 @@
 """Testes do falhas.py com dados inventados.
 
-O teste final ainda não foi corrido, por isso o `falhas.py` recusa trabalhar (e há um teste para
-isso). Estes testes montam um mini-corpus em memória, com um autor português e um brasileiro, e
-verificam as coisas que têm de estar certas antes de alguém usar o relatório:
+Estes testes montam um mini-corpus em memória, com um autor português e um brasileiro, e verificam
+as coisas que têm de estar certas antes de alguém usar o relatório:
 
   * a recusa enquanto o teste não estiver aprovado;
   * a regra de escolha das falhas (sorteio com a semente do projeto: sempre o mesmo, e não só da
     primeira obra);
   * as categorias país e comprimento;
-  * que a linha de referência (excertos certos) não entra nas categorias de falha.
+  * que as categorias se medem em todos os excertos, certos e errados, para a linha de referência
+    comparar alguma coisa (correção de 05-12-2026, depois do teste: antes, só nos errados).
 """
 import pandas as pd
 import pytest
@@ -93,17 +93,19 @@ def test_categoria_pais_e_comprimento(monta):
     falha = df[df["errado"]].iloc[0]
     assert falha["c_pais"]                                        # português previsto como brasileiro
     assert not falha["c_comprimento"]                             # 396 palavras, dentro das regras
-    assert not df[~df["errado"]]["c_pais"].any()                  # os certos não contam como falha
+    assert not df[~df["errado"]]["c_pais"].any()                  # num certo, o país é sempre o certo
 
 
-def test_categoria_comprimento_so_em_falhas(monta, monkeypatch):
-    """Comprimento só conta nos errados: curto e certo não conta, curto e errado conta."""
+def test_categorias_medidas_em_todos_os_excertos(monta):
+    """Curto e errado conta, e curto e certo também: sem isso, a linha de referência dá sempre 0."""
     todos, _ = monta
     todos.loc[todos.excerpt_id == "2-0000", "n_words"] = 120      # curto e errado
     todos.loc[todos.excerpt_id == "2-0001", "n_words"] = 130      # curto e certo
     df, _ = fh.prepara()
     assert df[df.excerpt_id == "2-0000"]["c_comprimento"].iloc[0]
-    assert not df[df.excerpt_id == "2-0001"]["c_comprimento"].iloc[0]
+    assert df[df.excerpt_id == "2-0001"]["c_comprimento"].iloc[0]
+    falhas, certos = fh.escolhe(df)
+    assert certos["c_comprimento"].sum() == 1                    # o certo curto entra na referência
 
 
 def test_relatorio_e_csv(monta):
@@ -114,6 +116,9 @@ def test_relatorio_e_csv(monta):
     assert f"sorteadas com a semente {cl.SEMENTE}" in texto
     assert "Errados pelo modelo principal: 1" in texto
     assert "também erra em 1 de 1" in texto                  # o modelo de comparação erra o mesmo
+    assert "Correção de 05-12-2026, depois do teste" in texto
+    linha_pais = next(l for l in texto.splitlines() if l.strip().startswith("pais "))
+    assert linha_pais.split()[1:] == ["1", "(100", "%)", "0", "(0", "%)", "1", "(100", "%)", "0", "(0", "%)"]
     fh.SAIDA_TXT.write_text(texto, encoding="utf-8", newline="\n")
     falhas[["excerpt_id", "author_key", "previsto"] + fh.COLUNAS_CATEGORIA].to_csv(
         fh.SAIDA_CSV, index=False, lineterminator="\n")

@@ -45,7 +45,7 @@ escolhido pelo docente e pelo menos um caso de falha.
 | Kit da extração de informação | `extracao.py`, `anotacao/` | 100 excertos em 4 ficheiros; falta a anotação à mão (ver «Falta») |
 | Trabalho relacionado e referências | `artigo/seccoes/trabalho_relacionado.tex`, `artigo/referencias.bib` | Carlos: 13 entradas (11 com DOI confirmada na Crossref + RGPD e a Lei da IA, que não têm DOI) |
 | Ética e limitações | `artigo/seccoes/etica.tex` | Carlos, rascunho de 01-12 |
-| Análise de falhas | `falhas.py`, `reports/falhas_teste.{txt,csv}`, `artigo/seccoes/discussao.tex` | Categorias **fixadas a 01-12** e regra que escolhe as 30 falhas (sorteio com a semente 20261031) a **05-12**, ambas **antes do teste**. Corrido a 05-12: 358 excertos errados (11,2 %); nas 30 sorteadas, ortografia 17, `ZZZ` 9, país 7, obra 5, tipo 5, fonte 2, comprimento 0; 5 sem categoria (todas de *O Garimpeiro*). Falta o texto da Discussão (Carlos). Ver em «Cuidados» o problema da linha de referência |
+| Análise de falhas | `falhas.py`, `reports/falhas_teste.{txt,csv}`, `artigo/seccoes/discussao.tex` | Categorias **fixadas a 01-12** e regra que escolhe as 30 falhas (sorteio com a semente 20261031) a **05-12**, ambas **antes do teste**. Corrido a 05-12: 358 excertos errados (11,2 %); nas 30 sorteadas, ortografia 17, `ZZZ` 9, país 7, obra 5, tipo 5, fonte 2, comprimento 0; 5 sem categoria (todas de *O Garimpeiro*). Comparação com todo o teste (corrigida a 05-12, ver «Cuidados»), errados vs certos: fonte 19 % vs 3 %, ortografia 42 % vs 51 %, `ZZZ` 41 % vs 51 %, tipo 18 % vs 16 %. Falta o texto da Discussão (Carlos) |
 | Restantes secções do artigo | `artigo/seccoes/` | Rascunhos de Introdução, Dados, Pré-processamento, Métodos, Configuração experimental, Resultados (desenvolvimento) e Conclusões; título, resumo, palavras-chave e anexos no `artigo.tex` (05-12) |
 | Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e seis erros com a verificação que os apanhou (quebras de linha do `corpus.py`, o caso do anexo; DOI inventadas; nomes a mais na pré-anotação; uma categoria de falha que nenhum script media; datas de domínio público ambíguas; duas mensagens de erro em falta) |
 | Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md`, `make demo DOC=texto.txt` | Atribui um .txt ou um livro do Gutenberg por votação dos excertos; mostra os atributos que mais pesaram |
@@ -106,13 +106,11 @@ Por ordem. O teste final já foi corrido (05-12); o que falta é escrita, anota�
 - As categorias de falha (01-12) e a regra que sorteia as 30 falhas (05-12) foram fixadas **antes** do teste, em
   `falhas.py` e em `artigo/seccoes/discussao.tex`. Mudá-las depois de ver as falhas só com o commit à vista e uma
   frase no artigo a dizê-lo.
-- **Linha de referência das falhas (achado a 05-12, depois do teste; decisão do Carlos):** no `falhas.py`, todas
-  as categorias são `errado & ...`, por isso os 30 excertos certos de referência dão sempre 0 e os números «no
-  teste todo» contam só os 358 erros. E a ortografia e o `ZZZ` usam «acima da mediana do teste», que por
-  definição apanha cerca de metade dos excertos: 17 de 30 (57 %) na ortografia não é muito mais do que isso, e o
-  `ZZZ` (9 de 30) fica abaixo. Corrigir (calcular as categorias em todos os excertos) é mudar a análise depois de
-  ver as falhas: só com o commit à vista e uma frase no artigo; não corrigir obriga a não ler as categorias como
-  causas.
+- **Linha de referência das falhas (corrigida a 05-12, depois do teste, em commit à parte):** no `falhas.py`,
+  as categorias eram `errado & ...`, por isso os 30 excertos certos de referência davam sempre 0. Agora medem-se
+  em todos os excertos e o relatório compara as 30 falhas com os 30 certos e com todos os errados e todos os
+  certos do teste. Categorias, cortes e sorteio iguais (as mesmas 30 falhas, com as mesmas categorias). Está dito
+  numa frase da Discussão (`discussao.tex`, a rever pelo Carlos). Não mexer mais nas categorias.
 - O teste foi corrido. **Nunca mais correr `python classificacao.py teste`**: os relatórios do teste ficam como
   estão. `python falhas.py` e `python tabelas_teste.py` só leem as previsões guardadas e podem correr-se outra vez.
 - Antes de submeter o artigo: `make verificar` com rede. Nenhuma referência entra no `.bib` escrita de memória,
