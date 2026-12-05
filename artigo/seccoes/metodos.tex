@@ -1,0 +1,67 @@
+% RASCUNHO escrito com o Claude Code a 05-12-2026, a rever pelo grupo (representações e classificadores: David;
+% agrupamento: Domingos; extração: quem a avaliar). Descreve o que o código faz: classificacao.py, embeddings.py,
+% clustering/examples.ipynb e extracao.py. Os parâmetros exatos estão na Tabela tab:hiperparametros
+% (configuracao.tex); aqui fica o porquê de cada escolha.
+
+\subsection{Representações}\label{sec:representacoes}
+
+Todas as representações partem da versão principal do texto. O TF-IDF pesa cada atributo pela sua frequência no
+excerto e pela sua raridade no conjunto de treino, de modo que as formas presentes em quase todos os excertos
+valem menos; com a frequência sublinear, uma forma repetida dez vezes não vale dez vezes mais. Comparam-se quatro
+variantes, que diferem no que contam (Tabela~\ref{tab:hiperparametros}):
+\begin{itemize}
+\item \textbf{palavras} e \textbf{palavras e bigramas}: a abordagem das aulas, que capta vocabulário, tema e
+combinações de palavras;
+\item \textbf{n-gramas de caracteres} (2 a 4 caracteres dentro de cada palavra, com a pontuação colada):
+captam terminações, palavras funcionais curtas, partes de palavras raras e hábitos de pontuação sem dependerem do
+vocabulário de cada obra, o que os torna robustos em textos curtos~\cite{stamatatos09,shrestha17};
+\item \textbf{só palavras funcionais} (as 200 formas da lista do português do NLTK): a representação mais
+afastada do tema, que mede quanto do estilo está nas palavras que o autor usa sem pensar no assunto.
+\end{itemize}
+A representação alternativa são os vetores do BERTimbau~\cite{souza20}, um modelo de linguagem pré-treinado
+para o português. Não foi afinado: serve só para extrair um vetor de 768 dimensões por excerto (média dos vetores
+das palavras na última camada). Como o modelo lê no máximo 512 unidades de subpalavra, cada excerto é partido em
+pedaços de até 200 palavras e o vetor do excerto é a média dos pedaços. A afinação ficou de fora por três
+razões: o custo, sem uma GPU dedicada; o risco de sobreajuste com 104 obras de desenvolvimento; e a comparação
+justa com o TF-IDF, que também alimenta um classificador linear.
+
+\subsection{Classificadores}\label{sec:classificadores}
+
+Os classificadores são os lineares das aulas: regressão logística, SVM linear e Naive Bayes multinomial,
+comparados com uma baseline que responde sempre o autor mais frequente (Secção~\ref{sec:configuracao}). Funcionam
+bem com dezenas de milhares de atributos esparsos, treinam em segundos e são explicáveis: em cada autor, o peso
+de cada atributo diz quanto ele puxa a decisão para esse autor. É com esses pesos que se verifica, na
+Secção~\ref{sec:resultados}, se o modelo usa estilo ou pistas de conteúdo. Ficaram de fora as redes neuronais
+treinadas de raiz, pelo custo e por não serem explicáveis com os meios das aulas.
+
+\subsection{Agrupamento}\label{sec:agrupamento}
+% A REVER (Domingos). Se o agrupamento for repetido com os vetores do BERTimbau ou com os n-gramas de
+% caracteres, atualizar esta subsecção e a dos Resultados.
+
+O agrupamento procura estrutura nos excertos sem usar os autores. Usa só o desenvolvimento: uma amostra de
+100 excertos por autor (1\,900), para nenhum autor dominar os grupos. Cada excerto é representado pelo TF-IDF
+das palavras funcionais na versão principal, reduzido a 50 dimensões por SVD e depois a 5 dimensões pelo
+UMAP; uma segunda projeção em 2 dimensões serve só para as figuras. Comparam-se três algoritmos: o KMeans, que
+precisa do número de grupos; e o DBSCAN e o HDBSCAN, que procuram regiões densas e deixam pontos isolados como
+ruído. O número de grupos do KMeans é o de maior silhueta entre 2 e 10; os parâmetros do DBSCAN (o raio, a
+partir dos quantis das distâncias ao 5.º vizinho) e do HDBSCAN (o tamanho mínimo dos grupos) são os de maior
+DBCV, uma medida de validade para grupos definidos pela densidade. Só no fim os grupos são comparados com os
+autores e com as obras, pela informação mútua normalizada (NMI) e pelo índice de Rand ajustado (ARI), e
+descritos pelos autores, pelas obras e pelos termos mais frequentes de cada grupo.
+
+\subsection{Extração de informação}\label{sec:extracao}
+
+A tarefa de extração é reconhecer os nomes de pessoas e de lugares em cada excerto. Liga-se ao resto do
+trabalho: a remoção dos nomes (\texttt{ZZZ}) é ela própria uma extração, e a sua revocação diz quantos nomes
+escapam à ablação. Comparam-se dois sistemas: a regra do \texttt{ZZZ} (Secção~\ref{sec:preprocessamento}),
+que não distingue pessoas de lugares e por isso é avaliada contra os dois juntos; e o reconhecedor de entidades
+do spaCy para português (\texttt{pt\_core\_news\_sm}, entidades PER e LOC), treinado em notícias atuais.
+
+A referência é uma anotação à mão de 100 excertos de desenvolvimento (5 de cada autor e mais 5 ao acaso),
+sorteados por script e repartidos por quatro anotadores, com regras escritas (o que é uma pessoa, o que é um
+lugar, o que não se anota). A unidade de avaliação é cada palavra com maiúscula de um nome, uma vez por excerto:
+\emph{João da Ega} conta como \emph{João} e \emph{Ega}. Assim a anotação faz-se numa folha de cálculo, sem
+marcar posições no texto. Medem-se a precisão, a revocação e o F1, somando os acertos de todos os excertos, com
+intervalos de 95\,\% por \emph{bootstrap} sobre os excertos. Três excertos de cada ficheiro são anotados também
+por outra pessoa, sem ver a primeira anotação; o F1 entre os dois anotadores mede a concordância e dá o teto do
+que se pode exigir aos sistemas.

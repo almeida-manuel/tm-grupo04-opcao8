@@ -1,0 +1,141 @@
+% RASCUNHO escrito com o Claude Code a 05-12-2026, a rever pelo grupo (classificação: David; agrupamento:
+% Domingos). Números transcritos dos relatórios do classificacao.py (corpus de 123 obras, commit ded8e8c):
+% reports/classificacao_passo1.txt, _passo2.txt, _passo3_*.txt, _passo4.txt, _passo6.txt, _passo7_embeddings.txt;
+% agrupamento: clustering/examples.ipynb. «A COMPLETAR» = só depois do teste final ou da anotação.
+
+\section{Resultados}\label{sec:resultados}
+
+\subsection{Divisão por obra}
+
+O primeiro passo repete a abordagem das aulas (TF-IDF de palavras, regressão logística com pesos por autor,
+texto original) com as duas divisões. Com 25\,\% dos excertos sorteados para teste, o F1-macro é 0,966; com a
+validação por obra, desce para 0,421. A diferença é o que o modelo aprende de cada obra e não serve numa obra
+nova: personagens, lugares e assunto. Todos os resultados seguintes usam a validação por obra.
+
+\subsection{Representações e classificadores no desenvolvimento}
+
+A Tabela~\ref{tab:desenvolvimento} mostra o melhor classificador de cada representação. Em todas, o SVM linear
+foi o melhor: com os n-gramas de caracteres, a regressão logística fica em 0,688 e o Naive Bayes em 0,551; com o
+BERTimbau, a regressão logística fica em 0,701. Os n-gramas de caracteres têm o F1-macro mais alto (0,765) e
+são, pela regra fixada antes (Secção~\ref{sec:configuracao}), o modelo principal. O BERTimbau fica a 0,012, com
+intervalos sobrepostos, e acerta mais obras por votação (102 das 104, contra 99). As palavras, com ou sem
+bigramas, ficam a 0,12 dos caracteres. Só com as 200 palavras funcionais o F1-macro é 0,342: longe dos outros
+modelos, mas 24 vezes o da baseline, sem vocabulário de tema.
+% CONFIRMAR (David): palavras e palavras com bigramas empatam (0,646); ficou como finalista a de bigramas.
+
+\begin{table}[t]
+\centering
+\caption{Desenvolvimento (104 obras, 13\,928 excertos, validação cruzada por obra, versão principal do texto):
+o melhor classificador de cada representação. IC: intervalo de 95\,\% reamostrando obras. Obras: obras certas
+por votação dos excertos (medidas só nos finalistas da ablação).}\label{tab:desenvolvimento}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Representação & Classificador & Exatidão & F1-macro [IC 95\,\%] & Obras \\
+\midrule
+Baseline (autor mais frequente) & -- & 0,152 & 0,014 [0,013; 0,015] & -- \\
+TF-IDF de palavras & SVM, $C=1$ & 0,823 & 0,646 [0,616; 0,680] & -- \\
+TF-IDF de palavras e bigramas & SVM, $C=0{,}1$ & 0,826 & 0,646 [0,613; 0,684] & 91 \\
+TF-IDF de n-gramas de caracteres & SVM, $C=1$ & \textbf{0,878} & \textbf{0,765 [0,736; 0,790]} & 99 \\
+TF-IDF de palavras funcionais & SVM, $C=1$ & 0,443 & 0,342 [0,323; 0,359] & -- \\
+BERTimbau (média dos vetores) & SVM, $C=0{,}01$ & 0,849 & 0,753 [0,724; 0,781] & \textbf{102} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os autores com piores resultados são os que têm menos obras de desenvolvimento. No SVM de caracteres, o F1 vai
+de 0,964 (Machado de Assis) a 0,307 (Adolfo Caminha); cinco dos seis piores (Caminha, Pinheiro Chagas, Júlia
+Lopes de Almeida, Bernardo Guimarães, Ana de Castro Osório) têm duas ou três obras de desenvolvimento, pelo que
+em cada volta o modelo aprende com uma ou duas. Os erros vão para contemporâneos do mesmo país: o Caminha para
+Aluísio Azevedo e Lima Barreto, a Júlia Lopes para Aluísio Azevedo, o Bernardo Guimarães para José de Alencar,
+o Alberto Pimentel e o Pinheiro Chagas para Camilo. As duas representações completam-se: o BERTimbau é muito
+melhor nestes autores (Caminha 0,591; Bernardo Guimarães 0,772; Chagas 0,548) e os caracteres são melhores na
+maioria dos outros (Osório, Herculano, Lima Barreto, Macedo).
+
+\subsection{Ablação: nomes, ortografia e acentos}
+
+A Tabela~\ref{tab:ablacao} mostra os três finalistas nas cinco versões do texto. Nos três, retirar pistas não
+piora o resultado: melhora. O maior efeito é o dos nomes: nos caracteres, sem nomes o F1-macro sobe de 0,647
+para 0,727, e as obras certas de 89 para 97. Normalizar a ortografia acrescenta pouco (de 0,002 a 0,020,
+conforme o modelo) e retirar os acentos acrescenta de 0,010 a 0,031. Entre a versão original e a principal, a diferença nos
+caracteres (0,118) é maior do que a incerteza, e os intervalos não se sobrepõem. O critério fixado na
+introdução, uma mudança menor do que a incerteza, não se cumpre, mas no sentido favorável: as pistas não
+sustentam a atribuição, atrapalham-na. Os nomes das personagens das obras de treino não voltam a aparecer nas
+obras novas, e o modelo que os usa generaliza pior.
+
+\begin{table}[t]
+\centering
+\caption{Ablação no desenvolvimento: F1-macro [IC 95\,\%] e obras certas por votação (de 104), com os
+hiperparâmetros escolhidos na versão principal. Todos os modelos são SVM lineares.}\label{tab:ablacao}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Versão do texto & Palavras e bigramas & Caracteres & BERTimbau \\
+\midrule
+Original & 0,554 [0,506; 0,593] $\cdot$ 84 & 0,647 [0,604; 0,677] $\cdot$ 89 & 0,701 [0,666; 0,728] $\cdot$ 99 \\
+Normalizada & 0,568 [0,527; 0,606] $\cdot$ 87 & 0,656 [0,617; 0,682] $\cdot$ 92 & 0,703 [0,670; 0,731] $\cdot$ 100 \\
+Original sem nomes & 0,595 [0,551; 0,633] $\cdot$ 85 & 0,727 [0,689; 0,756] $\cdot$ 97 & 0,733 [0,696; 0,760] $\cdot$ 101 \\
+Normalizada sem nomes & 0,615 [0,577; 0,651] $\cdot$ 88 & 0,739 [0,705; 0,765] $\cdot$ 97 & 0,743 [0,710; 0,771] $\cdot$ 101 \\
+Principal (sem acentos) & 0,646 [0,613; 0,684] $\cdot$ 91 & 0,765 [0,736; 0,790] $\cdot$ 99 & 0,753 [0,724; 0,781] $\cdot$ 102 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{País e fonte}
+
+O SVM de caracteres atribui 97,3\,\% dos excertos a um autor do país certo, e o F1-macro dentro de cada país
+é 0,789 entre os 10 brasileiros e 0,761 entre os 9 portugueses. Nos 10 autores com obras das duas fontes, a
+exatidão nas obras da fonte minoritária (0,807) é igual à das obras da fonte maioritária (0,804); com o
+BERTimbau também (0,811 e 0,809), e nas outras representações a fonte minoritária fica mesmo acima. Se o modelo
+reconhecesse a fonte em vez do autor, a fonte minoritária ficaria muito abaixo. A média esconde, porém,
+diferenças grandes em autores com poucos excertos numa das fontes: Bernardo Guimarães 0,350 no Wikisource e
+0,537 no Gutenberg; Júlia Lopes 0,519 no Gutenberg e 0,268 no Wikisource; Lima Barreto 0,961 no Wikisource e
+0,779 no Gutenberg.
+
+\subsection{O que os modelos usam}
+
+Os atributos com mais peso em cada autor (relatório do passo 6) confirmam que o modelo de caracteres usa
+sobretudo estilo: hábitos de pontuação (a vírgula antes do travessão em Machado de Assis, os dois pontos em
+Eça de Queirós, as reticências em Júlia Lopes), terminações e palavras funcionais. Mostram também o que a
+remoção das pistas não apanhou. Há nomes que escapam ao \texttt{ZZZ} por serem também palavras comuns
+(\emph{Clara}, \emph{Pilar}, \emph{Rosas}, \emph{Quaresma}, \emph{Coruja}, \emph{Leite}), há grafias antigas
+que a normalização não muda (\emph{seo}, \emph{pae}, \emph{quasi}, \emph{egreja}) e há palavras de tema
+(\emph{capitão-mor} e \emph{índio} em Alencar, \emph{godos} e \emph{cavaleiro} em Herculano, \emph{engenho} em
+Franklin Távora). O efeito medido na ablação é, por isso, um mínimo: a versão principal tira a maior parte das
+pistas, não todas.
+
+\subsection{Teste final}\label{sec:teste}
+
+% A COMPLETAR (teste): correr `python classificacao.py teste` uma única vez, com os MODELOS_TESTE aprovados,
+% e transcrever reports/classificacao_teste.txt: para cada modelo, exatidão, F1-macro e F1 de cada autor com
+% IC 95 % (reamostrando excertos), obras certas (de 19) e a matriz de confusão do principal (figura ou tabela).
+% Esqueleto da tabela:
+% \begin{table}[t] \centering
+% \caption{Teste final (19 obras, 3\,196 excertos), uma única avaliação. IC: 95\,\%, reamostrando excertos
+% (mais estreito do que a incerteza real, porque há uma obra por autor).}\label{tab:teste}
+% \small \begin{tabular}{@{}lccc@{}} \toprule
+% Modelo & Exatidão [IC] & F1-macro [IC] & Obras (de 19) \\ \midrule
+% Baseline & & & \\
+% Caracteres, SVM $C=1$ (principal) & & & \\
+% BERTimbau, SVM $C=0{,}01$ & & & \\
+% Palavras funcionais, SVM $C=1$ & & & \\
+% \bottomrule \end{tabular} \end{table}
+% Depois: comparar com o desenvolvimento (0,765) e verificar os critérios da introdução.
+
+\subsection{Agrupamento}\label{sec:res-agrupamento}
+% A REVER (Domingos); atualizar se o agrupamento for repetido com outra representação.
+
+Com as palavras funcionais, os grupos não correspondem aos autores. A maior silhueta do KMeans é com dois
+grupos (0,444), mas cada um tem excertos dos 19 autores e de mais de 90 obras (NMI com os autores 0,035; ARI
+0,011). O DBSCAN e o HDBSCAN, escolhidos pelo DBCV, dão um grupo com cerca de 1\,850 excertos e outro com 53, de
+13 autores e 24 obras (NMI 0,013; ARI 0,000). Sem supervisão, a estrutura dominante nestes excertos não é a
+autoria: com as palavras funcionais, o que separa os excertos é outra coisa, que os autores não explicam.
+% A COMPLETAR (Domingos): o que têm em comum os 53 excertos do grupo pequeno e os dois grupos do KMeans
+% (diálogo e narração? outra língua? narrativa histórica, com 28 % de Herculano no grupo pequeno?), e a figura.
+
+\subsection{Extração de informação}\label{sec:res-extracao}
+
+% A COMPLETAR (anotação): correr `python extracao.py avaliar` depois de os 4 ficheiros estarem anotados e o
+% anotacao_4.csv revisto à mão; transcrever de reports/extracao.txt a precisão, a revocação e o F1 [IC 95 %] da
+% regra do ZZZ (nomes próprios) e do spaCy (nomes, PER, LOC), a concordância entre anotadores e os nomes que
+% mais falham. Ligar à ablação: a revocação da regra diz que parte dos nomes ficou no texto «sem nomes».

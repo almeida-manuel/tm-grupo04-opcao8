@@ -1,0 +1,28 @@
+% RASCUNHO escrito com o Claude Code a 05-12-2026, a rever pelo grupo. Com os números do desenvolvimento;
+% «A COMPLETAR (teste)» marca o que muda depois do teste final.
+
+\section{Conclusões e trabalho futuro}\label{sec:conclusoes}
+
+A pergunta era que características permitem atribuir um excerto de uma obra nunca vista ao autor certo, e até
+que ponto a atribuição resiste à remoção dos nomes e da ortografia da edição. No desenvolvimento, com validação
+cruzada por obra, a resposta tem três partes. Primeiro, as características que funcionam são as de estilo
+miúdo: os n-gramas de caracteres, que juntam pontuação, terminações e palavras funcionais, dão o melhor F1-macro
+(0,765), e os vetores do BERTimbau ficam perto (0,753); só as palavras funcionais já valem 24 vezes a baseline.
+Segundo, a atribuição não depende das pistas: retirar nomes, ortografia da edição e acentos melhora-a, de 0,647
+para 0,765, e as obras da fonte minoritária de cada autor são atribuídas tão bem como as outras. Terceiro, a
+remoção das pistas não é completa: há nomes que também são palavras comuns, grafias antigas e palavras de tema
+que ficam no texto, e por isso o efeito medido é um mínimo.
+% A COMPLETAR (teste): o F1-macro no teste [IC], as obras de teste certas (de 19) e se os critérios da
+% introdução se cumprem; se o teste ficar muito abaixo do desenvolvimento, dizê-lo aqui.
+
+Para a biblioteca do cenário, o resultado prático é atribuir obras, e não excertos soltos: a votação dos
+excertos acerta quase todas as obras de desenvolvimento, e uma votação dividida (abaixo de metade dos
+excertos) é um sinal de dúvida que deve passar a um especialista. O sistema escolhe sempre um dos 19 autores
+que conhece; um texto de outro autor recebe uma resposta errada, de preferência com uma votação dividida,
+como se vê na demonstração.
+
+Fica por fazer: juntar mais obras aos autores que só têm duas no desenvolvimento, onde estão os piores
+resultados; combinar os n-gramas de caracteres com o BERTimbau, que se completam nesses autores; melhorar a
+remoção dos nomes com a extração avaliada na Secção~\ref{sec:extracao}; usar uma validação cruzada aninhada
+para escolher os hiperparâmetros sem otimismo; e passar da atribuição num conjunto fechado à verificação de
+autoria, que decide se dois textos são do mesmo autor e permite responder ``nenhum destes''~\cite{koppel12}.
