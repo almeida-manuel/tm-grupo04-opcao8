@@ -1,11 +1,7 @@
 # Relatórios
 
 Tudo o que está aqui é gerado pelos scripts: não editar à mão (as tabelas `.tex` entram diretamente no artigo).
-<<<<<<< HEAD
-Estado a 30-11-2026 (noite): corpus de 123 obras, 19 autores, 17 124 excertos.
-=======
 Estado a 01-12-2026: corpus de 123 obras, 19 autores, 17 124 excertos. O teste final ainda não foi corrido, por isso `classificacao_teste.txt`, `previsoes_teste.csv`, `falhas_teste.txt` e `falhas_teste.csv` ainda não existem.
->>>>>>> a5dd2e1aba244d6a6c34758d4c4f6fce84f14c1b
 
 | Ficheiro | O que é | Gerado por | Estado |
 |---|---|---|---|

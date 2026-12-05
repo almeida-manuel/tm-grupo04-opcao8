@@ -20,14 +20,11 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 | Caracterização (Zipf, rótulos, tabelas) | `caracterizacao.py`, `reports/` | Tabela por autor para o artigo: `reports/tabela_autores.tex` |
 | Pré-processamento | `preprocessamento.py`, `reports/preprocessamento.txt` | Rascunho da secção: `artigo/seccoes/preprocessamento.tex` (a rever) |
 | Kit da extração de informação | `extracao.py`, `anotacao/` | Falta a anotação à mão (ver abaixo) |
-<<<<<<< HEAD
-=======
 | Trabalho relacionado e referências | `artigo/seccoes/trabalho_relacionado.tex`, `artigo/referencias.bib` | Rascunho com 13 entradas (11 com DOI confirmada na Crossref a 01-12 + RGPD e a Lei da IA, que não têm DOI). Ver `make verificar` |
 | Ética e limitações | `artigo/seccoes/etica.tex` | Rascunho a 01-12: domínio público, RGPD, risco mínimo no AI Act, enviesamentos, conteúdo sensível, usos indevidos e limitações. Falta ao grupo rever |
 | Análise de falhas (preparada) | `falhas.py`, `artigo/seccoes/discussao.tex` | As categorias foram **fixadas a 01-12** e a regra que escolhe as 30 falhas (sorteio com a semente 20261031, em vez das 30 primeiras por `excerpt_id`) a **05-12**, ambas **antes do teste**; o `falhas.py` recusa correr enquanto o teste não estiver aprovado. Escreve `reports/falhas_teste.{txt,csv}` |
-| Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e cinco erros com a verificação que os apanhou (DOI inventadas, nomes a mais na pré-anotação, uma categoria de falha que nenhum script media, datas de domínio público ambíguas, duas mensagens de erro em falta) |
+| Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e seis erros com a verificação que os apanhou (quebras de linha do `corpus.py`, o caso do anexo; DOI inventadas, nomes a mais na pré-anotação, uma categoria de falha que nenhum script media, datas de domínio público ambíguas, duas mensagens de erro em falta). Desde 05-12 o registo junta o do Carlos e o registo cronológico do Manuel (31-10 a 05-12); faltam os usos do David e do Domingos |
 | Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md` | Feita a 01-12: atribui um .txt ou um livro do Gutenberg por votação dos excertos; exemplos e 2 casos de falha preparados no guia. Repetir os exemplos depois de fixar os `MODELOS_TESTE` |
->>>>>>> a5dd2e1aba244d6a6c34758d4c4f6fce84f14c1b
 | Vetores do BERT com GPU | `embeddings.py`, `docs/colab_embeddings.md` | Calculados no Colab (Tesla T4) a 30-11: 5 versões, desenvolvimento e teste, 73 430 vetores em 70 min. Depois das mudanças de 30-11 à noite, os excertos novos e os que mudaram (13 005 textos) foram calculados na CPU (ver o guia): 86 544 vetores, verificados com «0 por calcular» nas 10 linhas. Copiar do Drive (pasta `tm`) o `excerpts.jsonl` (91 488 998 bytes) para `data/processed/` e o `bertimbau.npz` (279 710 720 bytes) para `data/processed/embeddings/`, e confirmar com `python embeddings.py todas` (tudo «0 por calcular») |
 
 ## Decisões do grupo
@@ -47,13 +44,8 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 
 | Tarefa | Quem | Depende de |
 |---|---|---|
-<<<<<<< HEAD
-| Anotar os 100 excertos (um ficheiro cada, ~1 h; regras em `anotacao/LEIA-ME.md`) | os quatro | nada: começar já |
-| Adaptar e correr a classificação (passos 2 a 7) | David | o `excerpts.jsonl` e o `bertimbau.npz` de 30-11 à noite, do Drive (já calculados) |
-=======
 | Anotar os 100 excertos (um ficheiro cada, ~1 h; regras em `anotacao/LEIA-ME.md`) | os quatro | nada: `anotacao_4.csv` está **pré-anotado** por assistente e à espera de revisão linha a linha (não vale como anotação até ser revista); os outros três estão por anotar. Nota: `python extracao.py avaliar` **não** precisa do `excerpts.jsonl` — lê o texto que vai dentro dos próprios CSV, por isso esta parte pode ser avaliada já, sem esperar pelo corpus |
 | Correr a classificação (passos 2 a 7; o código já foi adaptado pelo David a 30-11, commit 2185035) e atualizar os `FINALISTAS` | David | o `excerpts.jsonl` e o `bertimbau.npz` de 30-11 à noite, do Drive (já calculados) |
->>>>>>> a5dd2e1aba244d6a6c34758d4c4f6fce84f14c1b
 | Clustering no corpus (desenvolvimento) | Domingos | nada |
 | Aprovar os modelos do teste e correr o teste uma vez; 30 falhas | todos | a classificação |
 | Artigo: rever os rascunhos já escritos (Introdução, Dados, Pré-processamento, Configuração experimental, Trabalho relacionado, Ética e o esqueleto da Discussão) e escrever as que faltam — Metodologia (representações, modelos, extração), Resultados, Conclusões, resumo e o anexo da avaliação pelos pares | por dividir | os resultados, para as partes de resultados |
