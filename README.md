@@ -128,7 +128,10 @@ passo 7 precisa deles (demora: ver o passo 5); `python embeddings.py` calcula-os
 Com GPU (Colab), `python embeddings.py todas` calcula de uma vez as 5 versões do texto: ver `docs/colab_embeddings.md`.
 
 O teste final, `python classificacao.py teste`, só corre depois de o grupo fixar os modelos em `MODELOS_TESTE` e pôr
-`TESTE_APROVADO = True` no `classificacao.py`. Corre-se uma única vez.
+`TESTE_APROVADO = True` no `classificacao.py`. Corre-se uma única vez: foi corrido a 05-12-2026
+(`reports/classificacao_teste.txt`). A partir das previsões guardadas, `python falhas.py` escreve a análise das
+30 falhas e `python tabelas_teste.py` (`make tabelas`) as tabelas e a matriz de confusão do teste para o artigo,
+sem treinar nada.
 
 ## Extração de informação
 

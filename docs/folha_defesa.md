@@ -4,7 +4,8 @@ Para o grupo estudar antes da apresentação (semana de 07-12-2026: 15 min + 5 m
 elementos falam**, demonstração num documento novo indicado pelo docente e pelo menos um caso de falha).
 
 Os números são do **desenvolvimento** (validação cruzada por obra, versão principal do texto), tirados dos
-relatórios em `reports/`. Onde está «A COMPLETAR (teste)», só se sabe depois de correr o teste final.
+relatórios em `reports/`. Os do **teste final** (corrido uma única vez a 05-12-2026, depois de os modelos
+terem sido aprovados) vêm de `reports/classificacao_teste.txt` e `reports/falhas_teste.txt`.
 Rascunho de 05-12-2026 escrito com o Claude Code a partir do código e dos relatórios; a rever pelo grupo.
 
 Regra de ouro nas perguntas: **responder com o que fizemos e com o número**; se não sabemos, dizer «não
@@ -19,7 +20,8 @@ medimos isso» e o que faríamos. Nunca inventar.
 > tirar os nomes das personagens e as marcas da ortografia da edição. Dividimos sempre **por obra**. O melhor
 > modelo, um SVM linear com n-gramas de caracteres, tem F1-macro de 0,765 no desenvolvimento e acerta 99 das
 > 104 obras por votação; o BERTimbau fica perto (0,753; 102 obras). Tirar os nomes e as marcas da edição
-> **não piora: melhora** (0,647 → 0,765). No teste: A COMPLETAR (teste).
+> **não piora: melhora** (0,647 → 0,765). No teste, avaliado uma única vez, o modelo principal tem F1-macro
+> **0,853** e acerta **18 das 19 obras**; o BERTimbau tem 0,846 e acerta as 19.
 
 ## 2. Números a saber de cor
 
@@ -40,8 +42,13 @@ medimos isso» e o que faríamos. Nunca inventar.
 | Ablação, caracteres | original 0,647 → normalizada 0,656 → sem nomes 0,727 → normalizada sem nomes 0,739 → **principal 0,765** |
 | País certo (PT/BR) | 97,3 % dos excertos |
 | Fonte maioritária vs minoritária | 0,804 vs 0,807 (média de 10 autores) |
-| BERTimbau, custo | ~57 s por 1 000 excertos na GPU (T4); ~20 min por 1 000 na CPU |
-| Teste final | A COMPLETAR (teste) |
+| Custo, SVM de caracteres (passo 5, portátil i7-1165G7, 16 GB, sem GPU) | treino 47 s com 13 928 excertos; previsão 2,1 s por 1 000; pico 741 MB; modelo 6,7 MB; 39 536 atributos |
+| Custo, BERTimbau | vetores: ~57 s por 1 000 excertos na GPU (T4), 883 s (~15 min) por 1 000 na CPU; modelo 436 MB; o SVM por cima: treino 43 s, previsão 0,01 s por 1 000 |
+| Teste final, caracteres (principal) | **F1-macro 0,853 [0,838; 0,867]**, exatidão 0,888, **18/19 obras** (falha *A Normalista*, Caminha → Aluísio) |
+| Teste final, BERTimbau | 0,846 [0,830; 0,859], exatidão 0,872, **19/19 obras** |
+| Teste final, palavras funcionais | 0,422 [0,405; 0,438], 18/19 obras (falha *Cinco Minutos*, Alencar → Macedo) |
+| Teste final, baseline | 0,004 (o autor mais frequente do desenvolvimento, Camilo, só tem 3,6 % do teste) |
+| Teste, país certo | 97,6 % dos excertos (caracteres); 96,3 % (BERTimbau) |
 
 ## 3. Proposta de divisão da apresentação (15 min)
 
@@ -319,7 +326,17 @@ sorteados como referência. Assim ninguém escolhe falhas «interessantes». As 
 comprimento, ortografia, `ZZZ`, tipo de obra) foram fixadas antes do teste. A primeira regra (as 30 primeiras
 por identificador) foi trocada antes do teste porque juntava as falhas em 1 ou 2 obras do Wikisource.
 
-**O que mostram as falhas?** A COMPLETAR (teste).
+**O que mostram as falhas?** (`reports/falhas_teste.txt`) O modelo principal erra 358 dos 3 196 excertos
+(11,2 %). Os erros concentram-se em poucas obras: *A Normalista* (Caminha) 69 %, a única obra mal atribuída,
+quase sempre para Aluísio Azevedo (naturalistas brasileiros da mesma geração); *A Capital Federal* (Coelho
+Neto) 36 %; *A Lenda da Meia-Noite* (Chagas) 34 %; *O Garimpeiro* (Bernardo Guimarães) 31 %. *Dom Casmurro* e
+*Numa e a Ninfa* não têm erros. Nas 30 falhas sorteadas: ortografia antiga acima da mediana 17, `ZZZ` acima
+da mediana 9, país errado 7, obra mal atribuída 5 (todas de *A Normalista*), tipo de obra 5, fonte 2,
+comprimento 0; 5 falhas não cabem em nenhuma categoria e são todas de *O Garimpeiro*. O BERTimbau erra 10
+das 30, as palavras funcionais 21. **Cuidado ao defender as categorias:** as de ortografia e de `ZZZ` usam a
+mediana do teste, por isso cerca de metade de todos os excertos (certos e errados) estaria acima dela; 17 de
+30 (57 %) não é muito mais do que isso. E a linha dos 30 certos dá sempre 0, porque o `falhas.py` só marca
+categorias nos erros; não serve de comparação tal como está (decisão do Carlos).
 
 **RGPD?**
 Protege pessoas vivas: os autores e as personagens ficam de fora. Os únicos dados pessoais são os dos alunos
@@ -351,7 +368,8 @@ desenvolvimento e atribui o documento por votação. Mostra a percentagem de vot
 pesaram. Avisa se o texto já está no desenvolvimento e recusa as obras de teste enquanto o teste não estiver
 aprovado.
 
-**Exemplos preparados (`docs/demonstracao.md`; repetir com os modelos aprovados):**
+**Exemplos preparados (`docs/demonstracao.md`; corridos a 01-12 com o mesmo modelo que foi aprovado, o SVM de
+caracteres com C=1 na versão principal, por isso não é preciso repeti-los):**
 - *A Neta do Arcediago* (Camilo, fora do corpus): Camilo, 122/129 excertos (95 %).
 - *Voltareis, ó Christo?* (Camilo): Camilo, 12/12.
 - **Falha 1**: *O Arrependimento* (Camilo, 9 excertos): Távora 4/9 (44 %). Documento curto, poucos votos.
@@ -368,25 +386,33 @@ fechado e mostrar a percentagem de votos baixa. É um bom caso de falha.
 1. **«A vossa resposta à pergunta?»** Os n-gramas de caracteres (terminações, palavras funcionais,
    pontuação) e os vetores do BERTimbau atribuem obras nunca vistas com F1-macro ~0,75–0,77 no
    desenvolvimento; tirar nomes e marcas da edição melhora em vez de piorar, mas a remoção não é completa.
-   Teste: A COMPLETAR.
+   Teste: 0,853 e 18 de 19 obras (caracteres); 0,846 e 19 de 19 (BERTimbau).
 2. **«Como sabem que é estilo e não tema?»** Não sabemos por completo. Temos três indícios: a ablação, o
    modelo só de palavras funcionais (24 vezes a baseline) e os pesos do passo 6. Os pesos também mostram tema.
 3. **«Porque é que o intervalo do teste é tão estreito?»** Reamostra excertos de 1 obra por autor;
    subestima a incerteza, e dizemo-lo no artigo.
+   **«Porque é que o teste (0,853) ficou acima do desenvolvimento (0,765)?»** Não sabemos separar as
+   explicações. (1) No fim, cada modelo treina com as 104 obras, e na validação cruzada com ~83; quem mais
+   sobe são os autores com 2 obras de desenvolvimento (Chagas 0,46 → 0,79; Osório 0,60 → 0,90; Júlia 0,56 →
+   0,87), que na validação cruzada ficavam muitas vezes com uma só obra no treino. (2) Com uma obra sorteada
+   por autor, o número depende muito de que obra calhou (Alencar desce de 0,95 para 0,65 com uma obra de 34
+   excertos). Ressalva: a obra de teste do Herculano é o volume I das *Lendas e Narrativas*, e o volume II está
+   no desenvolvimento. O que não fizemos: mexer em nada depois de ver o teste.
 4. **«O que mudariam?»** Mais obras por autor (sobretudo os de 2 obras); combinar caracteres e BERTimbau;
    uma lista de nomes melhor (o spaCy ou uma lista manual); verificação de autoria para autores fora do
    conjunto (o «problema fundamental» de Koppel et al. 2012: decidir se dois textos, possivelmente curtos,
    são do mesmo autor); validação cruzada aninhada.
-5. **«Quanto custa?»** SVM de caracteres: treino em cerca de 1 minuto num portátil, previsão quase
-   instantânea. BERTimbau: os vetores são o custo principal (~1 min por 1 000 excertos na GPU, ~20 min na
-   CPU). Passo 5: A COMPLETAR.
+5. **«Quanto custa?»** (passo 5, num portátil sem GPU) SVM de caracteres: treino em 47 s com os 13 928
+   excertos, previsão de 2,1 s por 1 000 excertos, modelo de 6,7 MB. BERTimbau: os vetores são o custo
+   principal (883 s por 1 000 excertos na CPU, ~57 s na GPU; 436 MB de modelo), ou seja, cerca de 400 vezes
+   mais lento a prever na CPU, para um F1-macro quase igual (0,846 vs 0,853 no teste).
 6. **«Repete-se?»** Um comando reconstrói o corpus e reproduz a tabela principal; versões em
    `requirements.lock` e sementes fixas no código. Com o gutenberg.org em baixo, o espelho oficial dá os mesmos
    excertos (verificado obra a obra). A COMPLETAR: comando final.
 
 ## 6. Antes da apresentação
 
-- [ ] Preencher os «A COMPLETAR (teste)» desta folha depois do teste.
+- [x] Preencher os «A COMPLETAR (teste)» desta folha depois do teste (05-12).
 - [ ] Correr a demonstração uma vez antes, para o modelo ficar guardado em `data/processed/` (o primeiro treino
       demora ~1 min).
 - [ ] Ter os ficheiros .txt dos exemplos e saber copiar um texto novo para .txt (UTF-8).

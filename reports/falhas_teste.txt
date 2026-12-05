@@ -1,0 +1,115 @@
+Análise de falhas do teste final (gerado por falhas.py)
+Categorias fixadas a 01-12-2026 e regra de escolha a 05-12-2026, antes do teste: ver o cabeçalho do falhas.py
+Regra: 30 falhas do modelo principal sorteadas com a semente 20261031; e 30 excertos certos, sorteados da mesma maneira, como linha de referência.
+
+Teste: 3196 excertos de 19 obras. Errados pelo modelo principal: 358 (11.2 %).
+
+As 30 falhas analisadas: 30 excertos (0.9 % do teste)
+  pais           7  (23 %) vs 78 no teste todo
+  fonte          2  (7 %) vs 67 no teste todo
+  obra           5  (17 %) vs 97 no teste todo
+  comprimento    0  (0 %) vs 1 no teste todo
+  ortografia    17  (57 %) vs 152 no teste todo
+  zzz            9  (30 %) vs 146 no teste todo
+  tipo           5  (17 %) vs 63 no teste todo
+  mediana do teste: ortografia antiga 40.7 por mil, ZZZ 29.3 por mil
+
+Os 30 excertos certos de referência: 30 excertos (0.9 % do teste)
+  pais           0  (0 %) vs 78 no teste todo
+  fonte          0  (0 %) vs 67 no teste todo
+  obra           0  (0 %) vs 97 no teste todo
+  comprimento    0  (0 %) vs 1 no teste todo
+  ortografia     0  (0 %) vs 152 no teste todo
+  zzz            0  (0 %) vs 146 no teste todo
+  tipo           0  (0 %) vs 63 no teste todo
+  mediana do teste: ortografia antiga 40.7 por mil, ZZZ 29.3 por mil
+
+Sobreposição com os modelos de comparação (das falhas escolhidas):
+  previsto SVM linear (embeddings, 0.01)         também erra em 10 de 30
+  previsto SVM linear (palavras funcionais, 1)   também erra em 21 de 30
+
+Obras de teste, da que falha mais para a que falha menos:
+  A Normalista                               caminha                   97/141   68.8 %
+  A Capital Federal                          coelho                    34/94    36.2 %
+  A Lenda da Meia-Noite                      chagas                    39/116   33.6 %
+  O Garimpeiro                               bernardo                  31/101   30.7 %
+  A Guerrilha de Frei Simão                  pimentel                  41/164   25.0 %
+  Cinco Minutos                              alencar                    8/34    23.5 %
+  A Fallencia                                julia                     39/173   22.5 %
+  Contos                                     fialho                    30/181   16.6 %
+  Comedia do Campo III                       teixeira                   7/93     7.5 %
+  Quatro Novelas                             osorio                     8/111    7.2 %
+  As Vítimas-Algozes                         macedo                     9/224    4.0 %
+  Uma Família Ingleza                        dinis                      6/282    2.1 %
+  A Queda d'um Anjo                          camilo                     2/115    1.7 %
+  Os Maias                                   eca                        4/500    0.8 %
+  Lendas e Narrativas I                      herculano                  1/129    0.8 %
+  Lourenço                                   tavora                     1/141    0.7 %
+  A Condessa Vésper                          aluisio                    1/250    0.4 %
+  Numa e a Ninfa                             lima                       0/195    0.0 %
+  Dom Casmurro                               machado                    0/152    0.0 %
+
+As falhas (excerto truncado a 240 caracteres; o texto completo fica fora do git):
+10002100-0019 | O Garimpeiro | bernardo -> alencar | 464 palavras | arcaico 2.1 | ZZZ 8.6 | categorias: nenhuma (falha sem explicação)
+    «E, tirando uma flor que tinha no cabelo, a entregou a Elias. Este enlaçando-lhe o braço em torno ao colo, tomou-lhe a mão e beijou--a com ardor. Foi tudo quanto ousou fazer. --Adeus! --Adeus! Quando Lúcia, tendo dado alguns passos, voltou o [...]»
+10002100-0024 | O Garimpeiro | bernardo -> alencar | 417 palavras | arcaico 0.0 | ZZZ 31.2 | categorias: zzz
+    «--Não creias nisso, Simão; a sorte me persegue; tenho de ser pobre e desgraçado toda a minha vida-murmurou o moço no tom do mais profundo desalento. --Não desanime assim, patrão; não se lembra mais da cigana, que leu a sua sina, e disse que [...]»
+10002100-0044 | O Garimpeiro | bernardo -> alencar | 409 palavras | arcaico 0.0 | ZZZ 17.1 | categorias: nenhuma (falha sem explicação)
+    «Corria então a quaresma, e como nesse tempo são proibidas as bênçãos matrimoniais, forçoso foi adiar para mais tarde o casamento, que pelo voto de Leonel e do Major teria tido lugar imediatamente. Já uns quinze dias se tinham passado, depoi [...]»
+10002100-0045 | O Garimpeiro | bernardo -> lima | 442 palavras | arcaico 0.0 | ZZZ 11.3 | categorias: nenhuma (falha sem explicação)
+    «--Qual! meu amigo; isto aqui vai sempre na mesma pasmaceira, e não promete grande coisa. Vai-se tenteando o negócio. Há mais garimpeiros arruinados do que baguaçus por esses matos. Este garimpo não anima; é como uma loteria, em que só há so [...]»
+10002100-0073 | O Garimpeiro | bernardo -> macedo | 357 palavras | arcaico 0.0 | ZZZ 19.6 | categorias: nenhuma (falha sem explicação)
+    «--Pois não viu uma casinha coisa de uns cem passos ali mais adiante? --De todo não me lembro; também eu estava tão doente... --também a casa é tão pequena, é como esta mais ou menos, e está tão escondida no mato, que mal se avista. --Então  [...]»
+10002100-0089 | O Garimpeiro | bernardo -> aluisio | 416 palavras | arcaico 2.4 | ZZZ 26.4 | categorias: nenhuma (falha sem explicação)
+    «E depois voltando-se para dentro e abrindo extraordinariamente os enormes olhos, como rã esbordoada, bradou para o enfermo. --Ah! velhote de uma figa! não pode calar essa boca? ... é assim que pretende sarar? ... parece uma criancinha! ...  [...]»
+10007963-0088 | A Normalista | caminha -> aluisio | 409 palavras | arcaico 0.0 | ZZZ 29.3 | categorias: obra
+    «--Hip! hip! hip! hurra! Foi um delírio esse final de banquete nupcial, em que tomavam parte o exército representado pelo alferes Coutinho, a poesia na pessoa do autor das Flores Agrestes e o comércio em grosso simbolizado no ventre obeso de [...]»
+10007963-0094 | A Normalista | caminha -> aluisio | 424 palavras | arcaico 0.0 | ZZZ 25.9 | categorias: obra
+    «--Olha, Maria, dizia-lhe, tu não sabes quanto eu abomino o Zuza... Há muito que estava para te dizer umas certas coisas, mas era preciso segredo, muito segredo... Agora, que estamos sós, deixa que te fale com franqueza... Tu amas o rapaz, n [...]»
+10007963-0096 | A Normalista | caminha -> aluisio | 421 palavras | arcaico 0.0 | ZZZ 16.6 | categorias: obra
+    «A madrugada veio encontrá-la de joelhos, mãos juntas, duas grandes lágrimas no olhar, como um anjo de sepultura, defronte da oleografia de Cristo abrindo o coração à humanidade. Nunca o doce e meigo olhar de Jesus pareceu-lhe tão doce e mei [...]»
+10007963-0102 | A Normalista | caminha -> aluisio | 404 palavras | arcaico 0.0 | ZZZ 34.7 | categorias: obra, zzz
+    «--E você, como vai? --Homem, assim mesmo: nem para diante nem para trás, remando contra a maré... Têm me aparecido umas dorzinhas do lado esquerdo... --Por que não usa você o vinho de caju? O guarda-livros fez a apologia do vinho de caju, c [...]»
+10007963-0128 | A Normalista | caminha -> aluisio | 405 palavras | arcaico 0.0 | ZZZ 51.9 | categorias: obra, zzz
+    «Pensava essas coisas no seu pobre quartinho de taipa abrindo para a natureza, enquanto a tia Joaquina fazia rendas. Dentro de um mês era notável a influência do campo na sua saúde. Criara novas cores, novo sangue, muito solícita agora nas p [...]»
+17927-0026 | A Queda d'um Anjo | camilo -> pimentel | 407 palavras | arcaico 47.5 | ZZZ 41.8 | categorias: ortografia, zzz
+    «Pois que, sr. presidente? Cançariam maguas a quem se lhe antolhasse ter de ainda ouvir n'esta casa voz de homem, de homem nado do ventre d'este seculo, de homem que aqui entrou a verter no gasolifacio do templo do eterno Christo da eterna l [...]»
+23400-0033 | A Lenda da Meia-Noite | chagas -> herculano | 492 palavras | arcaico 56.0 | ZZZ 16.3 | categorias: ortografia
+    «Estas noticias encheram de orgulho o coração paternal do velho guerreiro. A Branca não succedia o mesmo. As façanhas que enthusiasmavam Inigo Paes, faziam receiar á gentil donzella que Raymundo, arrastado pelo seu ardor juvenil, fosse encon [...]»
+23400-0069 | A Lenda da Meia-Noite | chagas -> osorio | 414 palavras | arcaico 44.2 | ZZZ 12.1 | categorias: ortografia
+    «--"E não sou eu sempre o mesmo, Camilla; deixaste tu um instante só de ser a noiva gentil que eu adorei, que adoro, e que sempre hei de adorar? Não sou eu sempre o namorado solicito dos primeiros tempos? Isso, a que se deu, por convenção, o [...]»
+23400-0078 | A Lenda da Meia-Noite | chagas -> osorio | 410 palavras | arcaico 49.5 | ZZZ 7.3 | categorias: ortografia
+    «"Este não ficou em contemplação diante do seu thesouro; metteu o outra vez no sitio em que estava, levantou-se, e continuou o seu caminho, cantando com uma voz de Stentor, atirando comigo ao ar, e tomando, para me receber, attitudes de tamb [...]»
+40409-0324 | Os Maias | eca -> pimentel | 400 palavras | arcaico 51.3 | ZZZ 47.5 | categorias: ortografia, zzz
+    «Carlos riu, encantado d'uma parecença que os aproximava mais, e que o lisonjeava. --Tens razão, disse ella, que a mamã era formosa... Pois é verdade, ha um não sei quê na testa, no nariz... Mas sobretudo certos geitos, uma maneira de sorrir [...]»
+62574-0064 | A Guerrilha de Frei Simão | pimentel -> camilo | 403 palavras | arcaico 54.9 | ZZZ 74.4 | categorias: ortografia, zzz
+    «José Maximo recebêra uma carta de frei Simão, que lhe dava duas noticias agradaveis: participava-lhe que D. Anna já estava na casa do Outeiro, e felicitava-se de ter obtido um subsidio da Intendencia, com cujo auxilio José Maximo poderia fr [...]»
+62574-0089 | A Guerrilha de Frei Simão | pimentel -> teixeira | 424 palavras | arcaico 42.4 | ZZZ 23.6 | categorias: ortografia, tipo
+    «A fadiga fizera-lhe perder a consciencia de si mesmo. Cahira n'uma somnolencia povoada de visões sinistras, cortada de sobresaltos e convulsões, de gemidos angustiosos. Como se fosse accordado por surpresa, abriu os olhos cheio de afflicção [...]»
+63034-0040 | Comedia do Campo III | teixeira -> camilo | 357 palavras | arcaico 72.2 | ZZZ 16.8 | categorias: ortografia, tipo
+    «Como era influente eleitoral, arranjou-lhe facilmente aquelle logar na estrada "que sempre deixava um crusado por dia, sem fazer nada!" Ficou, portanto, Alberto, na situação de indicar ao director das obras, um nigligente e aborrecido que p [...]»
+63034-0088 | Comedia do Campo III | teixeira -> dinis | 340 palavras | arcaico 30.6 | ZZZ 11.8 | categorias: tipo
+    «--Prá outra vez, se cá voltas, ha de ser peor. Entendes? Depois retirou-se, não cedendo mesmo á intervenção a favor do adoptivo da Engracia, feita por sua irmã Catharina, que lhe pediu para o desamarrar, e a quem respondeu: --Sabes que mais [...]»
+69229-0006 | A Fallencia | julia -> lima | 419 palavras | arcaico 68.4 | ZZZ 31.0 | categorias: fonte, ortografia, zzz
+    «--Vejam lá, rosnou o Lemos com a papada tremula e um brilho de cobiça nos olhinhos pardos, eu quiz fazer o mesmo negocio e lá o meu socio é medroso e: tá, tá, tá, é melhor esperar... Está ahi! --Fez bem, foi prudente! Deixem lá fallar o Inn [...]»
+69229-0131 | A Fallencia | julia -> eca | 412 palavras | arcaico 65.7 | ZZZ 51.0 | categorias: pais, ortografia, zzz
+    «Francisco Theodoro sahiu menos torturado; mas, á proporção que as horas avançavam, voltava-lhe a inquietação, a ponto de não poder trabalhar. Fugiu para casa e alli encontrou o mesmo desasocego. Atirou-se aos papeis; leu-os, releu-os, tirou [...]»
+69229-0147 | A Fallencia | julia -> camilo | 418 palavras | arcaico 46.2 | ZZZ 31.1 | categorias: pais, ortografia, zzz
+    «Ouviam-no todos silenciosos, mal se atrevendo, de longe em longe, a uma ou outra pergunta, que a delicada compaixão do momento tornava timida. O proprio Serra, afamado pela sua gordura e pela sua bruteza, fazia-se de leve quando andava, par [...]»
+69229-0150 | A Fallencia | julia -> teixeira | 409 palavras | arcaico 47.7 | ZZZ 29.3 | categorias: pais, ortografia, tipo
+    «Ainda não comprehendia como tendo trabalhado tanto, junctado com tão tremendo esforço em tão largo periodo de sacrificios, deixara agora ir tudo por agua abaixo, em tão curtos dias. Desfazer é facil! Revoltado contra si, Francisco Theodoro  [...]»
+70121-0000 | A Capital Federal | coelho -> camilo | 451 palavras | arcaico 37.4 | ZZZ 26.6 | categorias: pais
+    «Ao Revm. padre Ambrosio Coriolano d'Annunciação Louzada, vigario em Tamanduá, como humilde testemunho de gratidão, pelos severos conselhos com que fortaleceu o meu espirito e pelos cascudos com que me abriu a cabeça para que nella entrassem [...]»
+70121-0039 | A Capital Federal | coelho -> eca | 413 palavras | arcaico 40.9 | ZZZ 14.5 | categorias: pais, ortografia
+    «Creia que me faz pena, são como pedaços de puro classicismo espesinhados pela multidão ignara. A harpa que David tangia! a harpa que foi o kinnor levitico; a harpa que vem embalando por essas idades remotas os sentimentos e as paixões, desd [...]»
+70121-0044 | A Capital Federal | coelho -> pimentel | 416 palavras | arcaico 49.0 | ZZZ 4.8 | categorias: pais, ortografia
+    «--Mas é a verdade, doutor. --Uma triste verdade. Para mim a politica do brasileiro não vai além da urna. Dêem-lhe todas as fórmas de governo com a urna e elle estará contente. E essa dedicação ao vaso do suffragio, só comparavel á dos hebre [...]»
+70121-0063 | A Capital Federal | coelho -> lima | 440 palavras | arcaico 60.3 | ZZZ 11.4 | categorias: fonte, ortografia
+    «--Mas, pelo amor de Deus, meu amigo... acudiu elle, vejo, pela prelecção que acaba de fazer, que é um materialista intransigente; isso, porém, não impede uma observação singela. Abriu um parenthesis para propôr mais champagne; recusei e ell [...]»
+70121-0083 | A Capital Federal | coelho -> eca | 404 palavras | arcaico 55.8 | ZZZ 24.8 | categorias: pais, ortografia
+    «A ceia! Regalado repasto! Lembro-me que começou por uma salada de lagosta, que o doutor acolheu com uma prelecção sobre os molluscos e Jesuina com palmas e gritinhos. O que veiu em seguida não sei bem e não me seria facil recordar porque, e [...]»
+70819-0018 | Contos | fialho -> eca | 412 palavras | arcaico 55.3 | ZZZ 24.3 | categorias: ortografia, tipo
+    «--Ricas filhas, ricas filhas!--E rolavam ambas pelos sepulchros rasos rindo soltamente, com um prazer de barregãs. D'alli a pouco chegou o João. Trazia a blusa de riscado vestida debaixo do jaquetão, e os cabellos crescidos e encarriçados,  [...]»
+
+Escrever a análise na Secção Discussão do artigo (artigo/seccoes/discussao.tex),
+usando estas categorias e estes exemplos: não escolher outros mais bonitos.

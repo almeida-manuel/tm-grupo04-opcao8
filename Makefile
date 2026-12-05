@@ -1,4 +1,4 @@
-.PHONY: tudo corpus caracterizacao preprocessamento embeddings classificacao extracao verificar falhas demo test
+.PHONY: tudo corpus caracterizacao preprocessamento embeddings classificacao extracao verificar falhas tabelas demo test
 
 # o pipeline todo, por ordem (os vetores do BERT, se faltarem, calculam-se dentro da classificação)
 tudo: corpus caracterizacao preprocessamento classificacao
@@ -32,6 +32,10 @@ verificar:
 # as 30 falhas do teste final, nas categorias fixadas antes do teste (precisa do teste corrido)
 falhas:
 	python falhas.py
+
+# tabelas e matriz de confusão do teste para o artigo, a partir de reports/previsoes_teste.csv (não treina nada)
+tabelas:
+	python tabelas_teste.py
 
 # um documento novo: make demo DOC=texto.txt
 demo:

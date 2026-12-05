@@ -8,10 +8,10 @@ escolhido pelo docente e pelo menos um caso de falha.
 
 | O quê | Onde | Estado |
 |---|---|---|
-| Artigo (LNCS, LaTeX) | `artigo/artigo.tex` e `artigo/seccoes/*.tex` | Todas as secções e anexos têm rascunho; falta o teste, a anotação e a revisão do grupo. **Ainda não foi compilado** (ver «Cuidados») |
-| Diapositivos | fora do git, com o Manuel: `apresentacao/TM-GRUPO04-OPCAO8_apresentacao.pptx`, na pasta acima do repositório | 16 + 3 de reserva, com notas de orador (quem fala e quanto tempo). Teste, extração e falhas «A COMPLETAR». O script que os gera está em `apresentacao/fonte/` |
-| Folha de defesa | `docs/folha_defesa.md` | Perguntas prováveis e respostas curtas por parte; números do desenvolvimento; teste «A COMPLETAR» |
-| Guia da demonstração | `docs/demonstracao.md` | 4 exemplos fora do corpus (2 certos, 2 falhas). Repetir depois de aprovar os `MODELOS_TESTE` |
+| Artigo (LNCS, LaTeX) | `artigo/artigo.tex` e `artigo/seccoes/*.tex` | Todas as secções e anexos têm rascunho; teste preenchido a 05-12 no Resumo, Introdução, Resultados (`sec:teste`, 2 tabelas e a matriz de confusão), Configuração e Conclusões. Faltam a Discussão com as falhas e o custo (Carlos), a anotação e a revisão do grupo. **Ainda não foi compilado** (ver «Cuidados») |
+| Diapositivos | fora do git, com o Manuel: `apresentacao/TM-GRUPO04-OPCAO8_apresentacao.pptx`, na pasta acima do repositório | 16 + 4 de reserva, com notas de orador (quem fala e quanto tempo). Teste, falhas e custo preenchidos a 05-12 (diapositivos 7, 11, 13, 16 e a matriz de confusão do teste na reserva); a extração está «A COMPLETAR». O script que os gera está em `apresentacao/fonte/` |
+| Folha de defesa | `docs/folha_defesa.md` | Perguntas prováveis e respostas curtas por parte; números do desenvolvimento, do teste e do custo (05-12); a extração está «A COMPLETAR» |
+| Guia da demonstração | `docs/demonstracao.md` | 4 exemplos fora do corpus (2 certos, 2 falhas), corridos a 01-12 com o modelo que foi aprovado (caracteres, SVM C=1, versão principal; não mudou desde então): não é preciso repeti-los, só ensaiar |
 | Registo de uso de IA | `docs/registo_uso_ia.md` | Desde 05-12 junta o registo do Carlos e o cronológico do Manuel; faltam o David e o Domingos |
 
 ## Como começar
@@ -23,12 +23,11 @@ escolhido pelo docente e pelo menos um caso de falha.
    - **ou** copiar do Drive do grupo (pasta `tm`) o `excerpts.jsonl` (91 488 998 bytes) para `data/processed/` e
      o `bertimbau.npz` (279 710 720 bytes) para `data/processed/embeddings/`; confirmar com
      `python embeddings.py todas` (tudo «0 por calcular»).
-3. `pytest -q` tem de dar tudo verde: a 05-12, 56 testes verdes; o `tests/test_clustering.py` só corre com o
+3. `pytest -q` tem de dar tudo verde: a 05-12, 58 testes verdes; o `tests/test_clustering.py` só corre com o
    `hdbscan` instalado.
 4. `make verificar`: `artigo/verificar_referencias.py` (DOI na Crossref e coerência entre os `\cite` e o `.bib`) e
-   `artigo/verificar_tex.py` (estrutura). A 05-12, o `verificar_tex` dá «sem problemas de estrutura» (27
-   etiquetas, 18 referências cruzadas; só avisa que `tab:teste` não é citada, porque a tabela do teste está por
-   preencher). O verificador de referências **sai sempre com erro com `--offline`** (marca as DOI como «por
+   `artigo/verificar_tex.py` (estrutura). A 05-12, o `verificar_tex` dá «sem problemas de estrutura» (29
+   etiquetas, 21 referências cruzadas). O verificador de referências **sai sempre com erro com `--offline`** (marca as DOI como «por
    confirmar»), de propósito: a versão de `reports/verificacao_referencias.txt` tem de ser a da corrida com rede.
 
 ## Feito
@@ -40,12 +39,13 @@ escolhido pelo docente e pelo menos um caso de falha.
 | Caracterização (Zipf, rótulos, tabelas) | `caracterizacao.py`, `reports/` | Tabela por autor para o artigo: `reports/tabela_autores.tex` |
 | Pré-processamento | `preprocessamento.py`, `reports/preprocessamento.txt` | Secção do artigo: `artigo/seccoes/preprocessamento.tex` |
 | Vetores do BERTimbau | `embeddings.py`, `docs/colab_embeddings.md` | 5 versões do texto, desenvolvimento e teste (Colab com GPU a 30-11, o resto na CPU); no Drive |
-| Classificação no desenvolvimento | `classificacao.py`, `reports/classificacao_passo*.txt` | David, 03-12 (commit ded8e8c): passos 1 a 4, 6 e 7 no corpus final. Melhores (SVM linear, F1-macro com IC 95 %): caracteres C=1 0,765 [0,736; 0,790], 99 de 104 obras por votação; BERTimbau C=0,01 0,753 [0,724; 0,781], 102 de 104. `FINALISTAS` e proposta de `MODELOS_TESTE` atualizados; `TESTE_APROVADO = False` |
+| Classificação no desenvolvimento | `classificacao.py`, `reports/classificacao_passo*.txt` | David, 03-12 (commit ded8e8c): passos 1 a 4, 6 e 7 no corpus final. Melhores (SVM linear, F1-macro com IC 95 %): caracteres C=1 0,765 [0,736; 0,790], 99 de 104 obras por votação; BERTimbau C=0,01 0,753 [0,724; 0,781], 102 de 104. Passo 5 (custo) a 05-12, num portátil sem GPU: caracteres 47 s de treino e 2,1 s por 1 000 excertos; vetores do BERTimbau 883 s por 1 000 excertos na CPU |
+| **Teste final** | `reports/classificacao_teste.txt`, `previsoes_teste.csv`; tabelas e figura com `python tabelas_teste.py` | **Corrido uma única vez a 05-12** (depois do commit 8aa1c96). Caracteres (principal): F1-macro 0,853 [0,838; 0,867], exatidão 0,888, 18 de 19 obras (falha *A Normalista*, Caminha → Aluísio). BERTimbau: 0,846 [0,830; 0,859], 19 de 19. Palavras funcionais: 0,422, 18 de 19. Baseline 0,004. **Não voltar a correr** |
 | Agrupamento | `clustering/clustering.py`, `clustering/examples.ipynb` | Domingos, 03-12 e 04-12: 1 900 excertos de desenvolvimento (100 por autor), palavras funcionais; KMeans k=2 (silhueta 0,444; NMI 0,035, ARI 0,011 com os autores); DBSCAN e HDBSCAN: um grupo grande e um de 53 excertos. Falta interpretar os grupos |
 | Kit da extração de informação | `extracao.py`, `anotacao/` | 100 excertos em 4 ficheiros; falta a anotação à mão (ver «Falta») |
 | Trabalho relacionado e referências | `artigo/seccoes/trabalho_relacionado.tex`, `artigo/referencias.bib` | Carlos: 13 entradas (11 com DOI confirmada na Crossref + RGPD e a Lei da IA, que não têm DOI) |
 | Ética e limitações | `artigo/seccoes/etica.tex` | Carlos, rascunho de 01-12 |
-| Análise de falhas (preparada) | `falhas.py`, `artigo/seccoes/discussao.tex` | Categorias **fixadas a 01-12** e regra que escolhe as 30 falhas (sorteio com a semente 20261031) a **05-12**, ambas **antes do teste**; o `falhas.py` recusa correr enquanto o teste não estiver aprovado. Escreve `reports/falhas_teste.{txt,csv}` |
+| Análise de falhas | `falhas.py`, `reports/falhas_teste.{txt,csv}`, `artigo/seccoes/discussao.tex` | Categorias **fixadas a 01-12** e regra que escolhe as 30 falhas (sorteio com a semente 20261031) a **05-12**, ambas **antes do teste**. Corrido a 05-12: 358 excertos errados (11,2 %); nas 30 sorteadas, ortografia 17, `ZZZ` 9, país 7, obra 5, tipo 5, fonte 2, comprimento 0; 5 sem categoria (todas de *O Garimpeiro*). Falta o texto da Discussão (Carlos). Ver em «Cuidados» o problema da linha de referência |
 | Restantes secções do artigo | `artigo/seccoes/` | Rascunhos de Introdução, Dados, Pré-processamento, Métodos, Configuração experimental, Resultados (desenvolvimento) e Conclusões; título, resumo, palavras-chave e anexos no `artigo.tex` (05-12) |
 | Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e seis erros com a verificação que os apanhou (quebras de linha do `corpus.py`, o caso do anexo; DOI inventadas; nomes a mais na pré-anotação; uma categoria de falha que nenhum script media; datas de domínio público ambíguas; duas mensagens de erro em falta) |
 | Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md`, `make demo DOC=texto.txt` | Atribui um .txt ou um livro do Gutenberg por votação dos excertos; mostra os atributos que mais pesaram |
@@ -73,14 +73,14 @@ escolhido pelo docente e pelo menos um caso de falha.
 
 ## Falta
 
-Por ordem. Os passos 1 e 2 desbloqueiam quase tudo o resto.
+Por ordem. O teste final já foi corrido (05-12); o que falta é escrita, anotação, revisão e entrega.
 
 | # | Tarefa | Quem | Depende de |
 |---|---|---|---|
 | 1 | ~~Aprovar os `MODELOS_TESTE`~~ (feito a 05-12, ver «Decisões»). Falta o David confirmar e responder ao «CONFIRMAR (David)» do `configuracao.tex` (porque o TF-IDF só de palavras não é finalista) | David | nada |
-| 2 | Pôr `TESTE_APROVADO = True` e correr **uma vez** `python classificacao.py teste`; depois `python classificacao.py 5` (custo no corpus final) e `make falhas` | Manuel ou David | 1 |
-| 3 | Preencher os «A COMPLETAR (teste)»: resumo, Introdução, Resultados (`sec:teste`), Discussão (30 falhas), Conclusões e diapositivos 11, 13 e 16 | Carlos (Discussão), Manuel (resto) | 2 |
-| 4 | Repetir os exemplos de `docs/demonstracao.md` com os modelos aprovados; ensaiar a demonstração | por decidir | 1 |
+| 2 | ~~Correr uma vez o teste, o passo 5 e `make falhas`~~ (feito a 05-12) | Manuel | -- |
+| 3 | Preencher os «A COMPLETAR (teste)»: ~~Resumo, Introdução, Resultados, Configuração, Conclusões, diapositivos e folha de defesa~~ (feito a 05-12). Falta a **Discussão** (falhas, custo, perguntas em aberto) e os «A COMPLETAR (teste)» de `etica.tex` e `trabalho_relacionado.tex`; os factos estão em `reports/falhas_teste.txt`, `reports/classificacao_passo5.txt` e `docs/folha_defesa.md` (4.8 e 5) | Carlos | -- |
+| 4 | ~~Repetir os exemplos de `docs/demonstracao.md`~~ (não é preciso: o modelo não mudou); ensaiar a demonstração | por decidir | -- |
 | 5 | Anotar os 100 excertos: `anotacao_1`, `_2` e `_3` estão por anotar (0 de 28 linhas cada); `anotacao_4` está **pré-anotado** por assistente e só conta depois de revisto linha a linha. Regras em `anotacao/LEIA-ME.md` (~1 h por ficheiro). Depois `make extracao` e preencher `sec:res-extracao` | os quatro (um ficheiro cada) | nada: o `avaliar` lê o texto dos próprios CSV |
 | 6 | Rever as duas convenções da pré-anotação (títulos de nobreza e direções cartográficas) | Carlos + quem anota | ver o fim do `anotacao/LEIA-ME.md` |
 | 7 | Interpretar os grupos do agrupamento (termos e excertos representativos de cada grupo); rever `sec:agrupamento` e `sec:res-agrupamento` | Domingos | nada |
@@ -89,7 +89,7 @@ Por ordem. Os passos 1 e 2 desbloqueiam quase tudo o resto.
 | 10 | Anexos: deltas (somam 0,00), números de estudante, apelido do Carlos, quem anotou cada ficheiro; usos de IA do David e do Domingos (no anexo e em `docs/registo_uso_ia.md`) | todos | nada |
 | 11 | Decidir se a pasta `Projeto IIA/` (68 ficheiros do rascunho com o corpus da BNDigital: .docx, .pptx, cadernos, resultados) sai do repositório antes da entrega: não faz parte deste trabalho e pode confundir quem avalia | grupo | nada |
 | 12 | Revisão das 19 obras de teste (início e fim) por alguém do grupo | por decidir | nada |
-| 13 | `pip freeze > requirements.lock`, comando único que reproduz a tabela principal (e escrevê-lo no artigo com o endereço do repositório), processador e memória do computador do passo 5 | Manuel | 2 |
+| 13 | `pip freeze > requirements.lock`, comando único que reproduz a tabela principal (e escrevê-lo no artigo com o endereço do repositório). O computador do passo 5 já está no `configuracao.tex` | Manuel | -- |
 | 14 | Compilar o artigo no Overleaf e contar as páginas; repositório acessível ao docente; ZIP `TM-GRUPO04-OPCAO8` no Blackboard | Manuel | 9, 10, 13 |
 
 ## Cuidados
@@ -106,6 +106,15 @@ Por ordem. Os passos 1 e 2 desbloqueiam quase tudo o resto.
 - As categorias de falha (01-12) e a regra que sorteia as 30 falhas (05-12) foram fixadas **antes** do teste, em
   `falhas.py` e em `artigo/seccoes/discussao.tex`. Mudá-las depois de ver as falhas só com o commit à vista e uma
   frase no artigo a dizê-lo.
+- **Linha de referência das falhas (achado a 05-12, depois do teste; decisão do Carlos):** no `falhas.py`, todas
+  as categorias são `errado & ...`, por isso os 30 excertos certos de referência dão sempre 0 e os números «no
+  teste todo» contam só os 358 erros. E a ortografia e o `ZZZ` usam «acima da mediana do teste», que por
+  definição apanha cerca de metade dos excertos: 17 de 30 (57 %) na ortografia não é muito mais do que isso, e o
+  `ZZZ` (9 de 30) fica abaixo. Corrigir (calcular as categorias em todos os excertos) é mudar a análise depois de
+  ver as falhas: só com o commit à vista e uma frase no artigo; não corrigir obriga a não ler as categorias como
+  causas.
+- O teste foi corrido. **Nunca mais correr `python classificacao.py teste`**: os relatórios do teste ficam como
+  estão. `python falhas.py` e `python tabelas_teste.py` só leem as previsões guardadas e podem correr-se outra vez.
 - Antes de submeter o artigo: `make verificar` com rede. Nenhuma referência entra no `.bib` escrita de memória,
   muito menos de assistente.
 - **O artigo ainda não foi compilado.** Nem o computador do Manuel nem o usado a 01-12 têm LaTeX (`pdflatex`,

@@ -2,7 +2,7 @@
 % classificação). Descreve o que o classificacao.py faz depois do commit do David de 30-11 (StratifiedGroupKFold,
 % versão principal sem acentos, medidas por país e por fonte). Se o código mudar, o texto tem de mudar também.
 % Não tem resultados: os números das experiências ficam para a Secção de Resultados.
-% «A COMPLETAR» marca o que só se sabe no fim (computador do passo 5, versões, comando único).
+% «A COMPLETAR» marca o que só se sabe no fim (versões em requirements.lock, comando único).
 
 \section{Configuração experimental}\label{sec:configuracao}
 
@@ -126,9 +126,9 @@ mais estreito do que a incerteza real.
 
 \subsection{Avaliação final}
 
-% CONFIRMAR depois do teste: a frase seguinte descreve o protocolo; só fica verdadeira se for cumprido.
-Os modelos a avaliar no teste e a regra que escolhe o principal foram fixados e aprovados pelo grupo antes de abrir
-o teste; o código recusa correr a avaliação final enquanto isso não acontece. Cada modelo é treinado com os 13\,928
+Os modelos a avaliar no teste e a regra que escolhe o principal foram fixados antes de abrir o teste: propostos
+pelo elemento responsável pela classificação e aprovados pelos outros três a 05-12-2026. Até essa aprovação
+ficar no git, o código recusou correr a avaliação final. Cada modelo é treinado com os 13\,928
 excertos de desenvolvimento e prevê uma única vez os 3\,196 excertos das 19 obras de teste, que nenhum modelo nem
 nenhuma decisão anterior usou.
 
@@ -139,8 +139,9 @@ previsão por 1\,000 excertos, o pico de memória durante o treino, o tamanho do
 atributos. O pico de memória mede-se num segundo treino, porque o instrumento que o mede torna o treino cerca de três
 vezes mais lento. No BERTimbau, o custo principal é calcular os vetores: mede-se numa amostra de 100 excertos, no
 mesmo computador, sem os vetores já guardados. Os vetores do corpus foram calculados numa GPU (Tesla T4, Google Colab), a cerca
-de 57\,s por 1\,000 excertos. Não se usaram serviços externos nem modelos de linguagem pagos, pelo que não há custo
-em tokens. % A COMPLETAR: processador e memória do computador onde corre o passo 5.
+de 57\,s por 1\,000 excertos. As restantes medidas foram feitas num portátil sem GPU (Intel Core i7-1165G7, 4
+núcleos, 16\,GB de memória; Windows~11, Python~3.14, scikit-learn~1.9.1).
+Não se usaram serviços externos nem modelos de linguagem pagos, pelo que não há custo em tokens.
 
 As sementes estão fixadas no código: 20261031 para as voltas da validação cruzada, o SVM e o \emph{bootstrap}; os
 sorteios das obras de teste usaram as sementes 20261031, 20261128 e 20261129, registadas no ficheiro

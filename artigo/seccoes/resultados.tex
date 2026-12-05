@@ -106,21 +106,64 @@ pistas, não todas.
 
 \subsection{Teste final}\label{sec:teste}
 
-% A COMPLETAR (teste): correr `python classificacao.py teste` uma única vez, com os MODELOS_TESTE aprovados,
-% e transcrever reports/classificacao_teste.txt: para cada modelo, exatidão, F1-macro e F1 de cada autor com
-% IC 95 % (reamostrando excertos), obras certas (de 19) e a matriz de confusão do principal (figura ou tabela).
-% Esqueleto da tabela:
-% \begin{table}[t] \centering
-% \caption{Teste final (19 obras, 3\,196 excertos), uma única avaliação. IC: 95\,\%, reamostrando excertos
-% (mais estreito do que a incerteza real, porque há uma obra por autor).}\label{tab:teste}
-% \small \begin{tabular}{@{}lccc@{}} \toprule
-% Modelo & Exatidão [IC] & F1-macro [IC] & Obras (de 19) \\ \midrule
-% Baseline & & & \\
-% Caracteres, SVM $C=1$ (principal) & & & \\
-% BERTimbau, SVM $C=0{,}01$ & & & \\
-% Palavras funcionais, SVM $C=1$ & & & \\
-% \bottomrule \end{tabular} \end{table}
-% Depois: comparar com o desenvolvimento (0,765) e verificar os critérios da introdução.
+% Teste corrido uma única vez a 05-12-2026, depois do commit 8aa1c96 (TESTE_APROVADO = True). Números de
+% reports/classificacao_teste.txt; tabelas e figura geradas por `python tabelas_teste.py` a partir de
+% reports/previsoes_teste.csv, com as mesmas funções e a mesma semente.
+
+Os três modelos aprovados foram treinados com os 13\,928 excertos de desenvolvimento e avaliados uma única vez
+nas 19 obras de teste (3\,196 excertos). O modelo principal, de n-gramas de caracteres, tem um F1-macro de 0,853
+[0,838; 0,867] e uma exatidão de 0,888, contra 0,004 e 0,036 da baseline, e atribui 18 das 19 obras ao autor
+certo por votação (Tabela~\ref{tab:teste}). O BERTimbau fica muito perto (0,846 [0,830; 0,859]) e acerta as 19
+obras. Só com as palavras funcionais, o F1-macro é 0,422 e 18 obras ficam certas: sem vocabulário de tema, cada
+excerto sozinho erra mais vezes do que acerta, mas a votação dos excertos de uma obra ainda reconhece quase todos
+os autores.
+
+\begin{table}[t]
+\centering
+\caption{Teste final (19 obras nunca vistas, 3\,196 excertos), numa única avaliação. IC: intervalo de 95\,\%
+reamostrando excertos; como há uma só obra por autor, é mais estreito do que a incerteza real. Obras certas:
+por votação dos excertos de cada obra, de 19.}\label{tab:teste}
+\small
+\input{../reports/tabela_teste.tex}
+\end{table}
+
+No modelo principal, o F1 de cada autor vai de 0,476 (Adolfo Caminha) a 0,979 (Franklin Távora)
+(Tabela~\ref{tab:teste-autores} e Figura~\ref{fig:matriz-teste}). A única obra mal atribuída é \emph{A
+Normalista}, do Caminha: só 31\,\% dos excertos ficam certos, e a votação dá Aluísio Azevedo (64 dos 141
+excertos), o mesmo erro do desenvolvimento. O BERTimbau atribui-a bem (58\,\% dos excertos), como já acontecia
+com este autor no desenvolvimento. Os outros erros seguem também o padrão do desenvolvimento: Alberto Pimentel
+para Camilo (31 excertos), Fialho de Almeida e Coelho Neto para Eça de Queirós (21 e 12), Bernardo Guimarães
+para José de Alencar (13). O modelo principal atribui 97,6\,\% dos excertos a um autor do país certo, e o
+F1-macro é 0,904 entre os portugueses e 0,825 entre os brasileiros.
+
+\begin{table}[t]
+\centering
+\caption{Teste final: F1 de cada autor [IC 95\,\%, reamostrando excertos] nos dois melhores modelos (SVM
+linear). $^{\dagger}$: obra atribuída a outro autor por votação.}\label{tab:teste-autores}
+\resizebox{\textwidth}{!}{\input{../reports/tabela_teste_autores.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{matriz_confusao_teste.png}
+\caption{Matriz de confusão do modelo principal no teste. Cada número é um número de excertos; a cor é a
+proporção dos excertos do autor verdadeiro (linha). As linhas cinzentas separam os autores portugueses
+(acima e à esquerda) dos brasileiros.}\label{fig:matriz-teste}
+\end{figure}
+
+O F1-macro no teste (0,853) é mais alto do que no desenvolvimento (0,765), e o intervalo do desenvolvimento não
+o inclui. Não era o esperado: os hiperparâmetros foram escolhidos na mesma validação cruzada que mede o
+desenvolvimento, o que o tornaria otimista, e não pessimista. Duas diferenças entre as avaliações podem
+explicá-lo, e os dados não permitem separá-las. A primeira é a quantidade de treino. No teste, cada modelo
+aprende com todas as obras de desenvolvimento; na validação cruzada, um autor com duas obras aprende com uma só
+nas voltas em que a outra fica de fora. Os autores que mais sobem são precisamente os que têm duas obras de
+desenvolvimento: Pinheiro Chagas de 0,459 para 0,794, Ana de Castro Osório de 0,596 para 0,900, Júlia Lopes de
+0,563 para 0,865, Teixeira de Queirós de 0,707 para 0,950. Os autores com muitas obras ficam iguais ou descem
+(Eça 0,943 e 0,948; Camilo 0,883 e 0,813; José de Alencar 0,945 e 0,650, numa obra de teste com 34 excertos). A
+segunda é a amostra: no teste, cada autor é representado por uma única obra sorteada, e o seu F1 depende só
+dela. Com 19 obras, a variação entre sorteios é grande, e o intervalo do teste, que reamostra excertos, não a
+mede. Há ainda um caso em que o teste pode ser mais fácil: a obra de teste do Herculano é o primeiro volume das
+\emph{Lendas e Narrativas}, cujo segundo volume está no desenvolvimento.
 
 \subsection{Agrupamento}\label{sec:res-agrupamento}
 % A REVER (Domingos); atualizar se o agrupamento for repetido com outra representação.

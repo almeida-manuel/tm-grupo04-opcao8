@@ -1,0 +1,10 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Modelo & Exatidão [IC 95\,\%] & F1-macro [IC 95\,\%] & Obras certas \\
+\midrule
+Baseline (autor mais frequente) & 0,036 [0,029; 0,042] & 0,004 [0,003; 0,004] & -- \\
+Caracteres, SVM $C=1$ (principal) & 0,888 [0,877; 0,899] & 0,853 [0,838; 0,867] & 18 de 19 \\
+BERTimbau, SVM $C=0{,}01$ & 0,872 [0,860; 0,884] & 0,846 [0,830; 0,859] & 19 de 19 \\
+Palavras funcionais, SVM $C=1$ & 0,448 [0,431; 0,465] & 0,422 [0,405; 0,438] & 18 de 19 \\
+\bottomrule
+\end{tabular}

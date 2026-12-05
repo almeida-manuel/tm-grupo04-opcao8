@@ -1,5 +1,5 @@
-% RASCUNHO escrito com o Claude Code a 05-12-2026, a rever pelo grupo. Com os números do desenvolvimento;
-% «A COMPLETAR (teste)» marca o que muda depois do teste final.
+% RASCUNHO escrito com o Claude Code a 05-12-2026, a rever pelo grupo. Números do desenvolvimento e do teste
+% final (reports/classificacao_teste.txt, corrido uma vez a 05-12-2026).
 
 \section{Conclusões e trabalho futuro}\label{sec:conclusoes}
 
@@ -12,11 +12,19 @@ Segundo, a atribuição não depende das pistas: retirar nomes, ortografia da ed
 para 0,765, e as obras da fonte minoritária de cada autor são atribuídas tão bem como as outras. Terceiro, a
 remoção das pistas não é completa: há nomes que também são palavras comuns, grafias antigas e palavras de tema
 que ficam no texto, e por isso o efeito medido é um mínimo.
-% A COMPLETAR (teste): o F1-macro no teste [IC], as obras de teste certas (de 19) e se os critérios da
-% introdução se cumprem; se o teste ficar muito abaixo do desenvolvimento, dizê-lo aqui.
+
+O teste, nas 19 obras guardadas desde o início e avaliado uma única vez, confirma a resposta. O modelo principal
+obteve um F1-macro de 0,853 [0,838; 0,867], contra 0,004 da baseline, e atribuiu 18 das 19 obras ao autor certo;
+o BERTimbau obteve 0,846 e as 19 obras, e só as palavras funcionais 0,422 e 18 obras. Os dois primeiros
+critérios fixados na introdução cumprem-se. O terceiro, uma ablação que mude o resultado menos do que a
+incerteza, não se cumpre, mas no sentido favorável: retirar as pistas melhora a atribuição. O quarto, as obras
+da fonte minoritária, só se mede no desenvolvimento, onde se cumpre em média. O teste ficou acima do
+desenvolvimento (0,765). Uma explicação possível é que, no fim, cada modelo aprende com todas as obras, e os
+autores com duas obras são os que mais sobem; com uma obra por autor, o número do teste tem uma incerteza maior
+do que o seu intervalo mostra.
 
 Para a biblioteca do cenário, o resultado prático é atribuir obras, e não excertos soltos: a votação dos
-excertos acerta quase todas as obras de desenvolvimento, e uma votação dividida (abaixo de metade dos
+excertos acerta quase todas as obras, no desenvolvimento e no teste, e uma votação dividida (abaixo de metade dos
 excertos) é um sinal de dúvida que deve passar a um especialista. O sistema escolhe sempre um dos 19 autores
 que conhece; um texto de outro autor recebe uma resposta errada, de preferência com uma votação dividida,
 como se vê na demonstração.

@@ -24,7 +24,7 @@
 \institute{Universidade do Minho, Braga, Portugal}
 \maketitle
 
-% RASCUNHO do resumo escrito com o Claude Code a 05-12-2026, a rever pelo grupo; completar depois do teste.
+% RASCUNHO do resumo escrito com o Claude Code a 05-12-2026, a rever pelo grupo; teste acrescentado no mesmo dia.
 \begin{abstract}
 Uma biblioteca com textos de autoria incerta precisa de saber se um sistema reconhece o autor de uma obra que
 nunca viu, e se o faz pelo estilo ou por pistas acidentais. Construímos um corpus de 123 obras de ficção de 19
@@ -35,9 +35,9 @@ retirar os nomes próprios, a ortografia da edição e os acentos. Na validaçã
 n-gramas de caracteres obteve um F1-macro de 0,765 [0,736; 0,790] e atribuiu 99 das 104 obras por votação; o
 BERTimbau ficou perto (0,753; 102 obras), e é melhor nos autores com menos obras. Com uma divisão aleatória dos
 excertos, um modelo simples de palavras chegaria a 0,966, contra 0,421 por obra. Retirar as pistas melhorou a
-atribuição (de 0,647 para 0,765), embora a remoção não seja completa.
-% A COMPLETAR (teste): uma frase com o F1-macro no teste [IC] e as obras de teste certas (de 19).
-Completam o estudo um agrupamento não supervisionado, uma extração de nomes avaliada em 100 excertos anotados à
+atribuição (de 0,647 para 0,765), embora a remoção não seja completa. No teste, avaliado uma única vez, o
+modelo principal obteve um F1-macro de 0,853 [0,838; 0,867] e atribuiu 18 das 19 obras ao autor certo; o
+BERTimbau, 0,846 e as 19 obras. Completam o estudo um agrupamento não supervisionado, uma extração de nomes avaliada em 100 excertos anotados à
 mão e uma análise de 30 falhas por categorias.
 \keywords{atribuição de autoria \and estilometria \and n-gramas de caracteres \and BERTimbau \and português}
 \end{abstract}

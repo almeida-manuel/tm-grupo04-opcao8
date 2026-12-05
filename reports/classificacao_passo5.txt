@@ -1,0 +1,11 @@
+Treino com os 13928 excertos de desenvolvimento (texto normalizada sem nomes nem acentos); previsão dos mesmos excertos.
+Os tempos dependem do computador: comparar os modelos entre si, não os valores absolutos.
+
+                                  treino (s)  previsão por 1000 excertos (s)  pico de memória no treino (MB)  tamanho do modelo (MB)  n.º de atributos
+SVM linear (palavras e bigramas)       15.20                            0.55                           560.5                    93.4          523125.0
+SVM linear (caracteres)                47.11                            2.14                           741.1                     6.7           39536.0
+SVM linear (palavras funcionais)        3.40                            0.16                            14.4                     0.0             200.0
+SVM linear (embeddings)                42.65                            0.01                           139.2                     0.1             768.0
+
+Embeddings (neuralmind/bert-base-portuguese-cased): calcular os vetores demora 883 s por 1000 excertos (medido em 100 excertos, 293 pedaços, sem os vetores guardados).
+O BERTimbau ocupa 436 MB em memória; não entra no tamanho dos modelos da tabela.
