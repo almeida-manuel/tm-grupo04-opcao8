@@ -94,10 +94,12 @@ SO_TEXTO_NORMALIZADO = {"palavras funcionais"}
 # O primeiro é o principal: o de melhor F1-macro no desenvolvimento, na versão principal. Os outros (a melhor
 # representação alternativa e a de palavras funcionais) são reportados para comparação.
 # O teste só corre depois de o grupo aprovar esta lista e pôr TESTE_APROVADO = True.
-# Proposta de 01-12 (por aprovar): caracteres 0,765 no desenvolvimento, embeddings 0,753, palavras funcionais 0,342.
+# Lista posta pelo David a 03-12 (commit ded8e8c): caracteres 0,765 no desenvolvimento, embeddings 0,753, palavras
+# funcionais 0,342. Aprovada a 05-12-2026 pelo Manuel, pelo Carlos e pelo Domingos, antes de abrir o teste; o David,
+# que a propôs, só podia confirmar a 06-12. Depois de correr o teste, esta lista não muda.
 MODELOS_TESTE = [("caracteres", "SVM linear", 1), ("embeddings", "SVM linear", 0.01),
                  ("palavras funcionais", "SVM linear", 1)]
-TESTE_APROVADO = False
+TESTE_APROVADO = True
 
 # Para tirar os nomes próprios: palavras com maiúscula a meio da frase, e palavras em minúscula
 MAIUSCULA_A_MEIO = re.compile(r"(?<=[^.!?:\-\"\s]\s)[A-ZÀ-Ý]\w*")

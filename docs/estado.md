@@ -66,6 +66,10 @@ escolhido pelo docente e pelo menos um caso de falha.
 - **05-12**: as 30 falhas do teste são sorteadas (semente 20261031) em vez de serem as 30 primeiras por
   `excerpt_id`, que vinham quase todas de 1 ou 2 obras do Wikisource; o registo de uso de IA fica todo no
   repositório (`docs/registo_uso_ia.md`).
+- **05-12, antes de abrir o teste**: `MODELOS_TESTE` aprovados pelo Manuel, pelo Carlos e pelo Domingos, tal como
+  o David os pôs a 03-12 (commit ded8e8c): caracteres SVM C=1 (o principal, pela regra fixada: maior F1-macro no
+  desenvolvimento), BERTimbau SVM C=0,01 e palavras funcionais SVM C=1. O David, que propôs a lista, só podia
+  confirmar a 06-12. `TESTE_APROVADO = True` no commit seguinte; o teste corre uma única vez depois desse commit.
 
 ## Falta
 
@@ -73,7 +77,7 @@ Por ordem. Os passos 1 e 2 desbloqueiam quase tudo o resto.
 
 | # | Tarefa | Quem | Depende de |
 |---|---|---|---|
-| 1 | Aprovar os `MODELOS_TESTE` (proposta: caracteres SVM C=1, o principal pela regra fixada; BERTimbau SVM C=0,01; palavras funcionais SVM C=1) e confirmar no `configuracao.tex` porque o TF-IDF só de palavras não é finalista («CONFIRMAR (David)») | todos; o David confirma domingo de manhã | nada |
+| 1 | ~~Aprovar os `MODELOS_TESTE`~~ (feito a 05-12, ver «Decisões»). Falta o David confirmar e responder ao «CONFIRMAR (David)» do `configuracao.tex` (porque o TF-IDF só de palavras não é finalista) | David | nada |
 | 2 | Pôr `TESTE_APROVADO = True` e correr **uma vez** `python classificacao.py teste`; depois `python classificacao.py 5` (custo no corpus final) e `make falhas` | Manuel ou David | 1 |
 | 3 | Preencher os «A COMPLETAR (teste)»: resumo, Introdução, Resultados (`sec:teste`), Discussão (30 falhas), Conclusões e diapositivos 11, 13 e 16 | Carlos (Discussão), Manuel (resto) | 2 |
 | 4 | Repetir os exemplos de `docs/demonstracao.md` com os modelos aprovados; ensaiar a demonstração | por decidir | 1 |
