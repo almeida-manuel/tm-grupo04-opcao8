@@ -9,10 +9,18 @@ Secção "Discussão" do artigo (`artigo/seccoes/discussao.tex`). Mudar uma cate
 falhas só é legítimo com a mudança no git e uma frase no artigo a dizê-lo.
 
 QUEM É ESCOLHIDO
-  Falhas do modelo principal (a coluna `previsto` de reports/previsoes_teste.csv), ordenadas pelo
-  `excerpt_id` por ordem lexicográfica; tomam-se as 30 primeiras. Como linha de referência, os 30
-  primeiros excertos CERTOS pela mesma ordem, para saber se uma categoria é um fator de erro ou só
-  uma característica do corpus.
+  30 falhas do modelo principal (a coluna `previsto` de reports/previsoes_teste.csv), sorteadas ao
+  acaso com a semente do projeto (`cl.SEMENTE`, 20261031); se houver menos de 30, entram todas.
+  Como linha de referência, 30 excertos CERTOS sorteados da mesma maneira, para saber se uma
+  categoria é um fator de erro ou só uma característica do corpus.
+
+  Regra alterada a 05-12-2026, também antes do teste (`TESTE_APROVADO = False`, sem
+  previsoes_teste.csv). A regra de 01-12 tomava as 30 primeiras falhas por ordem de `excerpt_id`.
+  Mas essa ordem junta os excertos de cada obra e põe primeiro as obras do Wikisource (ids 100...).
+  As duas primeiras obras de teste são a do Bernardo Guimarães (101 excertos) e a do Caminha (141).
+  As 30 falhas viriam de 1 ou 2 obras brasileiras do Wikisource, e as categorias país e fonte
+  ficariam enviesadas. O sorteio dá a cada falha a mesma probabilidade e repete-se igual em
+  qualquer computador.
 
 CATEGORIAS (não exclusivas: uma falha pode ter três; as medianas são as do conjunto de teste)
   país         o autor previsto é do outro país (Portugal/Brasil), do corpus.yaml
@@ -126,10 +134,18 @@ def modelos_extra(df: pd.DataFrame) -> list[str]:
     return [k for k in df.columns if k.startswith("previsto ") and df[k].notna().any()]
 
 
+def sorteia(grupo: pd.DataFrame, n: int = N_FALHAS) -> pd.DataFrame:
+    """n excertos ao acaso, com a semente do projeto (todos, se houver menos); mostrados por excerpt_id.
+
+    O `df` chega ordenado por excerpt_id (fim do `prepara`), por isso o sorteio é sempre o mesmo.
+    """
+    escolhidos = grupo.sample(n=min(n, len(grupo)), random_state=cl.SEMENTE)
+    return escolhidos.sort_values("excerpt_id", kind="stable")
+
+
 def escolhe(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    falhas = df[df["errado"]].head(N_FALHAS)
-    certos = df[~df["errado"]].head(N_FALHAS)
-    return falhas, certos
+    """As falhas a analisar e os excertos certos de referência, sorteados (ver o cabeçalho)."""
+    return sorteia(df[df["errado"]]), sorteia(df[~df["errado"]])
 
 
 def contagens(df: pd.DataFrame, grupo: pd.DataFrame, nome: str, cortes: dict[str, float]) -> list[str]:
@@ -156,9 +172,10 @@ def relatorio(df: pd.DataFrame, falhas: pd.DataFrame, certos: pd.DataFrame,
               cortes: dict[str, float], extras: list[str]) -> str:
     linhas = [
         "Análise de falhas do teste final (gerado por falhas.py)",
-        "Categorias e regra de escolha fixadas a 01-12-2026, antes do teste: ver o cabeçalho do falhas.py",
-        f"Regra: as {N_FALHAS} primeiras falhas do modelo principal por ordem de excerpt_id; e os "
-        f"{N_FALHAS} primeiros excertos certos, pela mesma ordem, como linha de referência.",
+        "Categorias fixadas a 01-12-2026 e regra de escolha a 05-12-2026, antes do teste: ver o "
+        "cabeçalho do falhas.py",
+        f"Regra: {N_FALHAS} falhas do modelo principal sorteadas com a semente {cl.SEMENTE}; e "
+        f"{N_FALHAS} excertos certos, sorteados da mesma maneira, como linha de referência.",
         "",
         f"Teste: {len(df)} excertos de {df['work_id'].nunique()} obras. "
         f"Errados pelo modelo principal: {int(df['errado'].sum())} "

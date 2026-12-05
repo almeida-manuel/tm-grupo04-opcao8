@@ -24,7 +24,7 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 =======
 | Trabalho relacionado e referências | `artigo/seccoes/trabalho_relacionado.tex`, `artigo/referencias.bib` | Rascunho com 13 entradas (11 com DOI confirmada na Crossref a 01-12 + RGPD e a Lei da IA, que não têm DOI). Ver `make verificar` |
 | Ética e limitações | `artigo/seccoes/etica.tex` | Rascunho a 01-12: domínio público, RGPD, risco mínimo no AI Act, enviesamentos, conteúdo sensível, usos indevidos e limitações. Falta ao grupo rever |
-| Análise de falhas (preparada) | `falhas.py`, `artigo/seccoes/discussao.tex` | As categorias e a regra que escolhe as 30 falhas foram **fixadas a 01-12, antes do teste**; o `falhas.py` recusa correr enquanto o teste não estiver aprovado. Escreve `reports/falhas_teste.{txt,csv}` |
+| Análise de falhas (preparada) | `falhas.py`, `artigo/seccoes/discussao.tex` | As categorias foram **fixadas a 01-12** e a regra que escolhe as 30 falhas (sorteio com a semente 20261031, em vez das 30 primeiras por `excerpt_id`) a **05-12**, ambas **antes do teste**; o `falhas.py` recusa correr enquanto o teste não estiver aprovado. Escreve `reports/falhas_teste.{txt,csv}` |
 | Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e cinco erros com a verificação que os apanhou (DOI inventadas, nomes a mais na pré-anotação, uma categoria de falha que nenhum script media, datas de domínio público ambíguas, duas mensagens de erro em falta) |
 | Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md` | Feita a 01-12: atribui um .txt ou um livro do Gutenberg por votação dos excertos; exemplos e 2 casos de falha preparados no guia. Repetir os exemplos depois de fixar os `MODELOS_TESTE` |
 >>>>>>> a5dd2e1aba244d6a6c34758d4c4f6fce84f14c1b
@@ -71,7 +71,7 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 - Os ficheiros de anotação (`anotacao/anotacao_*.csv`) continuam válidos: a avaliação usa o texto que está no
   próprio ficheiro, mesmo que o corpus tenha mudado depois.
 - Os relatórios em `reports/corpus_inicial/` são do corpus antigo (20 obras): não os citar como resultados atuais.
-- As categorias de falha e a regra que escolhe as 30 falhas foram fixadas **antes** do teste (01-12), em
+- As categorias de falha (01-12) e a regra que sorteia as 30 falhas (05-12) foram fixadas **antes** do teste, em
   `falhas.py` e em `artigo/seccoes/discussao.tex`. Mudá-las depois de ver as falhas só com o commit à vista e uma
   frase no artigo a dizê-lo. O `falhas.py` recusa correr enquanto `TESTE_APROVADO = False` no `classificacao.py`,
   para que ninguém espreite as previsões do teste.

@@ -5,7 +5,8 @@ isso). Estes testes montam um mini-corpus em memória, com um autor português e
 verificam as coisas que têm de estar certas antes de alguém usar o relatório:
 
   * a recusa enquanto o teste não estiver aprovado;
-  * a regra determinística de escolha das falhas (ordem de excerpt_id);
+  * a regra de escolha das falhas (sorteio com a semente do projeto: sempre o mesmo, e não só da
+    primeira obra);
   * as categorias país e comprimento;
   * que a linha de referência (excertos certos) não entra nas categorias de falha.
 """
@@ -67,13 +68,24 @@ def test_recusa_antes_do_teste_aprovado(monkeypatch, tmp_path):
         fh.prepara()
 
 
-def test_escolhe_as_primeiras_falhas_por_excerpt_id(monta):
+def test_escolhe_todas_quando_ha_menos_de_30(monta):
     df, _ = fh.prepara()
     assert len(df) == 8                                          # só os excertos de teste
     falhas, certos = fh.escolhe(df)
     assert list(falhas.excerpt_id) == ["2-0000"]                  # o único errado
-    assert list(certos.excerpt_id)[0] == "2-0001"                 # por ordem, o primeiro certo
-    assert not certos["errado"].any()
+    assert len(certos) == 7 and not certos["errado"].any()       # os 7 certos, todos
+
+
+def test_sorteio_repete_se_e_nao_fica_na_primeira_obra():
+    """3 obras de 40 excertos, todos errados: a regra antiga (as 30 primeiras por excerpt_id) dava
+    só excertos da obra 1; o sorteio tem de espalhar e dar sempre os mesmos 30."""
+    ids = [f"{obra}-{i:04d}" for obra in (1, 2, 3) for i in range(40)]
+    df = pd.DataFrame({"excerpt_id": ids, "work_id": [int(x.split("-")[0]) for x in ids], "errado": True})
+    falhas, certos = fh.escolhe(df)
+    assert len(falhas) == fh.N_FALHAS and falhas.excerpt_id.is_unique and certos.empty
+    assert falhas.work_id.nunique() > 1                           # não só a primeira obra
+    assert list(falhas.excerpt_id) == sorted(falhas.excerpt_id)   # mostradas por ordem de excerpt_id
+    assert list(fh.escolhe(df)[0].excerpt_id) == list(falhas.excerpt_id)  # sempre o mesmo sorteio
 
 
 def test_categoria_pais_e_comprimento(monta):
@@ -98,7 +110,8 @@ def test_relatorio_e_csv(monta):
     df, cortes = fh.prepara()
     falhas, certos = fh.escolhe(df)
     texto = fh.relatorio(df, falhas, certos, cortes, fh.modelos_extra(df))
-    assert "Categorias e regra de escolha fixadas a 01-12-2026" in texto
+    assert "Categorias fixadas a 01-12-2026 e regra de escolha a 05-12-2026" in texto
+    assert f"sorteadas com a semente {cl.SEMENTE}" in texto
     assert "Errados pelo modelo principal: 1" in texto
     assert "também erra em 1 de 1" in texto                  # o modelo de comparação erra o mesmo
     fh.SAIDA_TXT.write_text(texto, encoding="utf-8", newline="\n")

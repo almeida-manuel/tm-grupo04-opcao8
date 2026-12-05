@@ -1,6 +1,7 @@
 % RASCUNHO escrito com o Claude Code a 01-12-2026, a rever pelo grupo.
-% IMPORTANTE: as categorias desta secção e a regra de escolha das falhas (em `falhas.py`) foram fixadas a
-% 01-12-2026, antes de o teste final ter sido corrido, quando `reports/previsoes_teste.csv` ainda não existia.
+% IMPORTANTE: as categorias desta secção (em `falhas.py`) foram fixadas a 01-12-2026 e a regra de escolha
+% das falhas a 05-12-2026, ambas antes de o teste final ter sido corrido, quando `reports/previsoes_teste.csv`
+% ainda não existia.
 % Assim a análise não pode ser ajustada ao que as falhas mostram. Tudo o que depende dos números está marcado
 % «A COMPLETAR (teste)». Os factos a preencher vêm de `python falhas.py` (reports/falhas_teste.txt).
 
@@ -9,10 +10,14 @@
 \subsection{Como as falhas foram escolhidas}
 
 O teste final é corrido uma única vez, com os modelos aprovados pelo grupo. Depois disso,
-\texttt{falhas.py} lê \texttt{reports/previsoes_teste.csv} e escolhe as 30 falhas analisadas com uma
-regra escrita antes do teste: ordenar os excertos do teste pelo seu \texttt{excerpt_id} e tomar as 30
-primeiras em que o modelo principal errou. É uma amostra sistemática, não uma escolha a olho nu: não
-pode ser escolhida por ser interessante, e repete-se igual em qualquer computador.
+\texttt{falhas.py} lê \texttt{reports/previsoes\_teste.csv} e escolhe as 30 falhas analisadas com uma
+regra escrita antes do teste: um sorteio, com a semente fixa do projeto, entre todos os excertos em que o
+modelo principal errou. Como linha de referência, sorteiam-se da mesma maneira 30 excertos certos. Não é
+uma escolha a olho nu: nenhuma falha pode ser escolhida por ser interessante, cada uma tem a mesma
+probabilidade de entrar, e o sorteio repete-se igual em qualquer computador. A primeira versão da regra
+tomava as 30 primeiras falhas por ordem do identificador do excerto. Foi trocada antes do teste porque essa
+ordem junta os excertos de cada obra e põe à frente as obras do Wikisource. As 30 falhas viriam de uma ou
+duas obras e enviesariam as categorias de país e de fonte.
 % A COMPLETAR (teste): quantos excertos errados tinha o modelo principal, e em quantas obras, para se
 % poder dizer o que estas 30 representam.
 
