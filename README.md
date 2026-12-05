@@ -7,6 +7,27 @@ Queirós) e 10 brasileiros (Machado de Assis, José de Alencar, Aluísio Azevedo
 Guimarães, Lima Barreto, Franklin Távora, Coelho Neto, Adolfo Caminha, Júlia Lopes de Almeida). Os textos **não** estão
 no repositório: o script descarrega-os.
 
+## Reproduzir a tabela principal do artigo
+
+A tabela principal é a do teste final (Tabela «Teste final», `reports/tabela_teste.tex`). Com Python 3.14:
+
+```bash
+pip install -r requirements.lock   # as versões exatas do ambiente onde o teste correu
+python reproduzir.py               # corpus -> teste final -> tabela; no fim diz se a tabela ficou igual
+```
+
+O `reproduzir.py` corre `python corpus.py all`, `python classificacao.py teste` e `python tabelas_teste.py`. As
+sementes estão fixadas no código. Demora: cerca de 1 hora a descarregar e preparar o corpus (o Wikisource é lento)
+e cerca de 4 horas a calcular os vetores do BERTimbau sem GPU (cerca de 15 minutos com GPU); o resto são minutos.
+Dois cuidados:
+
+- O Wikisource é editável: se uma página tiver sido corrigida depois de 30-11-2026, alguns excertos mudam. Para
+  ver se o corpus é o mesmo, comparar o número de excertos e de palavras de cada obra com `reports/obras.csv`.
+- Se o gutenberg.org não responder, o `corpus.py` usa o espelho oficial gutenberg.pglaf.org (os mesmos ficheiros).
+
+Para o grupo: o teste final foi corrido uma única vez (05-12-2026). O `reproduzir.py` serve para um leitor externo
+confirmar os números, não para escolher nada.
+
 ## Mapa do repositório
 
 Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escreve em `reports/`.
@@ -21,6 +42,9 @@ Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escrev
 | 6 | `clustering/` | Agrupamento (KMeans, DBSCAN, HDBSCAN) | em curso |
 | 7 | `extracao.py` + `anotacao/` | Extração de nomes de pessoas e lugares, avaliada em 100 excertos anotados à mão | `reports/extracao.txt` |
 | 8 | `demonstracao.py` | Atribui um documento novo a um dos 19 autores (demonstração da apresentação) | no ecrã |
+| 9 | `falhas.py`, `tabelas_teste.py` | Análise das falhas do teste e tabelas/figura do teste para o artigo (só leem as previsões guardadas) | `reports/falhas_teste.*`, `reports/tabela_teste*.tex` |
+| -- | `reproduzir.py` | O comando único que reproduz a tabela principal (ver acima) | `reports/tabela_teste.tex` |
+| -- | `entrega.py` | Monta o ZIP da entrega a partir do último commit e do PDF do artigo | `../TM-GRUPO04-OPCAO8.zip` |
 
 Outras pastas: `tests/` (testes, `pytest -q`), `artigo/` (LaTeX, modelo LNCS), `docs/` (fontes dos dados, validação
 das obras, guia do Colab, folha de estudo da classificação), `reports/LEIA-ME.md` (o que é cada relatório e se
@@ -183,12 +207,20 @@ figuras são lidas de `reports/`, por isso basta correr outra vez os scripts par
 
 ## Reprodução e versões
 
-No fim do trabalho: `pip freeze > requirements.lock` no ambiente usado e documentar a versão de Python.
-O artigo tem de permitir reproduzir a tabela principal com um único comando documentado.
+`requirements.lock` tem as versões exatas do ambiente onde correram o teste final e a medição do custo (Python
+3.14.0, Windows 11, sem GPU), tiradas com `pip freeze` a 05-12-2026; `requirements.txt` tem só os mínimos. O comando
+único está em «Reproduzir a tabela principal do artigo», acima.
 
-Requer Python 3.10 ou superior. Verificado a 2026-11-01 em Windows (Python 3.14) e Linux (Python 3.12): numa cópia
-sem dados, `python corpus.py all` descarrega os 20 ebooks e gera os mesmos ficheiros, byte a byte. O Gutenberg pode
+O `corpus.py` foi verificado a 2026-11-01, no corpus inicial (20 ebooks), em Windows (Python 3.14) e Linux (Python
+3.12): numa cópia sem dados, `python corpus.py all` gerou os mesmos ficheiros, byte a byte. O Gutenberg pode
 atualizar os ebooks: se `reports/` mudar depois de uma nova descarga, ver o que mudou com `git diff reports/`.
+
+## Entrega
+
+`python entrega.py caminho/para/artigo.pdf` (ou `make entrega PDF=...`) escreve `../TM-GRUPO04-OPCAO8.zip`, fora do
+repositório: o PDF do artigo, todos os ficheiros que estão no git no último commit (código, `artigo/` com as fontes
+LaTeX, `reports/`, `docs/`, testes) e um `ENTREGA.txt` com o commit. Os dados (`data/`) ficam de fora. Recusa
+montar o ZIP se houver alterações por gravar no git.
 
 ## Testes
 

@@ -2,7 +2,7 @@
 % classificação). Descreve o que o classificacao.py faz depois do commit do David de 30-11 (StratifiedGroupKFold,
 % versão principal sem acentos, medidas por país e por fonte). Se o código mudar, o texto tem de mudar também.
 % Não tem resultados: os números das experiências ficam para a Secção de Resultados.
-% «A COMPLETAR» marca o que só se sabe no fim (versões em requirements.lock, comando único).
+% Reprodução (versões, comando único e endereço do repositório) preenchida a 05-12-2026.
 
 \section{Configuração experimental}\label{sec:configuracao}
 
@@ -145,5 +145,9 @@ Não se usaram serviços externos nem modelos de linguagem pagos, pelo que não 
 
 As sementes estão fixadas no código: 20261031 para as voltas da validação cruzada, o SVM e o \emph{bootstrap}; os
 sorteios das obras de teste usaram as sementes 20261031, 20261128 e 20261129, registadas no ficheiro
-\texttt{corpus.yaml}. % A COMPLETAR: versão do Python e das bibliotecas (requirements.lock) e o comando único que
-% reproduz a tabela principal, com o endereço do repositório.
+\texttt{corpus.yaml}. As versões exatas das bibliotecas estão no ficheiro \texttt{requirements.lock} do
+repositório (\repositorio). Depois de as instalar, o comando \texttt{python reproduzir.py} reconstrói o corpus a
+partir das fontes, treina os três modelos e volta a escrever a Tabela~\ref{tab:teste}, dizendo no fim se ficou
+igual; sem GPU, o cálculo dos vetores do BERTimbau leva cerca de quatro horas. O Wikisource é editável, e uma
+página corrigida depois de 30-11-2026 pode mudar alguns excertos; o número de excertos e de palavras de cada obra
+fica no repositório, para comparar.

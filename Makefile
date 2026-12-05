@@ -1,7 +1,11 @@
-.PHONY: tudo corpus caracterizacao preprocessamento embeddings classificacao extracao verificar falhas tabelas demo test
+.PHONY: tudo reproduzir corpus caracterizacao preprocessamento embeddings classificacao extracao verificar falhas tabelas demo entrega test
 
 # o pipeline todo, por ordem (os vetores do BERT, se faltarem, calculam-se dentro da classificação)
 tudo: corpus caracterizacao preprocessamento classificacao
+
+# o comando único que reproduz a tabela principal do artigo (sem make: python reproduzir.py)
+reproduzir:
+	python reproduzir.py
 
 corpus:
 	python corpus.py all
@@ -40,6 +44,10 @@ tabelas:
 # um documento novo: make demo DOC=texto.txt
 demo:
 	python demonstracao.py $(DOC)
+
+# o ZIP da entrega: make entrega PDF=caminho/para/artigo.pdf (escreve ../TM-GRUPO04-OPCAO8.zip)
+entrega:
+	python entrega.py $(PDF)
 
 test:
 	pytest -q

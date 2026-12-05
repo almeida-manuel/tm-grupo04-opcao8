@@ -89,8 +89,9 @@ Por ordem. O teste final já foi corrido (05-12); o que falta é escrita, anota�
 | 10 | Anexos: deltas (somam 0,00), números de estudante, apelido do Carlos, quem anotou cada ficheiro; usos de IA do David e do Domingos (no anexo e em `docs/registo_uso_ia.md`) | todos | nada |
 | 11 | Decidir se a pasta `Projeto IIA/` (68 ficheiros do rascunho com o corpus da BNDigital: .docx, .pptx, cadernos, resultados) sai do repositório antes da entrega: não faz parte deste trabalho e pode confundir quem avalia | grupo | nada |
 | 12 | Revisão das 19 obras de teste (início e fim) por alguém do grupo | por decidir | nada |
-| 13 | `pip freeze > requirements.lock`, comando único que reproduz a tabela principal (e escrevê-lo no artigo com o endereço do repositório). O computador do passo 5 já está no `configuracao.tex` | Manuel | -- |
-| 14 | Compilar o artigo no Overleaf e contar as páginas; repositório acessível ao docente; ZIP `TM-GRUPO04-OPCAO8` no Blackboard | Manuel | 9, 10, 13 |
+| 13 | ~~`requirements.lock`, comando único (`python reproduzir.py`, tabela do teste), endereço do repositório no artigo~~ (feito a 05-12; o lock não foi testado num ambiente limpo). Falta decidir o conflito de versões: o `requirements.txt` tem `numpy<2` e `umap-learn<0.6` (Domingos, 03-12, para o agrupamento), mas o teste correu com numpy 2.5.3 e Python 3.14, para o qual não há numpy 1.x | Domingos + Manuel | -- |
+| 13b | Se o endereço do repositório mudar: mudar a macro `\repositorio` no `artigo.tex` e a constante `REPOSITORIO` do `entrega.py` | Manuel | -- |
+| 14 | Compilar o artigo no Overleaf e contar as páginas; repositório acessível ao docente (está privado); commit final; `python entrega.py artigo/artigo.pdf` (escreve `../TM-GRUPO04-OPCAO8.zip`; recusa se houver alterações por gravar) e submeter no Blackboard | Manuel | 9, 10, 11 |
 
 ## Cuidados
 
