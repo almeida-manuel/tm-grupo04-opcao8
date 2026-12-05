@@ -1,31 +1,55 @@
-# Estado do trabalho (atualizado a 01-12-2026)
+# Estado do trabalho (atualizado a 05-12-2026)
 
-Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na semana de 07-12.
+Entrega no Blackboard: 04-12, com tolerância até **domingo, 06-12**, num único ficheiro `TM-GRUPO04-OPCAO8`.
+Apresentação na semana de 07-12: 15 min + 5 min de perguntas, todos falam; demonstração com um documento novo
+escolhido pelo docente e pelo menos um caso de falha.
+
+## Onde está cada coisa
+
+| O quê | Onde | Estado |
+|---|---|---|
+| Artigo (LNCS, LaTeX) | `artigo/artigo.tex` e `artigo/seccoes/*.tex` | Todas as secções e anexos têm rascunho; falta o teste, a anotação e a revisão do grupo. **Ainda não foi compilado** (ver «Cuidados») |
+| Diapositivos | fora do git, com o Manuel: `apresentacao/TM-GRUPO04-OPCAO8_apresentacao.pptx`, na pasta acima do repositório | 16 + 3 de reserva, com notas de orador (quem fala e quanto tempo). Teste, extração e falhas «A COMPLETAR». O script que os gera está em `apresentacao/fonte/` |
+| Folha de defesa | `docs/folha_defesa.md` | Perguntas prováveis e respostas curtas por parte; números do desenvolvimento; teste «A COMPLETAR» |
+| Guia da demonstração | `docs/demonstracao.md` | 4 exemplos fora do corpus (2 certos, 2 falhas). Repetir depois de aprovar os `MODELOS_TESTE` |
+| Registo de uso de IA | `docs/registo_uso_ia.md` | Desde 05-12 junta o registo do Carlos e o cronológico do Manuel; faltam o David e o Domingos |
 
 ## Como começar
 
-1. `git pull` e `pip install -r requirements.txt` (inclui o spaCy e o modelo `pt_core_news_sm`).
+1. `git pull` e `pip install -r requirements.txt` (inclui o spaCy e o modelo `pt_core_news_sm`, o `hdbscan` e
+   o `umap-learn`).
 2. O corpus não está no git (`data/` fica de fora). Duas opções:
    - `python corpus.py all` (descarrega as 123 obras; o Wikisource é lento, cerca de uma hora);
-   - **ou** copiar o `excerpts.jsonl` partilhado no Drive do grupo para `data/processed/` (mais rápido).
-3. `pytest -q` tem de dar tudo verde (55 testes).
-4. `python artigo/verificar_tex.py` (estrutura do artigo) e `python artigo/verificar_referencias.py` (DOIs na Crossref e coerência entre os `\cite` e o `.bib`). A 01-12, depois das últimas mudanças na Discussão, na Ética e no anexo da IA: `pytest` 55 verdes; `verificar_tex` «sem problemas de estrutura» (789 linhas, só o aviso de `\label{sec:introducao}` que não é citado); `verificar_referencias` com rede dá «Problemas: 0», com 11 DOIs confirmadas de 11 e dois avisos de ano (stamatatos09 e koppel09, registados online em 2008, impressos em 2009). Nota: **com `--offline` este script sai sempre com erro** (marca as 11 DOIs como «por confirmar») — é de propósito, para ninguém dar as referências por verificadas sem rede; a versão que fica em `reports/verificacao_referencias.txt` tem de ser a da corrida com rede.
+   - **ou** copiar do Drive do grupo (pasta `tm`) o `excerpts.jsonl` (91 488 998 bytes) para `data/processed/` e
+     o `bertimbau.npz` (279 710 720 bytes) para `data/processed/embeddings/`; confirmar com
+     `python embeddings.py todas` (tudo «0 por calcular»).
+3. `pytest -q` tem de dar tudo verde: a 05-12, 56 testes verdes; o `tests/test_clustering.py` só corre com o
+   `hdbscan` instalado.
+4. `make verificar`: `artigo/verificar_referencias.py` (DOI na Crossref e coerência entre os `\cite` e o `.bib`) e
+   `artigo/verificar_tex.py` (estrutura). A 05-12, o `verificar_tex` dá «sem problemas de estrutura» (27
+   etiquetas, 18 referências cruzadas; só avisa que `tab:teste` não é citada, porque a tabela do teste está por
+   preencher). O verificador de referências **sai sempre com erro com `--offline`** (marca as DOI como «por
+   confirmar»), de propósito: a versão de `reports/verificacao_referencias.txt` tem de ser a da corrida com rede.
 
 ## Feito
 
 | Parte | Onde | Notas |
 |---|---|---|
-| Corpus: 123 obras, 19 autores (9 PT, 10 BR), 17 124 excertos | `corpus.py`, `corpus.yaml`, `docs/fontes_dados.md` | Gutenberg (74 obras) e Wikisource (49). 104 obras de desenvolvimento, 19 de teste (uma por autor, sorteadas). A 30-11 à noite: *O Bobo* (Herculano) e *O Sacrifício* (Távora) acrescentados ao desenvolvimento e travessões do Wikisource uniformizados (ver `docs/fontes_dados.md`) |
-| Validação do início e fim das obras | `docs/validacao_obras.md` | As 103 obras novas foram validadas pelo assistente (falta a revisão das 19 de teste por alguém do grupo) |
+| Corpus: 123 obras, 19 autores (9 PT, 10 BR), 17 124 excertos | `corpus.py`, `corpus.yaml`, `docs/fontes_dados.md` | Gutenberg (74 obras) e Wikisource (49). 104 obras de desenvolvimento (13 928 excertos), 19 de teste (3 196; uma por autor, sorteadas). Congelado a 01-12 |
+| Validação do início e fim das obras | `docs/validacao_obras.md` | As 20 iniciais pelo grupo; as 103 novas pelo assistente (falta a revisão das 19 de teste por alguém do grupo) |
 | Caracterização (Zipf, rótulos, tabelas) | `caracterizacao.py`, `reports/` | Tabela por autor para o artigo: `reports/tabela_autores.tex` |
-| Pré-processamento | `preprocessamento.py`, `reports/preprocessamento.txt` | Rascunho da secção: `artigo/seccoes/preprocessamento.tex` (a rever) |
-| Kit da extração de informação | `extracao.py`, `anotacao/` | Falta a anotação à mão (ver abaixo) |
-| Trabalho relacionado e referências | `artigo/seccoes/trabalho_relacionado.tex`, `artigo/referencias.bib` | Rascunho com 13 entradas (11 com DOI confirmada na Crossref a 01-12 + RGPD e a Lei da IA, que não têm DOI). Ver `make verificar` |
-| Ética e limitações | `artigo/seccoes/etica.tex` | Rascunho a 01-12: domínio público, RGPD, risco mínimo no AI Act, enviesamentos, conteúdo sensível, usos indevidos e limitações. Falta ao grupo rever |
-| Análise de falhas (preparada) | `falhas.py`, `artigo/seccoes/discussao.tex` | As categorias foram **fixadas a 01-12** e a regra que escolhe as 30 falhas (sorteio com a semente 20261031, em vez das 30 primeiras por `excerpt_id`) a **05-12**, ambas **antes do teste**; o `falhas.py` recusa correr enquanto o teste não estiver aprovado. Escreve `reports/falhas_teste.{txt,csv}` |
-| Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e seis erros com a verificação que os apanhou (quebras de linha do `corpus.py`, o caso do anexo; DOI inventadas, nomes a mais na pré-anotação, uma categoria de falha que nenhum script media, datas de domínio público ambíguas, duas mensagens de erro em falta). Desde 05-12 o registo junta o do Carlos e o registo cronológico do Manuel (31-10 a 05-12); faltam os usos do David e do Domingos |
-| Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md` | Feita a 01-12: atribui um .txt ou um livro do Gutenberg por votação dos excertos; exemplos e 2 casos de falha preparados no guia. Repetir os exemplos depois de fixar os `MODELOS_TESTE` |
-| Vetores do BERT com GPU | `embeddings.py`, `docs/colab_embeddings.md` | Calculados no Colab (Tesla T4) a 30-11: 5 versões, desenvolvimento e teste, 73 430 vetores em 70 min. Depois das mudanças de 30-11 à noite, os excertos novos e os que mudaram (13 005 textos) foram calculados na CPU (ver o guia): 86 544 vetores, verificados com «0 por calcular» nas 10 linhas. Copiar do Drive (pasta `tm`) o `excerpts.jsonl` (91 488 998 bytes) para `data/processed/` e o `bertimbau.npz` (279 710 720 bytes) para `data/processed/embeddings/`, e confirmar com `python embeddings.py todas` (tudo «0 por calcular») |
+| Pré-processamento | `preprocessamento.py`, `reports/preprocessamento.txt` | Secção do artigo: `artigo/seccoes/preprocessamento.tex` |
+| Vetores do BERTimbau | `embeddings.py`, `docs/colab_embeddings.md` | 5 versões do texto, desenvolvimento e teste (Colab com GPU a 30-11, o resto na CPU); no Drive |
+| Classificação no desenvolvimento | `classificacao.py`, `reports/classificacao_passo*.txt` | David, 03-12 (commit ded8e8c): passos 1 a 4, 6 e 7 no corpus final. Melhores (SVM linear, F1-macro com IC 95 %): caracteres C=1 0,765 [0,736; 0,790], 99 de 104 obras por votação; BERTimbau C=0,01 0,753 [0,724; 0,781], 102 de 104. `FINALISTAS` e proposta de `MODELOS_TESTE` atualizados; `TESTE_APROVADO = False` |
+| Agrupamento | `clustering/clustering.py`, `clustering/examples.ipynb` | Domingos, 03-12 e 04-12: 1 900 excertos de desenvolvimento (100 por autor), palavras funcionais; KMeans k=2 (silhueta 0,444; NMI 0,035, ARI 0,011 com os autores); DBSCAN e HDBSCAN: um grupo grande e um de 53 excertos. Falta interpretar os grupos |
+| Kit da extração de informação | `extracao.py`, `anotacao/` | 100 excertos em 4 ficheiros; falta a anotação à mão (ver «Falta») |
+| Trabalho relacionado e referências | `artigo/seccoes/trabalho_relacionado.tex`, `artigo/referencias.bib` | Carlos: 13 entradas (11 com DOI confirmada na Crossref + RGPD e a Lei da IA, que não têm DOI) |
+| Ética e limitações | `artigo/seccoes/etica.tex` | Carlos, rascunho de 01-12 |
+| Análise de falhas (preparada) | `falhas.py`, `artigo/seccoes/discussao.tex` | Categorias **fixadas a 01-12** e regra que escolhe as 30 falhas (sorteio com a semente 20261031) a **05-12**, ambas **antes do teste**; o `falhas.py` recusa correr enquanto o teste não estiver aprovado. Escreve `reports/falhas_teste.{txt,csv}` |
+| Restantes secções do artigo | `artigo/seccoes/` | Rascunhos de Introdução, Dados, Pré-processamento, Métodos, Configuração experimental, Resultados (desenvolvimento) e Conclusões; título, resumo, palavras-chave e anexos no `artigo.tex` (05-12) |
+| Declaração de uso de IA (anexo) | `artigo/artigo.tex` (fim), `docs/registo_uso_ia.md` | Diz o que o assistente fez, o que não decidiu, e seis erros com a verificação que os apanhou (quebras de linha do `corpus.py`, o caso do anexo; DOI inventadas; nomes a mais na pré-anotação; uma categoria de falha que nenhum script media; datas de domínio público ambíguas; duas mensagens de erro em falta) |
+| Demonstração com um documento novo | `demonstracao.py`, `docs/demonstracao.md`, `make demo DOC=texto.txt` | Atribui um .txt ou um livro do Gutenberg por votação dos excertos; mostra os atributos que mais pesaram |
+| Diapositivos e folha de defesa | ver «Onde está cada coisa» | 05-12 |
 
 ## Decisões do grupo
 
@@ -39,46 +63,47 @@ Entrega no Blackboard a **04-12** (tolerância até 06-12); apresentação na se
 - **01-12**: **corpus congelado** com 123 obras, 19 autores e 17 124 excertos. Não entram mais obras nem autores
   (havia 2 candidatos brasileiros, Raul Pompeia e Monteiro Lobato, que ficam de fora). A partir daqui, nada no
   `corpus.yaml` nem no `corpus.py` muda os excertos.
+- **05-12**: as 30 falhas do teste são sorteadas (semente 20261031) em vez de serem as 30 primeiras por
+  `excerpt_id`, que vinham quase todas de 1 ou 2 obras do Wikisource; o registo de uso de IA fica todo no
+  repositório (`docs/registo_uso_ia.md`).
 
 ## Falta
 
-| Tarefa | Quem | Depende de |
-|---|---|---|
-| Anotar os 100 excertos (um ficheiro cada, ~1 h; regras em `anotacao/LEIA-ME.md`) | os quatro | nada: `anotacao_4.csv` está **pré-anotado** por assistente e à espera de revisão linha a linha (não vale como anotação até ser revista); os outros três estão por anotar. Nota: `python extracao.py avaliar` **não** precisa do `excerpts.jsonl` — lê o texto que vai dentro dos próprios CSV, por isso esta parte pode ser avaliada já, sem esperar pelo corpus |
-| Correr a classificação (passos 2 a 7; o código já foi adaptado pelo David a 30-11, commit 2185035) e atualizar os `FINALISTAS` | David | o `excerpts.jsonl` e o `bertimbau.npz` de 30-11 à noite, do Drive (já calculados) |
-| Clustering no corpus (desenvolvimento) | Domingos | nada |
-| Aprovar os modelos do teste e correr o teste uma vez; 30 falhas | todos | a classificação |
-| Artigo: rever os rascunhos já escritos (Introdução, Dados, Pré-processamento, Configuração experimental, Trabalho relacionado, Ética e o esqueleto da Discussão) e escrever as que faltam — Metodologia (representações, modelos, extração), Resultados, Conclusões, resumo e o anexo da avaliação pelos pares | por dividir | os resultados, para as partes de resultados |
-| Rever as duas convenções da pré-anotação (títulos de nobreza e direções cartográficas), que o `anotacao/LEIA-ME.md` não decidia | Carlos + quem anota | ver o fim do `anotacao/LEIA-ME.md` |
-| `requirements.lock`, repositório acessível ao docente, comando único da tabela principal | Manuel | o fim |
-| Demonstração na apresentação (o script e o guia estão feitos): quem a faz e ensaio | por decidir | os `MODELOS_TESTE` fixados |
+Por ordem. Os passos 1 e 2 desbloqueiam quase tudo o resto.
+
+| # | Tarefa | Quem | Depende de |
+|---|---|---|---|
+| 1 | Aprovar os `MODELOS_TESTE` (proposta: caracteres SVM C=1, o principal pela regra fixada; BERTimbau SVM C=0,01; palavras funcionais SVM C=1) e confirmar no `configuracao.tex` porque o TF-IDF só de palavras não é finalista («CONFIRMAR (David)») | todos; o David confirma domingo de manhã | nada |
+| 2 | Pôr `TESTE_APROVADO = True` e correr **uma vez** `python classificacao.py teste`; depois `python classificacao.py 5` (custo no corpus final) e `make falhas` | Manuel ou David | 1 |
+| 3 | Preencher os «A COMPLETAR (teste)»: resumo, Introdução, Resultados (`sec:teste`), Discussão (30 falhas), Conclusões e diapositivos 11, 13 e 16 | Carlos (Discussão), Manuel (resto) | 2 |
+| 4 | Repetir os exemplos de `docs/demonstracao.md` com os modelos aprovados; ensaiar a demonstração | por decidir | 1 |
+| 5 | Anotar os 100 excertos: `anotacao_1`, `_2` e `_3` estão por anotar (0 de 28 linhas cada); `anotacao_4` está **pré-anotado** por assistente e só conta depois de revisto linha a linha. Regras em `anotacao/LEIA-ME.md` (~1 h por ficheiro). Depois `make extracao` e preencher `sec:res-extracao` | os quatro (um ficheiro cada) | nada: o `avaliar` lê o texto dos próprios CSV |
+| 6 | Rever as duas convenções da pré-anotação (títulos de nobreza e direções cartográficas) | Carlos + quem anota | ver o fim do `anotacao/LEIA-ME.md` |
+| 7 | Interpretar os grupos do agrupamento (termos e excertos representativos de cada grupo); rever `sec:agrupamento` e `sec:res-agrupamento` | Domingos | nada |
+| 8 | Corrigir a descrição de Koppel *et al.* (2012), que decide se dois textos são do mesmo autor (não trata de aprender o tema): `trabalho_relacionado.tex` linhas 37 e 77, `etica.tex` linha 80 | Carlos | nada |
+| 9 | Rever todos os rascunhos do artigo e **cortar para 25 páginas** (sem referências e anexos; previsão ~26 depois do teste; candidatas: Configuração experimental e Ética) | todos | 3 |
+| 10 | Anexos: deltas (somam 0,00), números de estudante, apelido do Carlos, quem anotou cada ficheiro; usos de IA do David e do Domingos (no anexo e em `docs/registo_uso_ia.md`) | todos | nada |
+| 11 | Decidir se a pasta `Projeto IIA/` (68 ficheiros do rascunho com o corpus da BNDigital: .docx, .pptx, cadernos, resultados) sai do repositório antes da entrega: não faz parte deste trabalho e pode confundir quem avalia | grupo | nada |
+| 12 | Revisão das 19 obras de teste (início e fim) por alguém do grupo | por decidir | nada |
+| 13 | `pip freeze > requirements.lock`, comando único que reproduz a tabela principal (e escrevê-lo no artigo com o endereço do repositório), processador e memória do computador do passo 5 | Manuel | 2 |
+| 14 | Compilar o artigo no Overleaf e contar as páginas; repositório acessível ao docente; ZIP `TM-GRUPO04-OPCAO8` no Blackboard | Manuel | 9, 10, 13 |
 
 ## Cuidados
 
 - **Não usar as obras de teste** em nada antes do teste final (nem para ler excertos, nem para escolher modelos).
-- Até os vetores do BERT estarem calculados, não mudar no `classificacao.py` as versões do texto (`VERSOES`) nem a
-  forma de tirar os nomes: os vetores estão identificados pelo texto exato.
+- Não mudar no `classificacao.py` as versões do texto (`VERSOES`) nem a forma de tirar os nomes: os vetores do
+  BERT estão identificados pelo texto exato e todos os resultados do desenvolvimento foram obtidos assim.
 - Os ficheiros grandes (`excerpts.jsonl`, `bertimbau.npz`) partilham-se pelo Drive, nunca pelo git. Usar sempre os
   de 30-11 à noite (17 124 excertos): os anteriores (16 922) já não servem.
 - Os ficheiros de anotação (`anotacao/anotacao_*.csv`) continuam válidos: a avaliação usa o texto que está no
-  próprio ficheiro, mesmo que o corpus tenha mudado depois.
+  próprio ficheiro. Abrir e gravar com separador `;` e codificação UTF-8, com o mesmo nome
+  (`anotacao/LEIA-ME.md`, passos 1 e 5).
 - Os relatórios em `reports/corpus_inicial/` são do corpus antigo (20 obras): não os citar como resultados atuais.
 - As categorias de falha (01-12) e a regra que sorteia as 30 falhas (05-12) foram fixadas **antes** do teste, em
   `falhas.py` e em `artigo/seccoes/discussao.tex`. Mudá-las depois de ver as falhas só com o commit à vista e uma
-  frase no artigo a dizê-lo. O `falhas.py` recusa correr enquanto `TESTE_APROVADO = False` no `classificacao.py`,
-  para que ninguém espreite as previsões do teste.
-- Antes de submeter o artigo: `make verificar` (DOI na Crossref + estrutura LaTeX). Nenhuma referência entra no
-  `.bib` escrita de memória, muito menos de assistente.
-- **Este computador (confirmado a 01-12) não tem LaTeX nem corpus local.** `pdflatex`, `latexmk` e `tectonic`
-  não são reconhecidos, e não existe `data/processed/` (logo não há `excerpts.jsonl` nem `bertimbau.npz`). O que
-  se consegue verificar aqui é `pytest -q` (55 verdes), `artigo/verificar_tex.py` e o verificador de referências.
-  Compilar o PDF e correr a classificação é noutra máquina ou no Overleaf (`artigo/LEIA-ME.md`), e o corpus faz-se
-  com `python corpus.py all` ou copiando do Drive (ponto 2 de «Como começar»).
-- **Falta meter no git o que foi escrito a 01-12** (`git status --short`): `artigo/referencias.bib`,
-  `artigo/seccoes/{discussao,etica,trabalho_relacionado}.tex`, `artigo/verificar_tex.py`,
-  `artigo/verificar_referencias.py`, `docs/registo_uso_ia.md`, `falhas.py`, `tests/test_falhas.py` e
-  `reports/verificacao_referencias.txt` estão por adicionar; `Makefile`, `anotacao/LEIA-ME.md`,
-  `anotacao/anotacao_4.csv`, `artigo/LEIA-ME.md`, `artigo/artigo.tex`, `artigo/seccoes/introducao.tex`,
-  `classificacao.py`, `docs/estado.md`, `extracao.py`, `reports/LEIA-ME.md` e `.gitignore` estão modificados. O
-  `.gitignore` deixava o `docs/registo_uso_ia.md` de fora — já não deixa, porque o anexo B do artigo aponta para
-  esse ficheiro e uma entrega sem ele ficava com uma promessa vazia.
+  frase no artigo a dizê-lo.
+- Antes de submeter o artigo: `make verificar` com rede. Nenhuma referência entra no `.bib` escrita de memória,
+  muito menos de assistente.
+- **O artigo ainda não foi compilado.** Nem o computador do Manuel nem o usado a 01-12 têm LaTeX (`pdflatex`,
+  `latexmk` e `tectonic` não são reconhecidos): compilar no Overleaf, carregando a pasta `artigo/` e a pasta
+  `reports/` com a mesma estrutura, porque as tabelas e as figuras são lidas de `../reports/` (`artigo/LEIA-ME.md`).
