@@ -1,0 +1,93 @@
+Reconstrucao da classe de clustering
+
+AI Usage Disclosure
+
+Utilizador: Domingos De Eulária Dumba
+Assistente de IA: Copilot SDK no VS Code
+
+---
+Domingos:
+
+Tenho a implementacao de clustering do meu pacote pessoal em
+"C:\Users\domingosdeeularia\Documents\DataScience&ML\Python\packages\mylib\ml\clustering.py".
+
+O ficheiro contem duas funcoes baseadas em scikit-learn:
+
+- optimal_nclusters: calcula os resultados de inercia e silhueta para valores de
+  k entre 2 e n_clusters - 1, e pode mostrar graficos ou devolver o k com a
+  silhueta mais alta.
+- plot_eps_values: ajusta NearestNeighbors aos dados e representa as distancias
+  ao k-esimo vizinho para ajudar a escolher eps no DBSCAN.
+
+Quero reconstruir estas ideias como uma classe reutilizavel chamada
+ClusterComparison, adaptada ao problema deste projeto. A implementacao deve ficar
+no repositorio em:
+"C:\Users\domingosdeeularia\Repos\tm-grupo04-opcao8\clustering\clustering.py".
+
+A classe deve receber os dados de clustering X, uma metrica para calculos de
+distancia, uma semente aleatoria, coordenadas opcionais para representacao
+grafica e rótulos verdadeiros opcionais para avaliacao externa.
+
+Para textos, X deve ser o espaco reduzido usado no clustering, por exemplo a
+saida do UMAP, nao os embeddings originais. Os rótulos verdadeiros devem servir
+apenas para avaliar os grupos depois do ajuste e nunca para treinar ou escolher
+os parametros dos modelos.
+
+Implemente:
+
+1. Um metodo para determinar o numero de clusters do KMeans pela silhueta,
+   mantendo a ideia original de comparar inercia e silhueta.
+2. Um metodo para mostrar a curva k-distancia e localizar o cotovelo para eps.
+3. Um metodo fit que ajuste sobre os mesmos dados:
+   - KMeans;
+   - DBSCAN;
+   - HDBSCAN.
+4. Parametros configuraveis para DBSCAN e HDBSCAN por meio de dicionarios.
+5. Um metodo evaluate que compare os resultados em um DataFrame ordenado pela
+   silhueta.
+6. Um metodo visualize que apresente os grupos dos tres metodos numa unica
+   figura, usando uma cor cinzenta para ruido e marcando os centros do KMeans.
+
+Mantenha todas as metricas coerentes com o tipo de clustering:
+
+- Silhueta e Calinski-Harabasz para avaliacao interna;
+- ARI e NMI para comparar os grupos com rótulos verdadeiros, se fornecidos;
+- DBCV para DBSCAN e HDBSCAN;
+- percentagem de pontos classificados como ruido em metodos baseados em densidade.
+
+Nas metricas que excluem ruido, ignore apenas os pontos com etiqueta -1.
+Nao use os rótulos verdadeiros no ajuste dos algoritmos nem na selecao dos
+parametros.
+
+Use implementacao tipada em Python, validacoes claras, nomes consistentes e
+compatibilidade com notebooks Jupyter. Preserve a ideia geral das funcoes
+optimal_nclusters e plot_eps_values do pacote original, mas reorganize-as como
+metodos de uma API orientada a objetos mais completa.
+
+Crie ou atualize testes focados e valide o notebook de clustering com os dados
+do projeto. Mostre os metodos ajustados em self.models, as etiquetas em
+self.labels e o ultimo DataFrame de avaliacao em self.results.
+
+---
+Copilot SDK no VS Code
+
+
+Reconstruindo a classe a partir das duas funcoes do pacote pessoal, a
+implementacao deve adaptar essa logica a uma API orientada a objetos em vez de
+manter funcoes isoladas.
+
+A class ClusterComparison recebe X e prepara, opcionalmente, coordenadas para
+os graficos. O metodo optimal_nclusters conserva o teste de diferentes valores
+de k com inercia e silhueta. O metodo plot_eps_values conserva a curva das
+distancias aos vizinhos mais proximos para ajudar a identificar o eps do
+DBSCAN.
+
+O metodo fit cria e ajusta KMeans, DBSCAN e HDBSCAN sobre os mesmos dados. Os
+estimadores ficam em self.models e as etiquetas em self.labels. O metodo
+evaluate exclui a etiqueta -1 ao calcular silhueta, Calinski-Harabasz e DBCV,
+mantem a percentagem de ruido separada e usa ARI/NMI apenas para comparar os
+grupos com rótulos verdadeiros fornecidos pelo utilizador.
+
+O metodo visualize apresenta os resultados dos tres metodos numa unica figura,
+com ruído a cinzento e os centros do KMeans assinalados. O ultimo resultado
+ficando em self.results.
