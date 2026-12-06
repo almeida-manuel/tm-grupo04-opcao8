@@ -9,8 +9,8 @@ escolhido pelo docente e pelo menos um caso de falha.
 | O quê | Onde | Estado |
 |---|---|---|
 | Artigo (LNCS, LaTeX) | `artigo/artigo.tex` e `artigo/seccoes/*.tex` | Todas as secções e anexos têm rascunho; teste preenchido a 05-12 no Resumo, Introdução, Resultados (`sec:teste`, 2 tabelas e a matriz de confusão), Configuração e Conclusões. Faltam a Discussão com as falhas e o custo (Carlos), a anotação e a revisão do grupo. **Ainda não foi compilado** (ver «Cuidados») |
-| Diapositivos | fora do git, com o Manuel: `apresentacao/TM-GRUPO04-OPCAO8_apresentacao.pptx`, na pasta acima do repositório | 16 + 4 de reserva, com notas de orador (quem fala e quanto tempo). Teste, falhas e custo preenchidos a 05-12 (diapositivos 7, 11, 13, 16 e a matriz de confusão do teste na reserva); a extração está «A COMPLETAR». O script que os gera está em `apresentacao/fonte/` |
-| Folha de defesa | `docs/folha_defesa.md` | Perguntas prováveis e respostas curtas por parte; números do desenvolvimento, do teste e do custo (05-12); a extração está «A COMPLETAR» |
+| Diapositivos | fora do git, com o Manuel: `apresentacao/TM-GRUPO04-OPCAO8_apresentacao.pptx`, na pasta acima do repositório | 16 + 4 de reserva, com notas de orador (quem fala e quanto tempo). Teste, falhas e custo preenchidos a 05-12 (diapositivos 7, 11, 13, 16 e a matriz de confusão do teste na reserva); a extração a 06-12 (diapositivo 13). O script que os gera está em `apresentacao/fonte/` |
+| Folha de defesa | `docs/folha_defesa.md` | Perguntas prováveis e respostas curtas por parte; números do desenvolvimento, do teste e do custo (05-12) e da extração (06-12) |
 | Guia da demonstração | `docs/demonstracao.md` | 4 exemplos fora do corpus (2 certos, 2 falhas), corridos a 01-12 com o modelo que foi aprovado (caracteres, SVM C=1, versão principal; não mudou desde então): não é preciso repeti-los, só ensaiar |
 | Registo de uso de IA | `docs/registo_uso_ia.md` | Desde 05-12 junta o registo do Carlos e o cronológico do Manuel; faltam o David e o Domingos |
 
@@ -81,7 +81,7 @@ Por ordem. O teste final já foi corrido (05-12); o que falta é escrita, anota�
 | 2 | ~~Correr uma vez o teste, o passo 5 e `make falhas`~~ (feito a 05-12) | Manuel | -- |
 | 3 | Preencher os «A COMPLETAR (teste)»: ~~Resumo, Introdução, Resultados, Configuração, Conclusões, diapositivos e folha de defesa~~ (feito a 05-12). Falta a **Discussão** (falhas, custo, perguntas em aberto) e os «A COMPLETAR (teste)» de `etica.tex` e `trabalho_relacionado.tex`; os factos estão em `reports/falhas_teste.txt`, `reports/classificacao_passo5.txt` e `docs/folha_defesa.md` (4.8 e 5) | Carlos | -- |
 | 4 | ~~Repetir os exemplos de `docs/demonstracao.md`~~ (não é preciso: o modelo não mudou); ensaiar a demonstração | por decidir | -- |
-| 5 | ~~Anotar os 100 excertos, avaliar e preencher `sec:res-extracao`~~ (feito a 06-12; ver «Feito»). Falta pôr os números da extração no diapositivo 13 e na folha de defesa | Manuel | -- |
+| 5 | ~~Anotar os 100 excertos, avaliar e preencher `sec:res-extracao`~~ (feito a 06-12; ver «Feito»). Diapositivo 13 e folha de defesa também preenchidos (06-12) | Manuel | -- |
 | 6 | Confirmar as duas convenções da pré-anotação (títulos de nobreza e direções cartográficas), que o Manuel aplicou no ficheiro 1 | grupo | ver o fim do `anotacao/LEIA-ME.md` |
 | 7 | Interpretar os grupos do agrupamento (termos e excertos representativos de cada grupo); rever `sec:agrupamento` e `sec:res-agrupamento` | Domingos | nada |
 | 8 | Corrigir a descrição de Koppel *et al.* (2012), que decide se dois textos são do mesmo autor (não trata de aprender o tema): `trabalho_relacionado.tex` linhas 37 e 77, `etica.tex` linha 80 | Carlos | nada |

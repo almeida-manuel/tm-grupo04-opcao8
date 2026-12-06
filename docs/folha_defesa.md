@@ -49,6 +49,9 @@ medimos isso» e o que faríamos. Nunca inventar.
 | Teste final, palavras funcionais | 0,422 [0,405; 0,438], 18/19 obras (falha *Cinco Minutos*, Alencar → Macedo) |
 | Teste final, baseline | 0,004 (o autor mais frequente do desenvolvimento, Camilo, só tem 3,6 % do teste) |
 | Teste, país certo | 97,6 % dos excertos (caracteres); 96,3 % (BERTimbau) |
+| Extração, regra do `ZZZ` (100 excertos anotados) | **F1 0,834 [0,805; 0,861]**, precisão 0,928, revocação 0,757 (escapa um quarto dos nomes) |
+| Extração, spaCy (PER + LOC) | **F1 0,769 [0,737; 0,799]**, precisão 0,666, revocação 0,910; pessoas 0,698, lugares 0,505 |
+| Concordância entre anotadores | **0,930** nos nomes entre duas pessoas (6 excertos); 0,957 com a pré-anotação revista (outros 6) |
 
 ## 3. Proposta de divisão da apresentação (15 min)
 
@@ -163,7 +166,8 @@ escrevem «á» («à» aparece 4,1 vezes por mil palavras no Wikisource e 0,1 n
 Uma palavra é um nome se aparece com maiúscula a meio da frase pelo menos 2 vezes e quase nunca em minúscula
 (menos de 1 vez em 10). Não usa os autores, só a escrita. No desenvolvimento encontra 3 883 nomes e troca 2,7 %
 dos tokens. **Limite**: nomes que também são palavras comuns escapam («Clara», «Pilar», «Rosas», «Quaresma»,
-«Coruja», «Leite»). A extração de informação mede quantos nomes escapam (revocação da regra).
+«Coruja», «Leite»). A extração de informação mede quantos escapam: cerca de um quarto (revocação 0,757); dos
+156 nomes anotados que a regra falha, 114 são também palavras comuns e 37 são raros (menos de 2 vezes).
 
 ### 4.4 Classificação
 
@@ -306,17 +310,41 @@ Nomes de pessoas e de lugares. Liga-se ao resto do trabalho: a regra do `ZZZ` é
 avaliação diz quantos nomes lhe escapam.
 
 **Como avaliaram?**
-100 excertos de desenvolvimento (5 por autor + 5) anotados à mão com regras escritas
-(`anotacao/LEIA-ME.md`). Dois sistemas: a regra do `ZZZ` e o spaCy `pt_core_news_sm` (PER e LOC), treinado em
-notícias atuais. Precisão, revocação e F1, com intervalos por bootstrap. A unidade é cada palavra com maiúscula
-de um nome, uma vez por excerto. 3 excertos de cada ficheiro (12) são anotados por duas pessoas, para medir
-a concordância.
+100 excertos de desenvolvimento (5 por autor + 5), em 4 ficheiros, com regras escritas
+(`anotacao/LEIA-ME.md`): os ficheiros 1, 2 e 3 anotados à mão (Manuel, David, Domingos), o 4 pré-anotado por
+assistente e revisto pelo Carlos. Dois sistemas: a regra do `ZZZ` e o spaCy `pt_core_news_sm` (PER e LOC),
+treinado em notícias atuais. Precisão, revocação e F1, com intervalos por bootstrap. A unidade é cada palavra com
+maiúscula de um nome, uma vez por excerto (643 palavras de nomes nos 100). 3 excertos de cada ficheiro (12) são
+anotados também noutro ficheiro, para medir a concordância.
 
-**Resultados?** A COMPLETAR (depois da anotação e de `python extracao.py avaliar`).
+**Resultados?** (`reports/extracao.txt`, Tabela `tab:extracao` do artigo)
+- Regra do `ZZZ`: F1 **0,834** [0,805; 0,861]. Precisão 0,928: quase nunca troca o que não é nome (17 dos 38
+  erros são «Deus», que as regras da anotação não contam). Revocação 0,757: escapa um quarto dos nomes; dos 156
+  que falha, 114 são também palavras comuns (Rosa, Rio de Janeiro, Santa, Cabeleira) e 37 aparecem menos de
+  duas vezes com maiúscula no desenvolvimento.
+- spaCy: F1 **0,769** [0,737; 0,799]. Revocação 0,910, mas precisão 0,666: um terço do que marca não é nome
+  (palavras no início das frases e das falas, «Sim», «Fui», «Tenho»; tratamentos, «Sr», «Padre»; «Deus»).
+  Pessoas 0,698, lugares 0,505 (precisão dos lugares 0,359). É um modelo de notícias atuais em ficção do
+  século XIX.
+- Concordância: **0,930** nos nomes entre duas pessoas (6 excertos; pessoas 0,952, lugares 0,818). Os lugares
+  são também o mais difícil para quem anota.
 
-**Usaram IA na anotação?**
-O ficheiro 4 foi pré-anotado por um assistente de IA e está declarado; só conta como anotação do grupo depois
-de revisto por uma pessoa. Os excertos duplos são anotados sem ver a pré-anotação.
+**Que consequência tem para a ablação?**
+A versão «sem nomes» ainda tem cerca de um quarto dos nomes. A ablação mede o efeito de tirar três quartos dos
+nomes, não todos. Mesmo assim, foi a mudança que mais subiu o F1 dos caracteres (0,656 → 0,739).
+
+**Porque não usaram o spaCy para tirar os nomes?**
+Tiraria mais nomes (revocação 0,91), mas também muitas palavras que não são nomes (precisão 0,67), entre elas
+palavras comuns do início das frases e das falas («Sim», «Fui», «Tenho»), que também fazem parte do estilo.
+A regra erra pouco no que tira. Melhorar a remoção dos nomes fica nas Conclusões como trabalho futuro.
+
+**Usaram IA na anotação?** (responder com exatidão: está no Anexo de IA do artigo)
+Sim, num dos quatro ficheiros: o 4 foi pré-anotado por assistente de IA e o Carlos reviu as 28 linhas sem
+mudar nenhuma. Seis dos doze excertos anotados duas vezes estão nesse ficheiro, por isso a concordância desses
+seis compara uma pessoa com a pré-anotação revista (0,957) e é dada à parte; a concordância entre pessoas
+(0,930) vem dos outros seis. O assistente verificou também os outros ficheiros (nomes que não estão no texto) e
+reconstruiu o do David, que tinha sido gravado sem as aspas do texto, sem mudar nenhum nome; as correções foram
+decididas pelo grupo.
 
 ### 4.8 Falhas, ética e uso de IA (Carlos)
 
@@ -410,11 +438,14 @@ fechado e mostrar a percentagem de votos baixa. É um bom caso de falha.
    mais lento a prever na CPU, para um F1-macro quase igual (0,846 vs 0,853 no teste).
 6. **«Repete-se?»** Um comando reconstrói o corpus e reproduz a tabela principal; versões em
    `requirements.lock` e sementes fixas no código. Com o gutenberg.org em baixo, o espelho oficial dá os mesmos
-   excertos (verificado obra a obra). A COMPLETAR: comando final.
+   excertos (verificado obra a obra). O comando é `python reproduzir.py`: reconstrói o corpus, corre o teste e
+   diz se a tabela do teste ficou igual à do artigo (sem GPU, os vetores do BERTimbau demoram cerca de 4 h).
+   Limite: o Wikisource não fixa revisões, e uma página editada depois de 30-11 pode mudar alguns excertos.
 
 ## 6. Antes da apresentação
 
 - [x] Preencher os «A COMPLETAR (teste)» desta folha depois do teste (05-12).
+- [x] Preencher a extração de informação depois da anotação (06-12).
 - [ ] Correr a demonstração uma vez antes, para o modelo ficar guardado em `data/processed/` (o primeiro treino
       demora ~1 min).
 - [ ] Ter os ficheiros .txt dos exemplos e saber copiar um texto novo para .txt (UTF-8).
