@@ -2,6 +2,7 @@
 % agrupamento: Domingos; extração: quem a avaliar). Descreve o que o código faz: classificacao.py, embeddings.py,
 % clustering/examples.ipynb e extracao.py. Os parâmetros exatos estão na Tabela tab:hiperparametros
 % (configuracao.tex); aqui fica o porquê de cada escolha.
+% Encurtada a 06-12-2026 para o limite de 25 páginas (BERTimbau e extração); o agrupamento (Domingos) não mudou.
 
 \subsection{Representações}\label{sec:representacoes}
 
@@ -19,11 +20,10 @@ vocabulário de cada obra, o que os torna robustos em textos curtos~\cite{stamat
 afastada do tema, que mede quanto do estilo está nas palavras que o autor usa sem pensar no assunto.
 \end{itemize}
 A representação alternativa são os vetores do BERTimbau~\cite{souza20}, um modelo de linguagem pré-treinado
-para o português. Não foi afinado: serve só para extrair um vetor de 768 dimensões por excerto (média dos vetores
-das palavras na última camada). Como o modelo lê no máximo 512 unidades de subpalavra, cada excerto é partido em
-pedaços de até 200 palavras e o vetor do excerto é a média dos pedaços. A afinação ficou de fora por três
-razões: o custo, sem uma GPU dedicada; o risco de sobreajuste com 104 obras de desenvolvimento; e a comparação
-justa com o TF-IDF, que também alimenta um classificador linear.
+para o português, que não foi afinado: dá um vetor de 768 dimensões por excerto (média dos vetores das palavras
+na última camada; como o modelo lê no máximo 512 unidades de subpalavra, média de pedaços de até 200 palavras).
+A afinação ficou de fora pelo custo, sem uma GPU dedicada, pelo risco de sobreajuste com 104 obras de
+desenvolvimento e para comparar com o TF-IDF no mesmo classificador linear.
 
 \subsection{Classificadores}\label{sec:classificadores}
 
@@ -57,13 +57,13 @@ escapam à ablação. Comparam-se dois sistemas: a regra do \texttt{ZZZ} (Secç�
 que não distingue pessoas de lugares e por isso é avaliada contra os dois juntos; e o reconhecedor de entidades
 do spaCy para português (\texttt{pt\_core\_news\_sm}, entidades PER e LOC), treinado em notícias atuais.
 
-A referência é uma anotação à mão de 100 excertos de desenvolvimento (5 de cada autor e mais 5 ao acaso),
-sorteados por script e repartidos por quatro ficheiros, com regras escritas (o que é uma pessoa, o que é um
-lugar, o que não se anota). Três ficheiros foram anotados à mão; o quarto partiu de uma pré-anotação feita por
-assistente de IA com as mesmas regras, revista linha a linha por um elemento do grupo (Anexo~\ref{sec:ia}). A
-unidade de avaliação é cada palavra com maiúscula de um nome, uma vez por excerto: \emph{João da Ega} conta como
-\emph{João} e \emph{Ega}. Assim a anotação faz-se numa folha de cálculo, sem marcar posições no texto. Medem-se
-a precisão, a revocação e o F1, somando os acertos de todos os excertos, com intervalos de 95\,\% por
-\emph{bootstrap} sobre os excertos. Três excertos de cada ficheiro são anotados também noutro ficheiro, sem ver a
-primeira anotação; o F1 entre as duas anotações mede a concordância e dá o teto do que se pode exigir aos
-sistemas. Os pares que envolvem o ficheiro pré-anotado medem-se à parte, porque aí não se comparam duas pessoas.
+A referência é uma anotação de 100 excertos de desenvolvimento (5 de cada autor e mais 5 ao acaso), sorteados
+por script e repartidos por quatro ficheiros, com regras escritas (o que é uma pessoa, o que é um lugar, o que
+não se anota). Três ficheiros foram anotados à mão; o quarto partiu de uma pré-anotação feita por assistente de
+IA com as mesmas regras, revista linha a linha por um elemento do grupo (Anexo~\ref{sec:ia}). A unidade de
+avaliação é cada palavra com maiúscula de um nome, uma vez por excerto (\emph{João da Ega} conta como \emph{João}
+e \emph{Ega}), o que permite anotar numa folha de cálculo, sem marcar posições no texto. Medem-se a precisão, a
+revocação e o F1, somando os acertos de todos os excertos, com intervalos de 95\,\% por \emph{bootstrap} sobre os
+excertos. Três excertos de cada ficheiro são anotados também noutro, sem ver a primeira anotação; o F1 entre as
+duas mede a concordância, o teto do que se pode exigir aos sistemas. Os pares com o ficheiro pré-anotado medem-se
+à parte, porque aí não se comparam duas pessoas.

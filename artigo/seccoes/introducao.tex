@@ -1,25 +1,27 @@
 % RASCUNHO escrito com o Claude Code a 30-11-2026, a rever pelo grupo.
 % Não cita artigos: as referências são escolhidas e verificadas no Trabalho relacionado (Carlos). Os comentários
 % «REFERÊNCIA (Carlos)» marcam onde convém citar. «A COMPLETAR» marca o que só se escreve depois do teste final.
+% Encurtada a 06-12-2026 para o limite de 25 páginas: critérios, corpus, contribuições e plano mais curtos; o
+% conteúdo (pergunta, critérios fixados antes dos resultados, cinco contribuições) não mudou.
 
 \section{Introdução}\label{sec:introducao}
 
 Uma biblioteca guarda textos de autoria incerta: manuscritos sem assinatura, folhetins publicados com
-pseudónimo, contos atribuídos a mais de um escritor. Ler cada texto e compará-lo à mão com a obra de vários
-autores é lento e depende do especialista que o faz. A biblioteca quer um sistema que, perante um excerto de uma
-obra que nunca viu, indique o autor mais provável entre os que conhece e mostre em que se baseia, para apoiar
-essa decisão, não para a substituir.
+pseudónimo, contos atribuídos a mais de um escritor. Compará-los à mão com a obra de vários autores é lento e
+depende do especialista. A biblioteca quer um sistema que, perante um excerto de uma obra que nunca viu, indique
+o autor mais provável entre os que conhece e mostre em que se baseia, para apoiar essa decisão, não para a
+substituir.
 
 A atribuição de autoria parte da ideia de que cada autor tem hábitos de escrita, em grande parte inconscientes,
 que se repetem de obra para obra: as palavras funcionais que prefere, a pontuação, as terminações, o ritmo das
 frases. É o pressuposto que está por cima dos levantamentos de Stamatatos~\cite{stamatatos09} e
 Juola~\cite{juola08} e dos métodos que esses levantamentos ordenam~\cite{koppel09}.
-O risco é o sistema acertar pelas razões erradas. Um excerto de uma obra traz consigo os nomes das personagens e
-dos lugares, o assunto e a grafia da edição em que foi transcrito; se o modelo aprender estas pistas, reconhece
-o livro ou a edição, e não o autor, e falha numa obra nova. Por isso, neste trabalho, o modelo é sempre avaliado
-em obras que não viu no treino, e as pistas de conteúdo e de edição são retiradas e medidas uma a uma. A literatura
-mostra o risco: quando treino e teste diferem por domínio ou género, parte do que o modelo aprendera deixa de
-servir, porque não era estilo~\cite{vanhalteren19,ma25}.
+O risco é o sistema acertar pelas razões erradas. Um excerto traz consigo os nomes das personagens e dos
+lugares, o assunto e a grafia da edição; se o modelo aprender estas pistas, reconhece o livro ou a edição, e não
+o autor, e falha numa obra nova. Quando treino e teste diferem por domínio ou género, parte do que o modelo
+aprendera deixa de servir, porque não era estilo~\cite{vanhalteren19,ma25}. Por isso, neste trabalho, o modelo
+é sempre avaliado em obras que não viu no treino, e as pistas de conteúdo e de edição são retiradas e medidas
+uma a uma.
 
 O trabalho responde à seguinte pergunta: \emph{que características estilométricas permitem atribuir um excerto
 de uma obra nunca vista ao autor correto, e até que ponto a atribuição resiste à remoção das pistas de
@@ -27,42 +29,36 @@ conteúdo (os nomes de personagens e de lugares) e da ortografia da edição?} F
 pergunta foi respondida:
 \begin{itemize}
 \item a atribuição funciona se, nas 19 obras de teste, reservadas desde o início, o F1-macro ficar muito acima
-do de um classificador trivial (que responde sempre o autor mais frequente), com um intervalo de confiança que
-não se aproxime dele, e se as obras de teste forem, na sua maioria, atribuídas ao autor certo;
+do de um classificador trivial, com um intervalo de confiança que não se aproxime dele, e se a maioria das obras
+de teste for atribuída ao autor certo;
 \item as características responsáveis identificam-se comparando representações (palavras, n-gramas de
 caracteres, só palavras funcionais e um modelo de linguagem) e lendo os atributos com mais peso em cada autor;
 \item a atribuição resiste às pistas se, na ablação, retirar os nomes, normalizar a ortografia e retirar os
-acentos mudar o F1-macro menos do que a incerteza da medição, e se as obras que vêm de uma fonte diferente da
-maioria das obras do mesmo autor forem atribuídas tão bem como as outras.
+acentos mudar o F1-macro menos do que a incerteza da medição, e se as obras de uma fonte diferente da maioria das
+obras do mesmo autor forem atribuídas tão bem como as outras.
 \end{itemize}
 
-O corpus tem 123 obras de ficção em prosa de 19 autores portugueses e brasileiros, escritas entre 1844 e 1922 e
-obtidas de duas fontes, o Projeto Gutenberg e o Wikisource. A escolha de autores de duas variantes do português e
-de duas fontes torna o problema mais exigente e mais próximo do de uma biblioteca real, que recebe textos de
-proveniências diversas.
-
-As contribuições do trabalho são:
+O corpus tem 123 obras de ficção em prosa de 19 autores portugueses e brasileiros (1844--1922), do Projeto
+Gutenberg e do Wikisource. Duas variantes do português e duas fontes tornam o problema mais exigente e mais
+próximo do de uma biblioteca real, que recebe textos de proveniências diversas. As contribuições são:
 \begin{enumerate}
-\item um corpus de 123 obras e 17\,124 excertos, construído por um script a partir das fontes públicas, sem
-redistribuir os textos, com a grafia da edição e uma versão normalizada de cada excerto;
-\item uma avaliação por obra, com um conjunto de teste de uma obra por autor sorteado antes de qualquer modelo e
-intervalos de confiança que reamostram obras, e não excertos;
+\item um corpus de 17\,124 excertos, construído por um script a partir das fontes públicas, sem redistribuir os
+textos, com a grafia da edição e uma versão normalizada de cada excerto;
+\item uma avaliação por obra, com uma obra de teste por autor sorteada antes de qualquer modelo e intervalos de
+confiança que reamostram obras, e não excertos;
 \item uma ablação que separa o estilo das pistas de conteúdo, de ortografia e de fonte;
-\item uma comparação entre representações TF-IDF e os vetores do BERTimbau, com o custo computacional de cada uma;
+\item uma comparação entre o TF-IDF e os vetores do BERTimbau, com o custo computacional de cada um;
 \item um agrupamento não supervisionado dos excertos e uma extração de nomes de pessoas e de lugares avaliada em
-100 excertos anotados como padrão-ouro, que mede também a qualidade da remoção dos nomes (um dos
-ficheiros partiu de uma pré-anotação de assistente de IA, revista por um elemento do grupo: Anexo~\ref{sec:ia}).
+100 excertos anotados à mão, que mede também a qualidade da remoção dos nomes (um dos ficheiros partiu de uma
+pré-anotação de assistente de IA, revista por um elemento do grupo: Anexo~\ref{sec:ia}).
 \end{enumerate}
 
 Em resumo, as marcas de estilo abaixo da palavra bastam: nas 19 obras de teste, avaliadas uma única vez, os
 n-gramas de caracteres obtêm um F1-macro de 0,853 [0,838; 0,867] e atribuem 18 obras ao autor certo. A
 atribuição resiste à remoção dos nomes, da ortografia da edição e dos acentos, e até melhora com ela; a
-ressalva é que a remoção não é completa, e algumas pistas ficam no texto. O código, com as instruções para
-reproduzir os resultados, está em \repositorio.
-
-O artigo está organizado assim: a Secção~\ref{sec:trabalho} discute o trabalho relacionado; a
-Secção~\ref{sec:dados} descreve o corpus; a Secção~\ref{sec:metodologia} apresenta o pré-processamento, as
-representações, os modelos e a extração de informação; a Secção~\ref{sec:configuracao} descreve a configuração
-experimental; a Secção~\ref{sec:resultados} apresenta os resultados e a Secção~\ref{sec:discussao} discute-os,
-com a análise das falhas e o custo; a Secção~\ref{sec:etica} trata das questões éticas e legais e das
-limitações; e a Secção~\ref{sec:conclusoes} conclui.
+ressalva é que a remoção não é completa. O código, com as instruções para reproduzir os resultados, está em
+\repositorio.
+% O parágrafo com o plano do artigo saiu a 06-12-2026 (limite de 25 páginas). Se houver espaço depois de compilar:
+% «As Secções~\ref{sec:trabalho} a \ref{sec:conclusoes} tratam, por esta ordem, do trabalho relacionado, dos
+% dados, da metodologia, da configuração experimental, dos resultados, da discussão (falhas e custo), das questões
+% éticas e legais e das conclusões.»

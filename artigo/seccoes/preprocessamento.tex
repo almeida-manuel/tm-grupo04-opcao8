@@ -3,6 +3,7 @@
 % desenvolvimento) e docs/fontes_dados.md (diferenças entre as fontes). Os resultados do «corpus inicial» vêm de
 % reports/corpus_inicial/classificacao_passo4.txt e classificacao_passo6.txt (folha de estudo). Se o corpus mudar, atualizar os números do
 % texto à mão; a tabela atualiza-se sozinha.
+% Encurtada a 06-12-2026 para o limite de 25 páginas (contrações, acentos, palavras funcionais, pontuação).
 
 \subsection{Pré-processamento}\label{sec:preprocessamento}
 
@@ -13,10 +14,9 @@ A referência é a tokenização usada na classificação: palavras \texttt{\tex
 \paragraph{Tokenização e minúsculas.} Separar por espaços deixa a pontuação colada às palavras: \emph{elle}
 aparece em 41 formas diferentes (\emph{elle,}, \emph{elle.}, \emph{--Elle}\dots). A expressão
 \texttt{\textbackslash w+} separa a pontuação, os pronomes ligados por hífen (\emph{disse-lhe} dá \emph{disse} e
-\emph{lhe}, que fica como palavra funcional) e as contrações com apóstrofo. Passar a minúsculas reduz o
-vocabulário de 153\,699 para 134\,549 formas. As contrações ficam como estão: juntá-las (\emph{d'elle}) quase não
-muda o vocabulário (+1,2\,\% no texto original, +0,2\,\% no normalizado), porque a normalização já as resolve
-(\emph{d'elle}~$\to$~\emph{dele}).
+\emph{lhe}, que fica como palavra funcional) e as contrações com apóstrofo, que ficam assim: juntá-las quase não
+muda o vocabulário (+0,2\,\% no texto normalizado, onde \emph{d'elle} já é \emph{dele}). Passar a minúsculas
+reduz o vocabulário de 153\,699 para 134\,549 formas.
 
 \paragraph{Normalização ortográfica.} As edições vão de 1845 a 1924; quase todas as do Projeto Gutenberg mantêm a
 grafia anterior à reforma de 1911, e as do Wikisource foram modernizadas pelos transcritores. Para o modelo reconhecer o autor e não a edição, cada excerto tem uma versão
@@ -28,18 +28,17 @@ vocabulário) e 2,4\,\% dos tokens; a dos pronomes, 6\,593 tokens. O vocabulári
 versão original fica para a ablação, que mede quanto vale a grafia da edição.
 
 \paragraph{Acentos.} Tirar os acentos (e o til e a cedilha) reduz o vocabulário 7 a 8\,\%, mas junta palavras
-diferentes (\emph{e}/\emph{é}, \emph{a}/\emph{á}/\emph{à}, \emph{esta}/\emph{está}). Mesmo assim, a versão
-principal não tem acentos, por duas razões: a acentuação é em parte convenção da edição (o \emph{á} antigo
-corresponde ao \emph{à} de hoje; no texto normalizado do desenvolvimento, o \emph{à} aparece 0,1 vezes por mil
-palavras nas obras do Gutenberg e 4,1 nas do Wikisource, e o \emph{á} isolado 4,6 e 0,7), e no corpus inicial de 20 obras tirar os acentos não mudou o F1-macro do melhor modelo (0,827 com
-acentos, 0,824 sem).
+diferentes (\emph{e}/\emph{é}, \emph{esta}/\emph{está}). Mesmo assim, a versão principal não tem acentos, porque
+a acentuação é em parte convenção da edição: o \emph{á} antigo corresponde ao \emph{à} de hoje, e no texto
+normalizado o \emph{à} aparece 0,1 vezes por mil palavras nas obras do Gutenberg e 4,1 nas do Wikisource. No
+corpus inicial de 20 obras, tirar os acentos não mudou o F1-macro do melhor modelo (0,827 com acentos, 0,824
+sem).
 
 \paragraph{Palavras funcionais.} A lista de \emph{stopwords} do NLTK para o português tem 207 palavras. Só 194
 formas do texto estão na lista (0,1\,\% do vocabulário), mas são 44,8\,\% dos tokens. Em estilometria são o sinal
-principal: quase não dependem do assunto, e o uso que cada autor faz delas varia (por exemplo, \emph{me},
-\emph{minha} e \emph{te} variam mais de oito vezes entre autores). Por isso não são retiradas. A lista está na
-grafia atual, pelo que no texto original deixaria escapar 37\,998 tokens (\emph{elle}, \emph{ella},
-\emph{aquelle}\dots); é mais uma razão para usar o texto normalizado.
+principal: quase não dependem do assunto, e o uso que cada autor faz delas varia (\emph{me}, \emph{minha} e
+\emph{te} variam mais de oito vezes entre autores). Por isso não são retiradas. A lista está na grafia atual: no
+texto original deixaria escapar 37\,998 tokens (\emph{elle}, \emph{aquelle}\dots).
 
 \paragraph{Stemming e lematização.} O \emph{stemmer} RSLP reduz o vocabulário em dois terços, mas junta palavras
 sem relação (\emph{com}, \emph{como} e \emph{comer} dão \emph{com}) e apaga as flexões, que também são estilo:
@@ -53,9 +52,8 @@ maiúscula a meio da frase pelo menos duas vezes e quase nunca em minúscula. No
 de informação (Secção~\ref{sec:extracao}).
 
 \paragraph{Pontuação e tipografia.} A pontuação perde-se nas palavras, mas fica nos n-gramas de caracteres, onde é
-um sinal de estilo. Como parte dela é convenção de quem transcreveu (o travessão de diálogo, as reticências
-espaçadas, o hífen invisível, o travessão escrito com um só hífen), a tipografia das duas fontes foi uniformizada antes de construir os excertos
-(Secção~\ref{sec:dados}).
+um sinal de estilo. A parte que é convenção de quem transcreveu (travessões, reticências espaçadas, hífen
+invisível) foi uniformizada nas duas fontes antes de construir os excertos (Secção~\ref{sec:dados}).
 
 \paragraph{Versão principal.} O texto que entra nos modelos é o normalizado, com os nomes trocados por
 \texttt{ZZZ} e sem acentos: 114\,969 formas, menos 10,8\,\% do que a referência normalizada, e os mesmos tokens.
