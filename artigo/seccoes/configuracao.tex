@@ -79,9 +79,10 @@ O modelo é escolhido em três passos, todos pelo F1-macro na validação cruzad
 texto (normalizada, sem nomes e sem acentos): (1)~para cada representação e classificador, o valor da grelha;
 (2)~para cada representação, o melhor classificador; os das representações de palavras e bigramas, de
 caracteres, de palavras funcionais e do BERTimbau passam a finalistas; (3)~o modelo principal é o finalista com o
-F1-macro mais alto. O TF-IDF só de palavras empatou com o de palavras e bigramas (0,646) e não passou a
-finalista, porque a segunda representação contém a primeira.
-% CONFIRMAR (David): é esta a razão de o TF-IDF só de palavras não estar nos FINALISTAS?
+F1-macro mais alto. O TF-IDF só de palavras empatou com o de palavras e bigramas (0,646); passou a finalista o
+segundo, que contém o primeiro.
+% Reescrito a 06-12 só com os factos: empate nos relatórios dos passos 2 e 3 (0,646 com SVM C=1 e C=0,1) e
+% FINALISTAS em classificacao.py:87. A razão da escolha não está registada; se o David a der, acrescentar.
 No teste avaliam-se também, para comparação, o melhor modelo com o BERTimbau e o
 melhor só com palavras funcionais. Ao todo, comparam-se 76 combinações de representação, classificador e valor do
 hiperparâmetro. Como os hiperparâmetros são escolhidos na mesma validação cruzada que mede o desempenho no

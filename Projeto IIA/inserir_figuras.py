@@ -11,7 +11,7 @@ from docx.oxml import OxmlElement
 from docx.shared import Inches, Pt
 from docx.text.paragraph import Paragraph
 
-ROOT = r'c:\Users\cpereira\OneDrive - CENTI\Ambiente de Trabalho\Projeto IIA'
+ROOT = r'<pasta do projeto>'
 DOCX = os.path.join(ROOT, 'artigo_text_mining_atribuicao_autoria.docx')
 BACKUP = os.path.join(ROOT, 'artigo_text_mining_atribuicao_autoria_sem_figuras.docx')
 FIGDIR = os.path.join(ROOT, 'paper', 'figuras')

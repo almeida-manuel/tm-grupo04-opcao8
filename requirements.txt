@@ -1,7 +1,11 @@
+# Versões mínimas. As versões exatas com que correram o teste final e o passo 5 (Python 3.14, numpy 2.5.3,
+# umap-learn 0.6.0) estão em requirements.lock; o numpy 1.x não existe para o Python 3.14, por isso os limites
+# numpy<2 e umap-learn<0.6 (03-12) foram retirados a 06-12. O hdbscan e o kaggle (agrupamento e dados do
+# Kaggle) não estão no requirements.lock, porque não estavam instalados no computador do teste.
 requests>=2.31
 pyyaml>=6.0
 pandas>=2.0
-numpy>=1.24,<2
+numpy>=1.24
 scikit-learn>=1.5
 matplotlib>=3.8
 nltk>=3.9
@@ -10,5 +14,5 @@ pytest>=7.0
 spacy>=3.8
 pt_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl
 kaggle>=1.6
-umap-learn>=0.5.9.post2,<0.6
+umap-learn>=0.5.9.post2
 hdbscan>=0.8.40

@@ -19,9 +19,11 @@ foi o melhor: com os n-gramas de caracteres, a regressão logística fica em 0,6
 BERTimbau, a regressão logística fica em 0,701. Os n-gramas de caracteres têm o F1-macro mais alto (0,765) e
 são, pela regra fixada antes (Secção~\ref{sec:configuracao}), o modelo principal. O BERTimbau fica a 0,012, com
 intervalos sobrepostos, e acerta mais obras por votação (102 das 104, contra 99). As palavras, com ou sem
-bigramas, ficam a 0,12 dos caracteres. Só com as 200 palavras funcionais o F1-macro é 0,342: longe dos outros
-modelos, mas 24 vezes o da baseline, sem vocabulário de tema.
-% CONFIRMAR (David): palavras e palavras com bigramas empatam (0,646); ficou como finalista a de bigramas.
+bigramas, empatam em 0,646, a 0,12 dos caracteres; das duas, a de bigramas é a que segue para os finalistas.
+Só com as 200 palavras funcionais o F1-macro é 0,342: longe dos outros modelos, mas 24 vezes o da baseline, sem
+vocabulário de tema.
+% Verificado a 06-12: reports/classificacao_passo2.txt (palavras, SVM C=1, 0,646 [0,616; 0,680]) e
+% classificacao_passo3_palavras_bigramas.txt (SVM C=0,1, 0,646 [0,613; 0,684]); FINALISTAS em classificacao.py:87.
 
 \begin{table}[t]
 \centering

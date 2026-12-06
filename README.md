@@ -39,7 +39,7 @@ Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escrev
 | 3 | `preprocessamento.py` | Mede o efeito de cada decisão do pré-processamento no vocabulário | `reports/preprocessamento.txt`, `tabela_vocabulario` |
 | 4 | `embeddings.py` | Vetores do BERTimbau (representação alternativa) | `data/processed/embeddings/` (fora do git) |
 | 5 | `classificacao.py` | Classificação por obra, ablação, custo, teste final | `reports/classificacao_*.txt` |
-| 6 | `clustering/` | Agrupamento (KMeans, DBSCAN, HDBSCAN) | em curso |
+| 6 | `clustering/` | Agrupamento (KMeans, DBSCAN, HDBSCAN; classe `ClusterComparison` em `clustering.py`) | `clustering/examples.ipynb` |
 | 7 | `extracao.py` + `anotacao/` | Extração de nomes de pessoas e lugares, avaliada em 100 excertos anotados à mão | `reports/extracao.txt` |
 | 8 | `demonstracao.py` | Atribui um documento novo a um dos 19 autores (demonstração da apresentação) | no ecrã |
 | 9 | `falhas.py`, `tabelas_teste.py` | Análise das falhas do teste e tabelas/figura do teste para o artigo (só leem as previsões guardadas) | `reports/falhas_teste.*`, `reports/tabela_teste*.tex` |
@@ -47,15 +47,18 @@ Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escrev
 | -- | `entrega.py` | Monta o ZIP da entrega a partir do último commit e do PDF do artigo | `../TM-GRUPO04-OPCAO8.zip` |
 
 Outras pastas: `tests/` (testes, `pytest -q`), `artigo/` (LaTeX, modelo LNCS), `docs/` (fontes dos dados, validação
-das obras, guia do Colab, folha de estudo da classificação), `reports/LEIA-ME.md` (o que é cada relatório e se
-está atual). Com `make`: `make tudo` corre os passos 1, 2, 3 e 5 por ordem.
+das obras, guia do Colab, folha de estudo da classificação, registo do uso de IA), `reports/LEIA-ME.md` (o que é
+cada relatório e se está atual). Com `make`: `make tudo` corre os passos 1, 2, 3 e 5 por ordem.
+
+A pasta `Projeto IIA/` guarda uma tentativa anterior, posta de lado, de juntar obras da Biblioteca Nacional
+Digital (cadernos e resultados; ver a secção «Dados» do artigo). Não faz parte do pipeline nem dos resultados.
 
 ## Correr (Colab ou computador)
 
-Repositório: <https://github.com/almeida-manuel/tm-grupo04-opcao8> (privado até à entrega; acesso por convite).
+Repositório: <https://github.com/almeida-manuel/tm-grupo04-opcao8>.
 
 ```python
-# Colab, numa célula. Enquanto o repositório for privado, em vez do clone: descarregar o zip do GitHub,
+# Colab, numa célula. Se o repositório for privado, em vez do clone: descarregar o zip do GitHub,
 # carregá-lo para o ambiente, !unzip -q tm-grupo04-opcao8-main.zip e %cd tm-grupo04-opcao8-main
 !git clone https://github.com/almeida-manuel/tm-grupo04-opcao8.git
 %cd tm-grupo04-opcao8
@@ -165,6 +168,9 @@ lugares (regras em `anotacao/LEIA-ME.md`; 3 excertos de cada ficheiro são anota
 concordância). Depois da anotação, `python extracao.py avaliar` compara dois sistemas com ela e escreve
 `reports/extracao.txt` (precisão, revocação e F1, com intervalos de 95 %): a regra que troca os nomes por `ZZZ`
 na classificação e o reconhecimento de entidades do spaCy (`pt_core_news_sm`, instalado pelo `requirements.txt`).
+A anotação está feita (06-12-2026): três ficheiros à mão e um pré-anotado por assistente de IA e revisto por um
+elemento do grupo; a concordância entre anotadores é dada também só para os pares entre pessoas. O estado de cada
+ficheiro está em `anotacao/LEIA-ME.md`.
 
 ## Demonstração: um documento novo
 
@@ -186,16 +192,17 @@ texto estiver no desenvolvimento e recusa as obras de teste até ao teste final.
 O artigo (LaTeX, modelo LNCS da Springer) está em `artigo/`: ver `artigo/LEIA-ME.md` para compilar. As tabelas e
 figuras são lidas de `reports/`, por isso basta correr outra vez os scripts para as atualizar.
 
-## O que o grupo tem de fazer depois da primeira execução
+## Verificações depois de construir o corpus
 
 1. Ler `reports/primeiros_ultimos.txt`: se o início de uma obra ainda tiver capa, índice, prefácio ou notas,
    definir `start_marker` / `end_marker` em `corpus.yaml` (expressões regulares com a primeira e a última frase da
    obra, ambas incluídas) e voltar a correr `build`.
    O procedimento e o estado de cada obra estão em `docs/validacao_obras.md`.
-2. Confirmar que cada autor passa nos critérios (3 obras e ~60 mil palavras). Se o Fialho falhar, avisar o docente.
+2. Confirmar que cada autor passa nos critérios (3 obras e ~60 mil palavras).
 3. Confirmar na coluna `kind` o género de cada obra. *Aves Migradoras* e *A Cidade do Vicio* são coletâneas de
    contos (`kind: collection`).
-4. **Não tocar nas obras com `test: true`** até à avaliação final. Qualquer exploração faz-se em `desenvolvimento`.
+4. **Não usar as obras com `test: true`** em desenvolvimento: são o teste final, avaliado uma única vez a
+   05-12-2026. Qualquer exploração faz-se em `desenvolvimento`.
 5. Validar a normalização: comparar `arcaico_por_mil_antes` e `arcaico_por_mil_depois`, e ler alguns excertos
    (`text` vs `text_norm`). As regras são conservadoras e não cobrem tudo (ver `corpus.py`).
 

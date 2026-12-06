@@ -77,7 +77,7 @@ Por ordem. O teste final já foi corrido (05-12); o que falta é escrita, anota�
 
 | # | Tarefa | Quem | Depende de |
 |---|---|---|---|
-| 1 | ~~Aprovar os `MODELOS_TESTE`~~ (feito a 05-12, ver «Decisões»). Falta o David confirmar e responder ao «CONFIRMAR (David)» do `configuracao.tex` (porque o TF-IDF só de palavras não é finalista) | David | nada |
+| 1 | ~~Aprovar os `MODELOS_TESTE`~~ (feito a 05-12, ver «Decisões»). Os dois «CONFIRMAR (David)» (`configuracao.tex` e `resultados.tex`) foram reescritos a 06-12 só com os factos verificados nos relatórios e no código (empate em 0,646; finalista a de bigramas); a razão da escolha só o David a pode dar | David | nada |
 | 2 | ~~Correr uma vez o teste, o passo 5 e `make falhas`~~ (feito a 05-12) | Manuel | -- |
 | 3 | Preencher os «A COMPLETAR (teste)»: ~~Resumo, Introdução, Resultados, Configuração, Conclusões, diapositivos e folha de defesa~~ (feito a 05-12). Falta a **Discussão** (falhas, custo, perguntas em aberto) e os «A COMPLETAR (teste)» de `etica.tex` e `trabalho_relacionado.tex`; os factos estão em `reports/falhas_teste.txt`, `reports/classificacao_passo5.txt` e `docs/folha_defesa.md` (4.8 e 5) | Carlos | -- |
 | 4 | ~~Repetir os exemplos de `docs/demonstracao.md`~~ (não é preciso: o modelo não mudou); ensaiar a demonstração | por decidir | -- |
@@ -86,10 +86,10 @@ Por ordem. O teste final já foi corrido (05-12); o que falta é escrita, anota�
 | 7 | Interpretar os grupos do agrupamento (termos e excertos representativos de cada grupo); rever `sec:agrupamento` e `sec:res-agrupamento` | Domingos | nada |
 | 8 | Corrigir a descrição de Koppel *et al.* (2012), que decide se dois textos são do mesmo autor (não trata de aprender o tema): `trabalho_relacionado.tex` linhas 37 e 77, `etica.tex` linha 80 | Carlos | nada |
 | 9 | Rever todos os rascunhos do artigo e **cortar para 25 páginas** (sem referências e anexos; previsão ~26 depois do teste; candidatas: Configuração experimental e Ética) | todos | 3 |
-| 10 | Anexos: deltas (somam 0,00), números de estudante, apelido do Carlos, quem anotou cada ficheiro; usos de IA do David e do Domingos (no anexo e em `docs/registo_uso_ia.md`) | todos | nada |
-| 11 | Decidir se a pasta `Projeto IIA/` (68 ficheiros do rascunho com o corpus da BNDigital: .docx, .pptx, cadernos, resultados) sai do repositório antes da entrega: não faz parte deste trabalho e pode confundir quem avalia | grupo | nada |
+| 10 | Anexos: deltas (somam 0,00), números de estudante, apelido do Carlos; usos de IA do David (no anexo e em `docs/registo_uso_ia.md`). Feito a 06-12: quem anotou cada ficheiro; usos de IA do Domingos (Copilot, a partir de `clustering/prompt_reconstrucao_classe.txt`; falta ele confirmar a data e dizer se usou IA no script do Kaggle) | todos | nada |
+| 11 | Decidir se a pasta `Projeto IIA/` (68 ficheiros do rascunho com o corpus da BNDigital: .docx, .pptx, cadernos, resultados) sai do repositório antes da entrega: não faz parte deste trabalho e pode confundir quem avalia. A 06-12 tiraram-se os caminhos pessoais (utilizador do Windows e OneDrive da empresa) dos notebooks e do `inserir_figuras.py`, e o README explica o que é a pasta: pode ficar | grupo | nada |
 | 12 | Revisão das 19 obras de teste (início e fim) por alguém do grupo | por decidir | nada |
-| 13 | ~~`requirements.lock`, comando único (`python reproduzir.py`, tabela do teste), endereço do repositório no artigo~~ (feito a 05-12; o lock não foi testado num ambiente limpo). Falta decidir o conflito de versões: o `requirements.txt` tem `numpy<2` e `umap-learn<0.6` (Domingos, 03-12, para o agrupamento), mas o teste correu com numpy 2.5.3 e Python 3.14, para o qual não há numpy 1.x | Domingos + Manuel | -- |
+| 13 | ~~`requirements.lock`, comando único (`python reproduzir.py`, tabela do teste), endereço do repositório no artigo~~ (feito a 05-12; o lock não foi testado num ambiente limpo). Conflito de versões resolvido a 06-12: tirados do `requirements.txt` os limites `numpy<2` e `umap-learn<0.6`, porque o teste correu com numpy 2.5.3 e umap-learn 0.6.0 e não há numpy 1.x para o Python 3.14 | Domingos + Manuel | -- |
 | 13b | Se o endereço do repositório mudar: mudar a macro `\repositorio` no `artigo.tex` e a constante `REPOSITORIO` do `entrega.py` | Manuel | -- |
 | 14 | Compilar o artigo no Overleaf e contar as páginas; repositório acessível ao docente (está privado); commit final; `python entrega.py artigo/artigo.pdf` (escreve `../TM-GRUPO04-OPCAO8.zip`; recusa se houver alterações por gravar) e submeter no Blackboard | Manuel | 9, 10, 11 |
 

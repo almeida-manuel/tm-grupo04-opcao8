@@ -111,7 +111,8 @@ elaboração deste trabalho, e declaram conhecer e respeitar o Código de Condut
 
 \section{Declaração de utilização de assistentes de IA}\label{sec:ia}
 % RASCUNHO reescrito com o Claude Code a 05-12-2026 a partir dos dois registos (Manuel e Carlos), a rever pelo
-% grupo. A COMPLETAR: David e Domingos (ferramentas e usos), também em docs/registo_uso_ia.md.
+% grupo. Usos do Domingos acrescentados a 06-12 a partir de clustering/prompt_reconstrucao_classe.txt.
+% A COMPLETAR: David (ferramentas e usos), também em docs/registo_uso_ia.md.
 
 \textbf{Ferramentas e usos.} O grupo usou o assistente Claude (Anthropic), primeiro na conversa e depois
 através do Claude Code, com acesso ao repositório. Foi usado sobretudo para escrever e corrigir código e para
@@ -123,7 +124,11 @@ as alterações que aplicaram as decisões do grupo, o cálculo dos vetores do B
 demonstração, o \texttt{falhas.py} e a verificação das referências na Crossref; a pré-anotação de um dos quatro
 ficheiros de anotação e a verificação dos outros três; os rascunhos da Introdução, Dados, Metodologia, Configuração experimental, Resultados,
 Conclusões, Resumo, Trabalho relacionado, Ética e Discussão; e os diapositivos da apresentação.
-% A COMPLETAR (David, Domingos): se e como usaram assistentes na classificação e no agrupamento.
+No agrupamento usou-se também o Copilot no VS Code, para reorganizar duas funções de um pacote pessoal de um dos
+elementos (a escolha do número de grupos do KMeans pela silhueta e a curva das distâncias ao $k$-ésimo vizinho
+para o \emph{eps} do DBSCAN) na classe \texttt{ClusterComparison}, que junta o KMeans, o DBSCAN e o HDBSCAN e as
+métricas de avaliação; o pedido feito ao assistente está em \texttt{clustering/prompt\_reconstrucao\_classe.txt}.
+% A COMPLETAR (David): se e como usou assistentes na classificação.
 O assistente propôs várias opções de método (por exemplo, o marcador \texttt{ZZZ}, a versão do texto sem
 acentos e o sorteio das falhas analisadas); as decisões foram do grupo e estão datadas em
 \texttt{docs/estado.md}. Das obras de teste, o assistente só viu o início, o fim e as contagens, e não viu

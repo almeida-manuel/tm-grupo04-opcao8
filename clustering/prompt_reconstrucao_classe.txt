@@ -9,7 +9,7 @@ Assistente de IA: Copilot SDK no VS Code
 Domingos:
 
 Tenho a implementacao de clustering do meu pacote pessoal em
-"C:\Users\domingosdeeularia\Documents\DataScience&ML\Python\packages\mylib\ml\clustering.py".
+"<pasta pessoal>\Documents\DataScience&ML\Python\packages\mylib\ml\clustering.py".
 
 O ficheiro contem duas funcoes baseadas em scikit-learn:
 
@@ -22,7 +22,7 @@ O ficheiro contem duas funcoes baseadas em scikit-learn:
 Quero reconstruir estas ideias como uma classe reutilizavel chamada
 ClusterComparison, adaptada ao problema deste projeto. A implementacao deve ficar
 no repositorio em:
-"C:\Users\domingosdeeularia\Repos\tm-grupo04-opcao8\clustering\clustering.py".
+"<pasta pessoal>\Repos\tm-grupo04-opcao8\clustering\clustering.py".
 
 A classe deve receber os dados de clustering X, uma metrica para calculos de
 distancia, uma semente aleatoria, coordenadas opcionais para representacao
