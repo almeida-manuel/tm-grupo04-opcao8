@@ -28,17 +28,33 @@ Lei n.º~9.610/1998, art.~41.}. O último dos 19 autores a morrer foi Ana de Cas
 as obras estão em domínio público. O repositório não redistribui os textos: o script que constrói o corpus
 descarrega-os das duas fontes.
 
-% Parágrafo escrito a 05-12-2026 (Manuel, com o Claude Code) a partir dos ficheiros do Carlos em Projeto IIA/
-% (notebooks 02 e 06; results/metrics/comparacao_classificacao_final.csv e
-% comparacao_modelos_leave_one_work_out.csv). CONFIRMAR (Carlos): os números, que o texto vem de OCR, e a
-% descrição. Se a pasta mudar de nome, mudar a última frase.
-Experimentou-se ainda uma terceira fonte, a Biblioteca Nacional Digital: 30 obras de 11 autores portugueses
-(cerca de 1,9 milhões de palavras), com o texto extraído dos PDFs digitalizados. Deixando de fora uma obra de
-cada vez, um SVM com n-gramas de caracteres obteve aí um F1-macro de 0,70, à frente das palavras e dos lemas. A
-fonte não entrou no corpus: só três dos autores coincidem com os nossos e, das suas dez obras, oito já estavam
-no corpus (as duas novas eram de Camilo, já o autor com mais excertos); o texto traz os erros do reconhecimento
-ótico de caracteres; e não acrescentava autores de outras nacionalidades. Os cadernos e os resultados estão na
-pasta \texttt{Projeto IIA/} do repositório.
+% Parágrafo escrito a 05-12-2026 (Manuel, com o Claude Code); números, origem do texto e descrição confirmados a
+% 06-12-2026 pelo Carlos, ao pé dos ficheiros de Projeto IIA/:
+%  - «30 obras de 11 autores, 1,9 milhões de palavras» = as 30 linhas de data/metadata/
+%    inventario_corpus_consolidado.csv (1 896 293 palavras), que batem certo com a contagem \w+ dos 30 .txt de
+%    data/processed/textos. Os 11 autores são as 10 pastas com nome de autor e Eça de Queirós, cujo ficheiro
+%    está na pasta genérica «textos» (duplicado em queiros_eca_de/): as dez obras dos três autores comuns são,
+%    por isso, 11 ficheiros.
+%  - texto = camada de texto dos PDFs, lida com PyMuPDF (`fitz`, `get_text`, notebook 01). Os erros do OCR
+%    foram corrigidos à mão só onde foram precisos (dicionário `correcoes_capitulos` do notebook 01).
+%  - F1-macro 0,6975 e exatidão 0,7875 do SVM de caracteres 3-5 em leave-one-work-out
+%    (results/metrics/comparacao_classificacao_final.csv), à frente das palavras (0,669 com SGD, 0,645 com SVM)
+%    e dos lemas (0,672): comparacao_modelos_leave_one_work_out.csv.
+%  - obras comuns (títulos normalizados, sem acentos nem o sufixo de ano dos ficheiros): as oito que já estão no
+%    nosso corpus têm 697 977 palavras na BNDigital e 683 027 cá; por obra, a BNDigital tem mais 7,7% a 17,8%
+%    (prefácios, anúncios e restos do OCR que a nossa limpeza tira), menos 29,9% n'O Crime do Padre Amaro,
+%    porque lá é a 1.ª edição de 1876 e cá a edição revista posterior.
+%  - as duas obras que faltam são de Camilo: A Sereia (1865, 53 393 palavras) e Aventuras de Basílio Fernandes
+%    Enxertado (1863, 51 743), 105 136 palavras no total.
+Experimentou-se ainda uma terceira fonte, a Biblioteca Nacional Digital: 30 obras de 11 autores portugueses,
+1,9 milhões de palavras, com o texto lido da camada de reconhecimento ótico dos PDFs digitalizados. Deixando de
+fora uma obra de cada vez, um SVM com n-gramas de caracteres obteve aí um F1-macro de 0,70, à frente das palavras
+e dos lemas. A fonte não entrou no corpus: só três dos seus autores coincidem com os nossos (Camilo Castelo
+Branco, Júlio Dinis e Eça de Queirós) e, das dez obras desses três, oito já estavam no corpus, com volume
+parecido (698 mil palavras contra as nossas 683 mil); as duas que faltavam, ambas de Camilo, já o autor com mais
+excertos, acrescentavam 105 mil palavras a um corpus de 7,2 milhões. Faltavam, portanto, autores de outras
+nacionalidades, e o texto traz os erros do reconhecimento ótico, corrigidos à mão só em parte. Os
+cadernos e os resultados estão na pasta \texttt{Projeto IIA/} do repositório.
 
 \subsection{Construção dos documentos e divisão}
 

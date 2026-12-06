@@ -82,10 +82,48 @@ A organização pediu respostas acionáveis. % A COMPLETAR (teste): as três con
 
 \subsection{Custo computacional}
 
-% A COMPLETAR (teste): tempo de treino e de previsão por 1 000 excertos, pico de memória e tamanho do
-% modelo guardado para cada finalista, do relatório do passo 5, e o custo de calcular os vetores do
-% BERTimbau (cerca de 57 s por 1 000 excertos na GPU usada). Terminar com uma frase sobre o que isto
-% quer dizer para a biblioteca: quantas obras por hora e o que se paga em cada opção.
+% Números de reports/classificacao_passo5.txt, corrido a 05-12-2026 no portátil do Manuel (Intel Core i7-1165G7,
+% 16 GB, Windows 11, sem GPU): é o mesmo computador e a mesma sessão das medidas da Secção 5. A mediana de uma
+% obra é de 124 excertos (reports/tabela_obras.csv), pelo que 1 000 excertos são ~8 obras. Os tempos do
+% BERTimbau na GPU (57 s/1 000 excertos; 4 216 s = 70 min para as 5 versões do corpus) e o tamanho do ficheiro
+% dos vetores (279 710 720 bytes, 86 544 vetores) vêm da corrida de 30-11-2026 de docs/colab_embeddings.md, que
+% saiu do repositório no arranjo da entrega (commit 4f208cb): `git show 9a6b419:docs/colab_embeddings.md`.
+
+A Tabela~\ref{tab:custo} mede os quatro finalistas a treinar com as 104 obras de desenvolvimento e a prever esses
+mesmos excertos, num portátil sem GPU. Os tempos dependem da máquina; o que se pode comparar são os modelos
+entre si. Treinar o modelo principal custa 47\,s e guardar 6,7\,MB, e prever mil excertos --- oito obras como a
+mediana do corpus --- custa 2\,s. O modelo de palavras e bigramas é o único cujo tamanho se nota: 93\,MB e
+523\,125 atributos, catorze vezes o dos caracteres. Os dois são triviais nesta escala. As palavras funcionais
+correm em qualquer coisa (14\,MB de pico, 200 atributos), mas no teste ficam a 0,43 de F1-macro do modelo
+principal.
+
+\begin{table}[t]
+\centering
+\caption{Custo dos quatro finalistas (SVM linear), treinados com os 13\,928 excertos de desenvolvimento e a
+prever esses mesmos excertos, num portátil sem GPU. Pico: memória usada no treino. Com o BERTimbau o custo está
+em calcular os vetores: 883\,s por 1\,000 excertos neste portátil e 57\,s numa GPU gratuita (Tesla T4, Colab);
+o modelo em si ocupa 436\,MB e não entra na tabela.}\label{tab:custo}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Representação & Treino (s) & Previsão (s/1\,000 exc.) & Pico (MB) & Modelo (MB) \\
+\midrule
+Palavras e bigramas & 15,2 & 0,55 & 560 & 93,4 \\
+Caracteres (principal) & 47,1 & 2,14 & 741 & 6,7 \\
+Palavras funcionais & 3,4 & 0,16 & 14 & 0,0 \\
+BERTimbau & 42,7 & 0,01 & 139 & 0,1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Com o BERTimbau, o classificador é o que menos custa: prever mil excertos leva 0,01\,s, mas calcular-lhes os
+vetores leva 883\,s no mesmo portátil --- uns 110\,s por obra, contra 7\,s numa GPU T4 gratuita, onde as cinco
+versões do corpus inteiro ficaram feitas em 70 minutos, e onde há que guardar os vetores (280\,MB para 86\,544
+excertos). Para a biblioteca, a escolha fica barata de um lado: com o modelo de caracteres, atribuir uma obra
+nova custa uma fração de segundo em qualquer portátil, e treiná-lo de novo com um autor a mais custa cerca de um
+minuto; com o BERTimbau, o F1-macro do teste é até um pouco mais baixo (0,846 contra 0,853) e o ganho é uma obra
+por votação (as 19, contra 18), pago em tempo de GPU. Nenhum dos modelos usa serviços pagos, pelo que o único
+custo é o tempo de máquina.
 
 \subsection{O que fica por responder}
 
