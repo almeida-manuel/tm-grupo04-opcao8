@@ -48,7 +48,7 @@ Os scripts estão na raiz, pela ordem do pipeline; cada um lê o corpus e escrev
 
 Outras pastas: `tests/` (testes, `pytest -q`), `artigo/` (LaTeX, modelo LNCS), `docs/` (fontes dos dados, validação
 das obras, guia do Colab, folha de estudo da classificação, registo do uso de IA), `reports/LEIA-ME.md` (o que é
-cada relatório e se está atual), `apresentacao/` (diapositivos da apresentação, com notas do orador). Com `make`: `make tudo` corre os passos 1, 2, 3 e 5 por ordem.
+cada relatório e se está atual), `apresentacao/` (diapositivos da apresentação). Com `make`: `make tudo` corre os passos 1, 2, 3 e 5 por ordem.
 
 A pasta `Projeto IIA/` guarda uma tentativa anterior, posta de lado, de juntar obras da Biblioteca Nacional
 Digital (cadernos e resultados; ver a secção «Dados» do artigo). Não faz parte do pipeline nem dos resultados.
