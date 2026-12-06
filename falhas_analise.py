@@ -66,17 +66,19 @@ def main() -> int:
     print(f"teste: {n_teste} excertos, {n_obras} obras, {n_errados} errados "
           f"({100 * n_errados / n_teste:.1f} %)")
     for nome, (f30, c30, err, cer) in cats.items():
-        acima = err / (err + cer)
-        abaixo = (n_errados - err) / ((n_teste - err - cer))
-        print(f"  {nome:<12} 30 falhas {f30} | 30 certos {c30} | errados {err} | certos {cer}"
-              f" | taxa de erro acima da mediana {100 * acima:.1f} %, abaixo {100 * abaixo:.1f} %"
-              if nome in ("ortografia", "zzz") else
-              f"  {nome:<12} 30 falhas {f30} | 30 certos {c30} | errados {err} | certos {cer}")
+        base = f"  {nome:<12} 30 falhas {f30} | 30 certos {c30} | errados {err} | certos {cer}"
+        if nome in ("ortografia", "zzz"):
+            # a categoria é «acima da mediana»: a taxa de erro nesse estrato, e a do estrato abaixo
+            acima = err / (err + cer)
+            abaixo = (n_errados - err) / (n_teste - err - cer)
+            base += (f" | taxa de erro acima da mediana {100 * acima:.1f} %, "
+                     f"abaixo {100 * abaixo:.1f} %")
+        print(base)
 
-    cfg = yaml.safe_load(open("corpus.yaml", encoding="utf-8"))
+    cfg = yaml.safe_load(RELATORIOS.parent.joinpath("corpus.yaml").read_text(encoding="utf-8"))
     paises = {a["key"]: a.get("country", "?") for a in cfg["authors"]}
     nomes = {a["name"]: a["key"] for a in cfg["authors"]}
-    obras = pd.read_csv(OBRAS)
+    obras = pd.read_csv(OBRAS, encoding="utf-8")
     obras["key"] = obras["autor"].map(nomes)
     obras["fonte"] = obras["id"].map(fonte)
     dev, tes = obras[obras["split"] != "teste"], obras[obras["split"] == "teste"]
@@ -96,23 +98,24 @@ def main() -> int:
     por_obra = p.groupby(["obra", "key"])["errado"].agg(["size", "sum"])
     por_obra["taxa"] = 100 * por_obra["sum"] / por_obra["size"]
     ruins = por_obra[por_obra["taxa"] >= 20]
-    print(f"\nobras com pelo menos um erro: {int((por_obra['sum'] > 0).sum())} de {n_obras}; sem erro: "
-          f"{', '.join(por_obra[por_obra['sum'] == 0].index.get_level_values(0))}")
+    print(f"\nobras com pelo menos um erro: {int((por_obra['sum'] > 0).sum())} de {n_obras}; "
+          f"sem erro: {', '.join(por_obra[por_obra['sum'] == 0].index.get_level_values(0))}")
     print(f"obras com >= 20 % de excertos errados: {len(ruins)} "
-          f"({int(ruins['size'].sum())} excertos, {100 * ruins['size'].sum() / n_teste:.0f} % do teste), "
-          f"com {int(ruins['sum'].sum())} dos {n_errados} erros "
-          f"({100 * ruins['sum'].sum() / n_errados:.0f} %)")
+          f"({int(ruins['size'].sum())} excertos, "
+          f"{100 * ruins['size'].sum() / n_teste:.0f} % do teste), com {int(ruins['sum'].sum())} "
+          f"dos {n_errados} erros ({100 * ruins['sum'].sum() / n_errados:.0f} %)")
     print(f"pior obra: {int(por_obra['sum'].max())} erros "
           f"({100 * por_obra['sum'].max() / n_errados:.0f} % de todos os erros)")
 
     # 3 -- linha de referência para a categoria «país»
     autores = list(paises)
-    ao_acaso = p["key"].map({a: sum(paises[b] != paises[a] for b in autores if b != a) / (len(autores) - 1)
-                             for a in autores}).mean()
+    outro_outro_pais = {a: sum(paises[b] != paises[a] for b in autores if b != a) / (len(autores) - 1)
+                        for a in autores}
+    ao_acaso = p["key"].map(outro_outro_pais).mean()
     cruzados = int((p["key"].map(paises) != p["previsto"].map(paises)).sum())
     print(f"\npaís: {cruzados} erros atravessam a fronteira "
-          f"({100 * cruzados / n_errados:.0f} % dos erros); um autor errado sorteio entre os outros 18 "
-          f"daria {100 * ao_acaso:.0f} %")
+          f"({100 * cruzados / n_errados:.0f} % dos erros); um autor errado sorteio "
+          f"entre os outros {len(autores) - 1} daria {100 * ao_acaso:.0f} %")
 
     # 2 -- estratos medidos no autor verdadeiro
     def estrato(nome, mascara, sub=None):
@@ -138,14 +141,24 @@ def main() -> int:
                       f"{r['kind']}/{dom_tipo.get(k)}) {' '.join(marcas)}: {e}/{n} errados "
                       f"({100 * e / n:.0f} %)")
 
+    # a ortografia antiga por fonte: é a cara visível da fonte no texto ORIGINAL (obras.csv)
+    print()
+    for fnt, g in tes.groupby("fonte"):
+        print(f"obras de teste no {fnt}: {len(g)}, ortografia antiga no texto original "
+              f"{g['arcaico_por_mil_antes'].mean():.1f} por mil "
+              f"(de {g['arcaico_por_mil_antes'].min():.1f} a {g['arcaico_por_mil_antes'].max():.1f}), "
+              f"depois da normalização {g['arcaico_por_mil_depois'].mean():.1f}")
+
     # 4 -- os dois modelos juntos
     emb = p[col_emb] != p["key"]
     fun = p[col_fun] != p["key"]
-    print(f"\ndos {n_errados} erros do modelo principal, o BERTimbau erra também "
-          f"{int((emb & p['errado']).sum())} ({100 * (emb & p['errado']).sum() / n_errados:.0f} %) e o das "
-          f"palavras funcionais {int((fun & p['errado']).sum())} "
-          f"({100 * (fun & p['errado']).sum() / n_errados:.0f} %); o BERTimbau erra sozinho "
-          f"{int((emb & ~p['errado']).sum())} excertos e o principal sozinho {int((~emb & p['errado']).sum())}")
+    err = p["errado"]
+    tambem, so_emb, so_main = int((emb & err).sum()), int((emb & ~err).sum()), int((~emb & err).sum())
+    n_fun = int((fun & err).sum())
+    print(f"\ndos {n_errados} erros do modelo principal, o BERTimbau erra também {tambem} "
+          f"({100 * tambem / n_errados:.0f} %) e o das palavras funcionais {n_fun} "
+          f"({100 * n_fun / n_errados:.0f} %); o BERTimbau erra sozinho {so_emb} excertos "
+          f"e o principal sozinho {so_main}")
     acordo = p["previsto"] == p[col_emb]
     n_ac, n_des = int(acordo.sum()), int((~acordo).sum())
     print(f"os dois concordam em {n_ac} excertos ({100 * n_ac / n_teste:.1f} %), certos em "
