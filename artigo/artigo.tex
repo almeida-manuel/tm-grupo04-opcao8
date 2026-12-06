@@ -113,8 +113,8 @@ elaboração deste trabalho, e declaram conhecer e respeitar o Código de Condut
 
 \section{Declaração de utilização de assistentes de IA}\label{sec:ia}
 % RASCUNHO reescrito com o Claude Code a 05-12-2026 a partir dos dois registos (Manuel e Carlos), a rever pelo
-% grupo. Usos do Domingos acrescentados a 06-12 a partir de clustering/prompt_reconstrucao_classe.txt.
-% A COMPLETAR: David (ferramentas e usos), também em docs/registo_uso_ia.md.
+% grupo. Usos do Domingos acrescentados a 06-12 a partir de clustering/prompt_reconstrucao_classe.txt; usos do
+% David acrescentados a 06-12 a partir do texto que ele enviou (também em docs/registo_uso_ia.md).
 
 \textbf{Ferramentas e usos.} O grupo usou o assistente Claude (Anthropic), primeiro na conversa e depois
 através do Claude Code, com acesso ao repositório. Foi usado sobretudo para escrever e corrigir código e para
@@ -130,7 +130,9 @@ No agrupamento usou-se também o Copilot no VS Code, para reorganizar duas funç
 elementos (a escolha do número de grupos do KMeans pela silhueta e a curva das distâncias ao $k$-ésimo vizinho
 para o \emph{eps} do DBSCAN) na classe \texttt{ClusterComparison}, que junta o KMeans, o DBSCAN e o HDBSCAN e as
 métricas de avaliação; o pedido feito ao assistente está em \texttt{clustering/prompt\_reconstrucao\_classe.txt}.
-% A COMPLETAR (David): se e como usou assistentes na classificação.
+Na classificação, o Claude foi usado também pelo elemento responsável para adaptar o \texttt{classificacao.py}
+ao corpus alargado (validação por obra com \texttt{StratifiedGroupKFold}, F1 por país e por fonte) e para rever
+os resultados de desenvolvimento; os números foram conferidos nos relatórios em \texttt{reports/}.
 O assistente propôs várias opções de método (por exemplo, o marcador \texttt{ZZZ}, a versão do texto sem
 acentos e o sorteio das falhas analisadas); as decisões foram do grupo e estão datadas em
 \texttt{docs/estado.md}. Das obras de teste, o assistente só viu o início, o fim e as contagens, e não viu
@@ -144,7 +146,9 @@ sistemas. O grupo deu por isso ao validar à mão o fim de \emph{O Primo Bazilio
 script foi corrigido e o corpus reconstruído. Outro caso: para o Trabalho relacionado, o assistente propôs
 referências com DOI escritas de memória, e três estavam erradas (uma DOI de outro artigo, uma inexistente e
 autores mal escritos); o grupo deu por isso porque nenhuma referência entra no \texttt{referencias.bib} sem
-passar pela verificação na Crossref (\texttt{artigo/verificar\_referencias.py}). A regra que fica: números,
+passar pela verificação na Crossref (\texttt{artigo/verificar\_referencias.py}). Um terceiro, de método: o
+assistente previu que os vetores do BERTimbau iam captar o tema e não o estilo, e os resultados mostraram o
+contrário: no corpus inicial, um F1-macro de 0,823 contra 0,827 dos n-gramas de caracteres. A regra que fica: números,
 referências e nomes de obras citam-se dos ficheiros gerados ou da fonte primária, nunca da memória do
 assistente.
 
