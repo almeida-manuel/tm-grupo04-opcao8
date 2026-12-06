@@ -1,264 +1,87 @@
 % RASCUNHO escrito com o Claude Code a 01-12-2026, a rever pelo grupo.
-% IMPORTANTE: as categorias desta secção (em `falhas.py`) foram fixadas a 01-12-2026 e a regra de escolha
-% das falhas a 05-12-2026, ambas antes de o teste final ter sido corrido, quando `reports/previsoes_teste.csv`
-% ainda não existia.
-% Assim a análise não pode ser ajustada ao que as falhas mostram. Tudo o que depende dos números estava marcado
-% «A COMPLETAR (teste)». Os factos vêm de `python falhas.py` (reports/falhas_teste.txt) e de
-% `python falhas_analise.py` (reports/falhas_analise.txt), que acrescenta as contagens que o falhas.py não faz:
-% estratos de fonte e de género medidos no autor VERDADEIRO (as categorias do falhas.py comparam com o previsto),
-% a linha do acaso para a categoria «país», a sobreposição em todos os errados e as taxas de erro dentro e fora
-% das medianas. Escrevido a 06-12-2026, depois do teste.
-% Números usados, para não ter de abrir os relatórios: 358 errados de 3 196 (11,2 %) em 17 das 19 obras; 7 obras
-% com >= 20 % de excertos errados levam 289 dos 358 erros (81 %); A Normalista sozinha leva 97 (27 %).
+% Categorias (falhas.py) fixadas a 01-12-2026 e regra de escolha a 05-12-2026, antes do teste.
+% Números: reports/falhas_teste.txt (python falhas.py) e reports/falhas_analise.txt (python falhas_analise.py).
+% Encurtada a 06-12-2026 para o limite de 25 páginas; nenhum número mudou.
 
 \section{Discussão}\label{sec:discussao}
 
 \subsection{Como as falhas foram escolhidas}\label{sec:escolha-falhas}
 
-O teste final é corrido uma única vez, com os modelos aprovados pelo grupo. Depois disso,
-\texttt{falhas.py} lê \texttt{reports/previsoes\_teste.csv} e escolhe as 30 falhas analisadas com uma
-regra escrita antes do teste: um sorteio, com a semente fixa do projeto, entre todos os excertos em que o
-modelo principal errou. Como linha de referência, sorteiam-se da mesma maneira 30 excertos certos. Não é
-uma escolha a olho nu: nenhuma falha pode ser escolhida por ser interessante, cada uma tem a mesma
-probabilidade de entrar, e o sorteio repete-se igual em qualquer computador. A primeira versão da regra
-tomava as 30 primeiras falhas por ordem do identificador do excerto. Foi trocada antes do teste porque essa
-ordem junta os excertos de cada obra e põe à frente as obras do Wikisource. As 30 falhas viriam de uma ou
-duas obras e enviesariam as categorias de país e de fonte.
-% Escrito a 06-12-2026 com os números do teste (reports/falhas_teste.txt e reports/falhas_analise.txt).
-O modelo principal errou 358 dos 3\,196 excertos do teste (11,2\,\%), distribuídos por 17 das 19 obras: as 30
-sorteadas são uma em doze das falhas. Nada do que se diz delas se diz sem olhar para os 358 errados e para os
-2\,838 certos, que o relatório traz ao lado das 30 e das 30.
-
-Cada falha é classificada nas categorias da Tabela~\ref{tab:falhas}. As categorias não são
-exclusivas: uma falha pode ter três. O objetivo não é arranjar desculpas, é saber o que mudar.
+Depois do teste, o \texttt{falhas.py} sorteia, com a semente fixa do projeto, 30 dos excertos em que o modelo
+principal errou e 30 excertos certos como linha de referência. A regra e as categorias da
+Tabela~\ref{tab:falhas} foram escritas antes do teste, pelo que nenhuma falha é escolhida por ser
+interessante. As categorias não são exclusivas. Como 30 é pouco para comparar proporções, cada categoria é
+medida também em todos os 358 excertos errados e nos 2\,838 certos. Na primeira versão do \texttt{falhas.py}
+a linha de referência dava sempre zero; corrigimo-lo a 05-12-2026, já depois do teste, sem mudar categorias,
+cortes nem sorteio.
 
 \begin{table}[t]
 \centering
-\caption{Categorias de falha, fixadas a 01-12-2026 antes de abrir o teste. A ortografia antiga é medida
-no texto original da edição; os nomes e \texttt{ZZZ}, no texto principal (normalizado, com \texttt{ZZZ}
-e sem acentos); o resto compara o excerto com o autor previsto. Valores exatos em
-\texttt{falhas.py}.}\label{tab:falhas}
+\caption{Categorias de falha, fixadas a 01-12-2026 antes de abrir o teste (valores exatos em
+\texttt{falhas.py}).}\label{tab:falhas}
 \small
-\begin{tabular}{@{}p{2.4cm}p{5.3cm}p{4.2cm}@{}}  % soma 11,9 cm: cabe na largura do texto (12,2 cm)
+\begin{tabular}{@{}p{2.6cm}p{9.2cm}@{}}
 \toprule
-Categoria & Como se mede no excerto & O que significaria ser frequente \\
+Categoria & Como se mede no excerto \\
 \midrule
-País & o autor previsto é do outro país (Portugal ou Brasil) & o modelo usa a variante do português,
-não o autor \\
-Fonte & o excerto vem de uma fonte (Gutenberg, Wikisource) diferente da fonte com mais obras do autor
-previsto & aprendeu a fonte, não o autor \\
-Tipo de obra & o género da obra (romance, contos) difere do género com mais obras do autor previsto &
-aprendeu o género que um autor costuma escrever, não o estilo \\
-Obra & 50 \% ou mais dos excertos dessa obra estão mal previstos & é a obra que falha, não o autor:
-perder uma obra não é perder o autor \\
-Comprimento & menos de 250 ou mais de 500 palavras & excertos fora da medida habitual deixam de ter
-estilo suficiente \\
-Ortografia antiga & formas arcaicas por mil palavras acima da mediana do teste & a normalização não
-chegou para uniformizar a edição \\
-Nomes e \texttt{ZZZ} & ocorrências de \texttt{ZZZ} por mil palavras acima da mediana do teste & ainda havia
-pistas de conteúdo, ou a obra é muito cheia de nomes \\
+País & o autor previsto é do outro país \\
+Fonte & a fonte do excerto não é a dominante do autor previsto \\
+Tipo de obra & o género (romance, contos) não é o dominante do autor previsto \\
+Obra & 50\,\% ou mais dos excertos da obra estão errados \\
+Comprimento & menos de 250 ou mais de 500 palavras \\
+Ortografia antiga & formas arcaicas por mil palavras (texto original) acima da mediana do teste \\
+Nomes e \texttt{ZZZ} & \texttt{ZZZ} por mil palavras acima da mediana do teste \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Duas comparações completam a tabela. A primeira é a sobreposição: quantas das 30 falhas do modelo
-principal são também falhas dos outros modelos levados ao teste (a lista \texttt{MODELOS\_TESTE}:
-representações diferentes do mesmo texto, na mesma máquina). Falhas comuns a representações tão
-diferentes são as duras, e são elas que dizem o que falta. A segunda é a
-linha de referência: as mesmas categorias medidas em 30 excertos \emph{certos}, escolhidos pela mesma
-regra, para saber se uma categoria é mesmo um fator de erro ou só uma característica do corpus.
-% Frase acrescentada a 05-12-2026 (Manuel, com o Claude Code) com a correção do falhas.py; rever (Carlos).
-Na primeira versão do \texttt{falhas.py}, as categorias só se mediam nos excertos errados, e a linha de
-referência dava sempre zero. Demos por isso ao ler o primeiro relatório, já depois do teste, e corrigimos a
-05-12-2026: as categorias passaram a medir-se em todos os excertos de teste, e cada uma compara-se também com
-todos os errados e todos os certos do teste. As categorias, os cortes e os excertos sorteados ficaram iguais.
-% Escrevido a 06-12-2026 com os números do teste. As duas comparações são medidas em TODOS os excertos,
-% não só nos 30 sorteados: 30 é pouco para comparar proporções (uma categoria com 2 em 30 e outra com 2 em 30
-% não dizem nada), e o falhas_teste.txt já traz as colunas «358 errados» e «2 838 certos».
-A sobreposição, medida nos 358 excertos que o modelo principal errou e não só nos 30, diz que as falhas não
-são partilhadas: o BERTimbau erra também 160 desses excertos (45\,\%) e o modelo de palavras funcionais 255
-(71\,\%) --- este último era o mais parecido à partida, porque é a mesma máquina com menos vocabulário. Mas o
-BERTimbau tem 248 excertos errados que o modelo principal acertou, mais do que os erros que os dois têm em
-comum, e é por isso que a votação por obra separa os dois modelos numa única obra, \emph{A Normalista}.
-
-A linha de referência, com os mesmos cortes aplicados aos 2\\,838 excertos certos, é o que permite dizer se uma
-categoria distingue erros de acertos ou só descreve o corpus. Só duas distinguem: a obra (27 \\% dos errados
-contra 2 \\% dos certos) e a fonte (19 \\% contra 3 \\%). As outras cinco ficam coladas: a ortografia antiga
-está em 42 \\% dos errados e 51 \\% dos certos, os \\texttt{ZZZ} em 41 \\% e 51 \\%, o género em 18 \\% e
-16 \\%, o comprimento aparece num só excerto errado, e o país não tem linha de referência possível (num excerto
-certo o previsto é o verdadeiro, pelo que a linha dá 0 por construção --- ver Secção~\ref{sec:escolha-falhas}).
 
 \subsection{O que as falhas mostram}
 
-% Escrevido a 06-12-2026, depois do teste. Um parágrafo por categoria, por ordem da Tabela~\ref{tab:falhas}.
-% Os exemplos são os do sorteio determinístico de reports/falhas_teste.txt (identificador do excerto à frente),
-% não foram escolhidos por serem bonitos. As taxas dentro/fora de cada estrato vêm de reports/falhas_analise.txt.
-\emph{Obra} --- as 30 falhas sorteadas caem em obras muito desiguais, e o relatório do \texttt{falhas.py} põe
-isso à frente de tudo: \emph{A Normalista} falha em 97 dos seus 141 excertos (68,8\,\%) e sozinha leva 27\,\%
-de todos os erros do teste; \emph{A Capital Federal} e \emph{A Lenda da Meia-Noite} falham em 36\,\% e
-34\,\% dos excertos; \emph{Dom Casmurro} e \emph{Numa e a Ninfa} não falham em nenhum. Sete
-obras com vinte ou mais por cento de excertos errados concentram 289 dos 358 erros (81\,\%), com 26\,\% dos
-excertos do teste. A categoria foi desenhada para dizer «é a obra que falha, não o autor», e numa das obras
-confirma-se: os cinco exemplos de \emph{A Normalista} das 30 falhas são todos previsões de Aluísio Azevedo, um
-brasileiro do Naturalismo vizinho do Caminha, e a votação dos 141 excertos dá exatamente esse autor --- a obra
-não é um caso perdido ao acaso, é um autor com duas obras de treino (175 excertos) a ser engolido pelo autor
-com dez (1\,677).
+O modelo principal errou 358 dos 3\,196 excertos de teste (11,2\,\%), e os erros não se espalham. Sete obras
+com 20\,\% ou mais de excertos errados levam 81\,\% dos erros; \emph{A Normalista} sozinha leva 27\,\%, a maioria
+atribuída a Aluísio Azevedo, um naturalista brasileiro com dez obras de treino contra duas do Caminha.
+82\,\% dos erros vêm dos 11 autores com três ou menos obras de desenvolvimento: é o desequilíbrio do corpus
+(Secção~\ref{sec:dados}) a aparecer onde era esperado.
 
-Antes das categorias, uma conta que não está no relatório do \texttt{falhas.py} e condiciona todas as outras
-(\texttt{falhas\_analise.py}): os erros não se espalham pelos 19 autores. Vão sobretudo para seis --- Aluísio
-Azevedo 93, Camilo 50, Eça 50, Lima Barreto 28, Alencar 20 e Machado de Assis 19, que são 73\,\% dos 358 --- e
-vêm de quem tem pouco treino: 293 erros (82\,\%) são de autores com três ou menos obras de desenvolvimento,
-que são 11 autores e 27 das 104 obras com que tudo foi treinado. Não é o modelo a trocar as letras a
-autores próximos por acaso: é o desequilíbrio do corpus (Secção~\ref{sec:dados}) a aparecer no sítio onde era
-esperado.
-
-\emph{País} --- dos 358 erros, 78 (22\,\%) atravessam a fronteira, contra os 53\,\% que daria um autor errado
-sorteado entre os outros 18, e 280 ficam dentro do mesmo país. Nas 30 falhas sorteadas a categoria aparece 7
-vezes --- a terceira mais frequente, depois da ortografia antiga (17) e dos \texttt{ZZZ} (9) ---; os exemplos
-mostram o sentido: \emph{A Capital
-Federal}, do Coelho Neto, vai para Camilo (70121-0000), para Eça (70121-0039 e 70121-0083) e para Pimentel
-(70121-0044), e \emph{A Fallencia}, da Júlia Lopes, vai para Eça (69229-0131) e para Camilo (69229-0147). É o
-contrário do que a categoria foi desenhada para apanhar: não é o português brasileiro a ser lido como
-europeu --- é um autor brasileiro com duas obras de treino a ir parar aos portugueses com mais obras no
-conjunto de desenvolvimento, Camilo com vinte e Eça com oito. O F1-macro por país (0,904 em Portugal, 0,825 no
-Brasil, Secção~\ref{sec:teste}) conta o mesmo.
-
-\emph{Fonte e tipo de obra} --- estas duas categorias comparam o excerto com o autor \emph{previsto}, que é
-frequentemente errado, por isso medem-se de novo contra o autor verdadeiro (\texttt{falhas\_analise.py}). A
-fonte distingue: dos 128 excertos de teste que vêm de uma fonte diferente da fonte com mais obras do seu autor
-verdadeiro, 42 estão errados (32,8\,\%), contra 10,3\,\% nos restantes --- e 5,7\,\% nos excertos dentro da
-fonte dominante dos mesmos autores com obras nas duas fontes. Não é, porém, um efeito de fonte espalhado pelo
-corpus: são exatamente duas obras, \emph{A Capital Federal} (36\,\% de erros) e \emph{Cinco Minutos}
-(23,5\,\%, com 34 excertos), e na primeira os erros vão quase todos para autores portugueses, pelo que fonte e
-«autor pouco representado» não se separam aqui. O género, esse, não distingue nada: as obras fora do género
-dominante do autor falham em 3,9\,\% dos excertos e as dentro do género em 12,4\,\%. Dos cinco exemplos
-sorteados com esta categoria, dois são do Teixeira de Queirós --- \emph{Comedia do Campo III} vai para Camilo
-(63034-0040) e para Júlio Dinis (63034-0088) --- e noutro é o próprio Teixeira que serve de resposta errada a
-um excerto de \emph{A Fallencia} (69229-0150): o que se confunde é o tom oitocentista português, não o formato
-de romance ou coletânea. O \emph{comprimento} não chega a ser categoria: um errado em 358 tem menos de 250 ou
-mais de 500 palavras, porque os cortes da construção não deixam cauda para a categoria apanhar --- o alvo eram
-400 palavras e o corpus todo vai das 203 às 614 (\texttt{reports/caracterizacao.txt}).
-
-\emph{Ortografia antiga e nomes} --- são as duas categorias que mais aparecem nas 30 falhas (17 e 9) e é por
-isso que é preciso ler a linha de referência ao pé: 15 e 19 nos 30 certos, 42\,\% e 41\,\% nos 358 errados,
-51\,\% e 51\,\% nos 2\,838 certos. Postos os excertos todos dentro e fora da mediana do teste (40,7 formas
-arcaicas e 29,3 \texttt{ZZZ} por mil palavras), a taxa de erro é \emph{menor} acima da mediana: 9,5\,\% contra
-12,9\,\% na ortografia e 9,1\,\% contra 13,3\,\% nos \texttt{ZZZ}. O exemplo 69229-0150 (\emph{A Fallencia},
-47,7 arcaicos por mil, previsto Teixeira de Queirós em vez de Júlia Lopes) é uma falha com a categoria, mas o
-mesmo acontece a 1\,446 excertos certos. As duas pistas, portanto, não explicam os erros do teste, e isto vai
-na direção da ablação (Secção~\ref{sec:res-ablacao}): o modelo não vive das formas arcaicas nem dos nomes, e
-sem eles até rende mais. Há uma razão a mais para não separar as duas coisas no nosso teste: a ortografia
-quase coincide com a fonte. As 13 obras de teste do Projeto Gutenberg têm uma média de 47,7 formas arcaicas
-por mil no texto original (de 10,9 a 64,2) e as 6 do Wikisource 1,1 (de 0,4 a 2,9) --- depois da normalização
-ficam em 0,9 e 0,1 (\texttt{reports/obras.csv}, lido pelo \texttt{falhas\_analise.py}); com a mediana do teste
-posta em 40,7, a categoria «ortografia antiga» é, quase obra a obra, a categoria «fonte».
+Só 22\,\% dos erros atravessam a fronteira entre países, contra 53\,\% se o autor errado fosse sorteado entre
+os outros 18. A fonte distingue: os
+excertos de uma fonte diferente da dominante do autor verdadeiro erram 32,8\,\%, contra 10,3\,\%. Mas são só
+duas obras (\emph{A Capital Federal} e \emph{Cinco Minutos}), e aí fonte e autor pouco representado não se
+separam. O género não distingue (3,9\,\% de erro fora do género dominante, 12,4\,\% dentro). A ortografia
+antiga e os \texttt{ZZZ} aparecem em muitas falhas (17 e 9 das 30), mas também nos certos, e a taxa de erro é
+\emph{menor} acima da mediana (9,5\,\% contra 12,9\,\% e 9,1\,\% contra 13,3\,\%): estas pistas não explicam
+os erros, o que concorda com a ablação (Secção~\ref{sec:res-ablacao}).
 
 \subsection{Três conclusões para a biblioteca}
 
-A organização pediu respostas acionáveis. % Escrevido a 06-12-2026; as três vêm das contas desta secção e das
-% Tabelas~\ref{tab:custo} e~\ref{tab:teste}. A terceira é a que não se sustenta, e diz-se.
-Três, por ordem do que vale mais.
-
 \begin{enumerate}
-\item \textbf{Usar a concordância de dois modelos como bandeira de confiança, e decidir por obra, não por
-excerto.} Onde o modelo principal e o BERTimbau concordam --- 2\,650 excertos, 82,9\,\% do teste --- o
-principal acerta 97,7\,\%; onde discordam --- 546 excertos, 17,1\,\% --- acerta 45,4\,\%. E uma obra só deve
-ser atribuída pela votação dos seus excertos: a exatidão por excerto é 0,888, mas a votação acerta 18 das 19
-obras (19 das 19 com o BERTimbau). O que a biblioteca tem de fazer: correr os dois classificadores em vez de
-um e reservar para um curador as obras em que eles discordam. Não custa máquina --- os dois somam 90\,s de
-treino e 6,8\,MB guardados (Tabela~\ref{tab:custo}) --- e não custa gente: é uma fila de obras, não de
-excertos.
-\item \textbf{Meter o esforço em obras, não em limpar o texto.} 82\,\% dos erros vêm dos 11 autores com três
-ou menos obras de desenvolvimento, seis dos quais com exatamente duas. Ao contrário, as duas pistas que dava
-vontade de limpar não explicam erros nenhuns: a taxa de erro é 9,5\,\% acima da mediana da ortografia antiga
-e 12,9\,\% abaixo, e 9,1\,\% acima da mediana dos \texttt{ZZZ} e 13,3\,\% abaixo. O que a biblioteca tem de
-fazer: trazer mais uma ou duas obras de quem já está no corpus antes de acrescentar autores novos, começando
-por Adolfo Caminha, Ana de Castro Osório, Teixeira de Queirós, Fialho de Almeida, Pinheiro Chagas e Júlia
-Lopes, e continuar a tratar as obras destes autores como baixa confiança.
-\item \textbf{A conclusão que não se sustenta: o medo da fonte.} Entrámos nisto a recear que o modelo
-aprendesse a edição em vez do autor, e os números não sustentam esse medo como risco médio do corpus: no
-desenvolvimento, a fonte minoritária vale 0,807 de exatidão e a maioritária 0,804; no teste, a categoria
-«fonte» aparece em 19\,\% dos erros e em 3\,\% dos certos, mas os 128 excertos fora da fonte dominante do seu
-autor vêm de duas obras, e a ortografia --- a cara visível da fonte neste corpus, 47,7 formas arcaicas por mil
-no Gutenberg contra 1,1 no Wikisource --- sai até \emph{melhor} nos estratos. O que a biblioteca tem de fazer
-é o inverso do que se poderia recear: manter as duas fontes e não gastar esforço a uniformizar grafias. O que
-fica por medir é a situação contrária, e é ela o risco verdadeiro: um fundo digital com uma única fonte e uma
-única ortografia, onde nada disto se pode verificar.
+\item \textbf{Usar a concordância de dois modelos como sinal de confiança e decidir por obra.} Os erros são pouco
+partilhados (o BERTimbau erra só 45\,\% dos 358). Onde o modelo principal e o BERTimbau concordam (82,9\,\% do teste), o principal acerta 97,7\,\%; onde discordam, 45,4\,\%. A
+votação por obra acerta 18 das 19 obras, contra 0,888 de exatidão por excerto. As obras em que os modelos
+discordam vão para um curador.
+\item \textbf{Investir em obras, não em limpar mais o texto.} 82\,\% dos erros vêm dos autores com três ou
+menos obras de desenvolvimento, e a ortografia e os nomes não explicam os erros. A biblioteca deve juntar uma
+ou duas obras a esses autores antes de acrescentar autores novos, começando por Caminha, Osório, Teixeira de
+Queirós, Fialho, Chagas e Júlia Lopes.
+\item \textbf{O receio da fonte não se confirma no corpus.} No desenvolvimento, a fonte minoritária tem 0,807
+de exatidão e a maioritária 0,804; no teste, o efeito vem de duas obras. Podem manter-se as duas fontes sem
+uniformizar grafias. Fica por medir um fundo com uma só fonte e uma só ortografia.
 \end{enumerate}
-
 
 \subsection{Custo computacional}
 
-% Números de reports/classificacao_passo5.txt, corrido a 05-12-2026 no portátil do Manuel (Intel Core i7-1165G7,
-% 16 GB, Windows 11, sem GPU): é o mesmo computador e a mesma sessão das medidas da Secção 5. A mediana de uma
-% obra é de 124 excertos (reports/tabela_obras.csv), pelo que 1 000 excertos são ~8 obras. Os tempos do
-% BERTimbau na GPU (57 s/1 000 excertos; 4 216 s = 70 min para as 5 versões do corpus) e o tamanho do ficheiro
-% dos vetores (279 710 720 bytes, 86 544 vetores) vêm da corrida de 30-11-2026 de docs/colab_embeddings.md, que
-% saiu do repositório no arranjo da entrega (commit 4f208cb): `git show 9a6b419:docs/colab_embeddings.md`.
+Num portátil sem GPU (passo~5 do \texttt{classificacao.py}), o modelo principal treina em 47\,s,
+ocupa 6,7\,MB e prevê mil excertos (cerca de oito obras) em 2\,s. Com o BERTimbau, o custo está nos vetores:
+883\,s por mil excertos na CPU e 57\,s numa GPU T4 gratuita. O BERTimbau não é melhor no F1-macro do teste (0,846
+contra 0,853): entra só como segundo modelo de confiança.
 
-A Tabela~\ref{tab:custo} mede os quatro finalistas a treinar com as 104 obras de desenvolvimento e a prever esses
-mesmos excertos, num portátil sem GPU. Os tempos dependem da máquina; o que se pode comparar são os modelos
-entre si. Treinar o modelo principal custa 47\,s e guardar 6,7\,MB, e prever mil excertos --- oito obras como a
-mediana do corpus --- custa 2\,s. O modelo de palavras e bigramas é o único cujo tamanho se nota: 93\,MB e
-523\,125 atributos, catorze vezes o dos caracteres. Os dois são triviais nesta escala. As palavras funcionais
-correm em qualquer coisa (14\,MB de pico, 200 atributos), mas no teste ficam a 0,43 de F1-macro do modelo
-principal.
 
-\begin{table}[t]
-\centering
-\caption{Custo dos quatro finalistas (SVM linear), treinados com os 13\,928 excertos de desenvolvimento e a
-prever esses mesmos excertos, num portátil sem GPU. Pico: memória usada no treino. Com o BERTimbau o custo está
-em calcular os vetores: 883\,s por 1\,000 excertos neste portátil e 57\,s numa GPU gratuita (Tesla T4, Colab);
-o modelo em si ocupa 436\,MB e não entra na tabela.}\label{tab:custo}
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Representação & Treino (s) & Previsão (s/1\,000 exc.) & Pico (MB) & Modelo (MB) \\
-\midrule
-Palavras e bigramas & 15,2 & 0,55 & 560 & 93,4 \\
-Caracteres (principal) & 47,1 & 2,14 & 741 & 6,7 \\
-Palavras funcionais & 3,4 & 0,16 & 14 & 0,0 \\
-BERTimbau & 42,7 & 0,01 & 139 & 0,1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Com o BERTimbau, o classificador é o que menos custa: prever mil excertos leva 0,01\,s, mas calcular-lhes os
-vetores leva 883\,s no mesmo portátil --- uns 110\,s por obra, contra 7\,s numa GPU T4 gratuita, onde as cinco
-versões do corpus inteiro ficaram feitas em 70 minutos, e onde há que guardar os vetores (280\,MB para 86\,544
-excertos). Para a biblioteca, a escolha fica barata de um lado: com o modelo de caracteres, atribuir uma obra
-nova custa uma fração de segundo em qualquer portátil, e treiná-lo de novo com um autor a mais custa cerca de um
-minuto; com o BERTimbau, o F1-macro do teste é até um pouco mais baixo (0,846 contra 0,853) e o ganho é uma obra
-por votação (as 19, contra 18), pago em tempo de GPU. Nenhum dos modelos usa serviços pagos, pelo que o único
-custo é o tempo de máquina.
 
 \subsection{O que fica por responder}
 
-O autor de teste com pior resultado é Adolfo Caminha, com um F1 de 0,476 (Tabela~\ref{tab:teste-autores}), e a
-sua obra é o único caso em que a votação perde o autor: \emph{A Normalista} tem 31\,\% dos excertos certos e
-Aluísio Azevedo leva a obra com 64 votos em 141. Não é um caso perdido ao acaso, e não é perdido de todo: o
-BERTimbau acerta 58\,\% dos mesmos excertos e dá-lhe o autor certo com 82 votos, e as palavras funcionais fazem o
-mesmo com 53\,\% e 75 votos (Secção~\ref{sec:teste}); as duas categorias
-que a obra tem nas falhas sorteadas --- \emph{obra} e \texttt{ZZZ} --- dizem que o problema é a obra estar
-sozinha no treino, não o texto não ter estilo. O que falta para fechar o caso é o mesmo que falta ao corpus: a
-terceira obra do Caminha.
-
-Ficam quatro perguntas por responder, e cada uma diz o que juntar na próxima versão.
-\begin{itemize}
-\item \textbf{Duas obras novas do mesmo autor.} O teste tem uma obra por autor, por isso não se sabe se o
-modelo reconhece um autor numa segunda obra nova, nem quanta da variação que se vê é entre obras de um mesmo
-autor e não entre autores. Na próxima versão, sortear duas obras por autor para o teste, mesmo à custa de
-obras de desenvolvimento.
-\item \textbf{Um texto de um autor que não está no corpus.} É a situação mais comum numa biblioteca ---
-chega um papel sem autor, e o mais provável é que não seja nenhum dos 19 --- e não está medida: num conjunto
-fechado, o sistema responde sempre um dos 19. Era preciso um conjunto de rejeição (prosa do mesmo período, em
-domínio público, de autores de fora) e uma regra de «não sei» baseada na margem do classificador.
-\item \textbf{Outros suportes e outra língua.} Nada aqui foi medido em manuscritos, em OCR de periódicos ou
-noutra língua românica, e as aulas de onde isto partiu usavam PDFs com reconhecimento ótico (o ensaio dessa
-fonte está na Secção~\ref{sec:dados}).
-\item \textbf{Se o F1-macro do teste se repete.} O teste deu 0,853 contra 0,765 no desenvolvimento
-(Secção~\ref{sec:teste}), e com 19 obras --- uma por autor --- não sabemos quanto disso é do sorteio. Sortear
-outra obra por autor e correr de novo diria se o número é estável; e as categorias desta secção, que dependem
-de obras concretas, mudariam com ele.
-\end{itemize}
-
+O pior autor no teste é Adolfo Caminha (F1 0,476): \emph{A Normalista} tem 31\,\% dos excertos certos e
+Aluísio Azevedo leva a obra com 64 votos em 141, embora o BERTimbau a acerte (58\,\%). Ficam por medir: se o
+modelo reconhece um autor numa segunda obra nova (o teste tem uma obra por autor); como responde a textos de
+autores fora dos 19, o que pede um conjunto de rejeição e uma regra de «não sei»; se o resultado passa para
+manuscritos, OCR de periódicos ou outras línguas; e se o F1-macro do teste (0,853, contra 0,765 no
+desenvolvimento) se repete com outro sorteio das obras de teste.
