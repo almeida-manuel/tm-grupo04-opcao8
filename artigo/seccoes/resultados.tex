@@ -178,7 +178,46 @@ autoria: com as palavras funcionais, o que separa os excertos é outra coisa, qu
 
 \subsection{Extração de informação}\label{sec:res-extracao}
 
-% A COMPLETAR (anotação): correr `python extracao.py avaliar` depois de os 4 ficheiros estarem anotados e o
-% anotacao_4.csv revisto à mão; transcrever de reports/extracao.txt a precisão, a revocação e o F1 [IC 95 %] da
-% regra do ZZZ (nomes próprios) e do spaCy (nomes, PER, LOC), a concordância entre anotadores e os nomes que
-% mais falham. Ligar à ablação: a revocação da regra diz que parte dos nomes ficou no texto «sem nomes».
+% Escrito a 06-12-2026 (Manuel, com o Claude Code) a partir de reports/extracao.txt (python extracao.py avaliar,
+% 100 excertos anotados). As contagens das razões das falhas da regra (114 e 37) vêm de uma contagem feita à
+% parte com classificacao.lista_nomes no desenvolvimento, que não está em nenhum relatório. A rever pelo grupo.
+
+A Tabela~\ref{tab:extracao} compara os dois sistemas com a anotação dos 100 excertos, que tem 643 palavras de
+nomes. Os dois falham de maneiras opostas. A regra do \texttt{ZZZ} quase não troca palavras que não são nomes
+(precisão de 0,93), e 17 dos seus 38 erros são \emph{Deus}, que as regras da anotação não contam como nome.
+Mas deixa escapar um quarto dos nomes: dos 156 que falha, 114 são também palavras comuns, que a regra exclui
+por aparecerem muitas vezes em minúscula (\emph{Rosa}, \emph{Rio de Janeiro}, \emph{Santa}, \emph{Cabeleira}),
+e 37 aparecem menos de duas vezes com maiúscula a meio da frase em todo o desenvolvimento. O spaCy encontra
+91\,\% dos nomes, mas um terço do que marca não é nome: palavras com maiúscula no início das frases e das
+falas (\emph{Sim}, \emph{Fui}, \emph{Tenho}), tratamentos (\emph{Sr}, \emph{Padre}, \emph{Dona}) e \emph{Deus}.
+Os lugares são o ponto fraco, com uma precisão de 0,36. É um modelo treinado em notícias atuais, aplicado a
+ficção do século~XIX.
+
+\begin{table}[t]
+\centering
+\caption{Extração de nomes nos 100 excertos anotados à mão (desenvolvimento, texto normalizado). Unidade:
+palavras com maiúscula dos nomes, uma vez por excerto. IC: intervalo de 95\,\% reamostrando
+excertos.}\label{tab:extracao}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Sistema & Nomes avaliados & Precisão & Revocação & F1 [IC 95\,\%] \\
+\midrule
+Regra do \texttt{ZZZ} & pessoas e lugares & 0,928 & 0,757 & 0,834 [0,805; 0,861] \\
+spaCy (PER e LOC) & pessoas e lugares & 0,666 & 0,910 & 0,769 [0,737; 0,799] \\
+spaCy (PER) & pessoas & 0,663 & 0,736 & 0,698 [0,652; 0,743] \\
+spaCy (LOC) & lugares & 0,359 & 0,855 & 0,505 [0,429; 0,565] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nos seis excertos anotados por duas pessoas (ficheiros 1--2 e 2--3), a concordância nos nomes foi de 0,930
+(0,952 nas pessoas, 0,818 nos lugares). Nos outros seis, que comparam uma pessoa com a pré-anotação revista do
+quarto ficheiro (Anexo~\ref{sec:ia}), foi de 0,957. São poucos excertos, mas mostram que os lugares são também o
+mais difícil para quem anota, e que a regra do \texttt{ZZZ} fica abaixo do que duas pessoas conseguem.
+
+Para a ablação, a consequência é que a versão ``sem nomes'' ainda tem cerca de um quarto dos nomes, sobretudo os
+que se confundem com palavras comuns. A ablação mede, portanto, o efeito de retirar três quartos dos nomes, e não
+todos. Mesmo assim, foi a mudança que mais subiu o F1-macro dos n-gramas de caracteres (de 0,656 para 0,739 no
+texto normalizado, Tabela~\ref{tab:ablacao}). Usar o spaCy em vez da regra não resolveria o problema: retiraria
+mais nomes, mas também muitas palavras que não o são.

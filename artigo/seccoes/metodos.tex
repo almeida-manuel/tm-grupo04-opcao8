@@ -58,10 +58,12 @@ que não distingue pessoas de lugares e por isso é avaliada contra os dois junt
 do spaCy para português (\texttt{pt\_core\_news\_sm}, entidades PER e LOC), treinado em notícias atuais.
 
 A referência é uma anotação à mão de 100 excertos de desenvolvimento (5 de cada autor e mais 5 ao acaso),
-sorteados por script e repartidos por quatro anotadores, com regras escritas (o que é uma pessoa, o que é um
-lugar, o que não se anota). A unidade de avaliação é cada palavra com maiúscula de um nome, uma vez por excerto:
-\emph{João da Ega} conta como \emph{João} e \emph{Ega}. Assim a anotação faz-se numa folha de cálculo, sem
-marcar posições no texto. Medem-se a precisão, a revocação e o F1, somando os acertos de todos os excertos, com
-intervalos de 95\,\% por \emph{bootstrap} sobre os excertos. Três excertos de cada ficheiro são anotados também
-por outra pessoa, sem ver a primeira anotação; o F1 entre os dois anotadores mede a concordância e dá o teto do
-que se pode exigir aos sistemas.
+sorteados por script e repartidos por quatro ficheiros, com regras escritas (o que é uma pessoa, o que é um
+lugar, o que não se anota). Três ficheiros foram anotados à mão; o quarto partiu de uma pré-anotação feita por
+assistente de IA com as mesmas regras, revista linha a linha por um elemento do grupo (Anexo~\ref{sec:ia}). A
+unidade de avaliação é cada palavra com maiúscula de um nome, uma vez por excerto: \emph{João da Ega} conta como
+\emph{João} e \emph{Ega}. Assim a anotação faz-se numa folha de cálculo, sem marcar posições no texto. Medem-se
+a precisão, a revocação e o F1, somando os acertos de todos os excertos, com intervalos de 95\,\% por
+\emph{bootstrap} sobre os excertos. Três excertos de cada ficheiro são anotados também noutro ficheiro, sem ver a
+primeira anotação; o F1 entre as duas anotações mede a concordância e dá o teto do que se pode exigir aos
+sistemas. Os pares que envolvem o ficheiro pré-anotado medem-se à parte, porque aí não se comparam duas pessoas.
