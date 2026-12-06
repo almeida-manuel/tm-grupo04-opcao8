@@ -129,10 +129,13 @@ as alterações que aplicaram as decisões do grupo, o cálculo dos vetores do B
 demonstração, o \texttt{falhas.py} e a verificação das referências na Crossref; a pré-anotação de um dos quatro
 ficheiros de anotação e a verificação dos outros três; os rascunhos da Introdução, Dados, Metodologia, Configuração experimental, Resultados,
 Conclusões, Resumo, Trabalho relacionado, Ética e Discussão; e os diapositivos da apresentação.
-No agrupamento usou-se também o Copilot no VS Code, para reorganizar duas funções de um pacote pessoal de um dos
-elementos (a escolha do número de grupos do KMeans pela silhueta e a curva das distâncias ao $k$-ésimo vizinho
-para o \emph{eps} do DBSCAN) na classe \texttt{ClusterComparison}, que junta o KMeans, o DBSCAN e o HDBSCAN e as
-métricas de avaliação; o pedido feito ao assistente está em \texttt{clustering/prompt\_reconstrucao\_classe.txt}.
+No agrupamento, o grupo usou também o Copilot no VS Code para transformar duas funções de um pacote pessoal
+(a escolha de $k$ para o KMeans pela silhueta, comparada com a inércia, e a curva das distâncias ao $k$-ésimo
+vizinho para orientar o \emph{eps} do DBSCAN) na classe reutilizável \texttt{ClusterComparison}. O pedido
+abrangia ajustar KMeans, DBSCAN e HDBSCAN nos mesmos dados, comparar os grupos com métricas internas e externas
+(sem usar os rótulos verdadeiros no ajuste nem na escolha dos parâmetros) e visualizar os três métodos; também
+pedia testes focados e validação no notebook. O prompt do agrupamento está em
+\texttt{clustering/prompt\_reconstrucao\_classe.txt}.
 Na classificação, o Claude foi usado também pelo elemento responsável para adaptar o \texttt{classificacao.py}
 ao corpus alargado (validação por obra com \texttt{StratifiedGroupKFold}, F1 por país e por fonte) e para rever
 os resultados de desenvolvimento; os números foram conferidos nos relatórios em \texttt{reports/}.
