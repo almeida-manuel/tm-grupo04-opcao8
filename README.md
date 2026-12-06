@@ -78,7 +78,7 @@ como comparação; não são os resultados atuais.
 | Classificação | `python classificacao.py` (ou só alguns passos: `python classificacao.py 4 5`) | `reports/classificacao_passo*.txt` |
 | Agrupamento | abrir `clustering/examples.ipynb` e correr as células | no caderno |
 | Extração | `python extracao.py avaliar` | `reports/extracao.txt` |
-| Falhas e tabelas do teste | `python falhas.py` e `python tabelas_teste.py` | `reports/falhas_teste.*`, `tabela_teste*.tex`, matriz de confusão |
+| Falhas e tabelas do teste | `python falhas.py`, `python falhas_analise.py` e `python tabelas_teste.py` | `reports/falhas_teste.*`, `falhas_analise.txt`, `tabela_teste*.tex`, matriz de confusão |
 | Testes | `pytest -q` | -- |
 
 Todos os passos depois do corpus precisam de `data/processed/excerpts.jsonl`. O `python corpus.py report` tem de

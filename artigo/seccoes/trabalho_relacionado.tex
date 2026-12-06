@@ -76,5 +76,19 @@ com atribuição avaliada em obras nunca vistas e com as pistas de conteúdo, de
 edição retiradas e medidas uma a uma. Os trabalhos citados tratam umas partes deste
 intervalo~\cite{vanhalteren19,ma25,koppel12,shrestha17} ou uma das línguas~\cite{souza20,%
 bartolomei20,franco24}, mas não o conjunto. É esse o trabalho descrito nas secções seguintes.
-% A COMPLETAR (teste): comparar explicitamente os nossos números com os das duas avaliações
-% brasileiras citadas, se as suas condições o permitirem.
+% Escrito a 06-12-2026, depois do teste. Não pomos os números deles ao pé dos nossos: as condições não são
+% comparáveis, e a razão é um dos nossos resultados (a granularidade da divisão valeu 0,545 de F1-macro).
+Uma comparação numérica com as duas avaliações brasileiras não se pode fazer, e vale a pena dizer porquê,
+porque a razão é um resultado deste trabalho. Bartolomei e Drummond~\cite{bartolomei20} comparam Naive Bayes
+e florestas aleatórias, com \emph{cross-validation} sobre fragmentos de literatura brasileira, e publicam a
+exatidão dessa validação --- uma medida que não diz se os fragmentos de um mesmo texto estiveram dos dois
+lados. Ora foi exatamente
+essa a variável que aqui mudou tudo: a mesma abordagem das aulas, com 25\,\% dos excertos sorteados para
+teste, dá 0,966 de F1-macro, e com a divisão por obra dá 0,421 (Secção~\ref{sec:resultados}). Pôr um número
+deles ao pé do nosso 0,853 seria comparar granularidades, não métodos. Com Franco \emph{et
+al.}~\cite{franco24} a diferença é de tarefa: eles medem quanto acerto se perde quando um adversário reescreve
+o texto, e nós medimos o que acontece quando é o próprio corpus a ser limpo de pistas --- e aí a direção foi a
+contrária da que receávamos, porque retirar nomes e acentos \emph{acrescenta} F1-macro
+(Tabela~\ref{tab:ablacao}). O que não medimos foi a reescrita deliberada: um texto adulterado como os deles
+cairia fora do que avaliamos, e dizê-lo é mais honesto do que emprestar-lhes o nosso número.
+

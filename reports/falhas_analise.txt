@@ -1,0 +1,32 @@
+teste: 3196 excertos, 19 obras, 358 errados (11.2 %)
+  pais         30 falhas 7 | 30 certos 0 | errados 78 | certos 0
+  fonte        30 falhas 2 | 30 certos 2 | errados 67 | certos 86
+  obra         30 falhas 5 | 30 certos 0 | errados 97 | certos 44
+  comprimento  30 falhas 0 | 30 certos 0 | errados 1 | certos 0
+  ortografia   30 falhas 17 | 30 certos 15 | errados 152 | certos 1446 | taxa de erro acima da mediana 9.5 %, abaixo 12.9 %
+  zzz          30 falhas 9 | 30 certos 19 | errados 146 | certos 1451 | taxa de erro acima da mediana 9.1 %, abaixo 13.3 %
+  tipo         30 falhas 5 | 30 certos 5 | errados 63 | certos 446
+
+obras com pelo menos um erro: 17 de 19; sem erro: Dom Casmurro, Numa e a Ninfa
+obras com >= 20 % de excertos errados: 7 (823 excertos, 26 % do teste), com 289 dos 358 erros (81 %)
+pior obra: 97 erros (27 % de todos os erros)
+
+país: 78 erros atravessam a fronteira (22 % dos erros); um autor errado sorteio entre os outros 18 daria 53 %
+
+fonte diferente da dominante do autor verdadeiro: fora 32.8 % (128 excertos, 42 errados) | dentro 10.3 % (3068 excertos, 316 errados)
+  ... só nos autores com obras das duas fontes: fora 32.8 % (128 excertos, 42 errados) | dentro 5.7 % (1397 excertos, 80 errados)
+género diferente do dominante do autor verdadeiro: fora 3.9 % (464 excertos, 18 errados) | dentro 12.4 % (2732 excertos, 340 errados)
+  Cinco Minutos (alencar, gutenberg/wikisource, novel/novel) FONTE-FORA: 8/34 errados (24 %)
+  A Capital Federal (coelho, gutenberg/wikisource, novel/novel) FONTE-FORA: 34/94 errados (36 %)
+  Lendas e Narrativas I (herculano, gutenberg/gutenberg, collection/novel) TIPO-FORA: 1/129 errados (1 %)
+  As Vítimas-Algozes (macedo, wikisource/wikisource, collection/novel) TIPO-FORA: 9/224 errados (4 %)
+  Quatro Novelas (osorio, gutenberg/gutenberg, collection/novel) TIPO-FORA: 8/111 errados (7 %)
+
+dos 358 erros do modelo principal, o BERTimbau erra também 160 (45 %) e o das palavras funcionais 255 (71 %); o BERTimbau erra sozinho 248 excertos e o principal sozinho 198
+os dois concordam em 2650 excertos (82.9 %), certos em 97.7 %; discordam em 546 (17.1 %), e aí o principal acerta 45.4 %
+votação por obra: os dois modelos coincidem em 18 de 19; diferem em A Normalista
+
+os 358 erros vão sobretudo para: aluisio 93, camilo 50, eca 50, lima 28, alencar 20, machado 19 (estes 6 recebem 73 %)
+de quem vêm: caminha 97, pimentel 41, chagas 39, julia 39, coelho 34
+erros de autores com três ou menos obras de desenvolvimento: 293 de 358 (82 %), que são 11 autores e 27 obras de treino
+erros dentro do mesmo país: 280 (78 %); travessias por país verdadeiro (código do corpus.yaml): BR 55, PT 23
