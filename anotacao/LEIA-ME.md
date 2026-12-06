@@ -41,7 +41,7 @@ for o lugar. Se não houver maneira de decidir, escolher e explicar em `notas`.
 |---|---|
 | `anotacao_1.csv` | anotado à mão por Manuel Almeida (05-12) |
 | `anotacao_2.csv` | anotado à mão por David Costa (05-12). O ficheiro gravado tinha perdido as aspas do texto e trocado as vírgulas dos nomes por tabulações, e não se lia; a 06-12 foi reconstruído com o texto do original e os nomes do David, sem mudar nenhum. Duas correções confirmadas pelo David: tirado «Pernambuco» de 10030822-0020 (no texto só há «pernambucano») e «Ajax» passado de 10200271-0080 para 10200271-0081, onde está no texto |
-| `anotacao_3.csv` | anotado à mão por Domingos de Eulária Dumba (05-12). Duas correções a 06-12, feitas no computador do Manuel: tirado «Porto» de 29435-0064 (não está no texto) e «ourives» de 63488-0064 (em minúscula, «rua dos ourives») |
+| `anotacao_3.csv` | anotado à mão por Domingos Dumba (05-12). Duas correções a 06-12, feitas no computador do Manuel: tirado «Porto» de 29435-0064 (não está no texto) e «ourives» de 63488-0064 (em minúscula, «rua dos ourives») |
 | `anotacao_4.csv` | **pré-anotado por assistente de IA** (Claude Code, 01-12) com estas regras e **revisto linha a linha pelo Carlos**, que confirmou ao Manuel a 06-12 que reviu as 28 linhas sem mudar nada. O ficheiro é, por isso, a pré-anotação aceite pelo revisor, incluindo os 6 excertos partilhados com os ficheiros 1 e 3, que não foram anotados de raiz. Na concordância entre anotadores, os pares com este ficheiro contam à parte (`PRE_ANOTADOS` no `extracao.py`) |
 
 A pré-anotação conta como trabalho de IA e está declarada no artigo (Anexo B) e em

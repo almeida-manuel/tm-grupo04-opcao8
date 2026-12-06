@@ -17,11 +17,13 @@
 \begin{document}
 \renewcommand{\abstractname}{Resumo.}
 \renewcommand{\keywordname}{{\bfseries Palavras-chave:}}
+\renewcommand{\andname}{e}                 % lista de autores: «... Dumba e Carlos Pereira», não «..., and ...»
+\renewcommand{\lastandname}{\unskip\ e}
 
-% A REVER (grupo): título; nomes completos (falta o apelido do Carlos) e, se o docente pedir, números de estudante.
+% Nomes e números de estudante dados pelo Manuel a 06-12-2026; números na tabela da avaliação pelos pares.
 \title{Atribuição de autoria em ficção portuguesa e brasileira: estilo, nomes e edição}
 \titlerunning{Atribuição de autoria em ficção portuguesa e brasileira}
-\author{Manuel Almeida \and David Costa \and Domingos de Eulária Dumba \and Carlos}
+\author{Manuel Almeida \and David Costa \and Domingos Dumba \and Carlos Pereira}
 \authorrunning{M. Almeida et al.}
 \institute{Universidade do Minho, Braga, Portugal}
 \maketitle
@@ -74,7 +76,7 @@ mão e uma análise de 30 falhas por categorias.
 % Anexos depois das referências: fora do limite de 25 páginas (enunciado).
 
 \section{Avaliação pelos pares}\label{sec:pares}
-% A DECIDIR (grupo): os deltas e os números de estudante. Os contributos abaixo são um rascunho (Claude Code,
+% Deltas: iguais para todos (0,00), decisão do grupo comunicada pelo Manuel a 06-12-2026. Os contributos abaixo são um rascunho (Claude Code,
 % 05-12-2026) feito a partir do git, do docs/estado.md e dos registos de uso de IA; cada um corrige o seu.
 
 Análise coletiva do contributo e do esforço de cada elemento. Os deltas somam a nota desta componente
@@ -82,26 +84,26 @@ Análise coletiva do contributo e do esforço de cada elemento. Os deltas somam 
 
 \begin{center}
 \small
-\begin{tabular}{@{}llp{6.4cm}c@{}}
+\begin{tabular}{@{}llp{5.8cm}c@{}}
 \toprule
 Número & Nome & Contributo principal & Delta \\
 \midrule
-PG\textbf{?} & Manuel Almeida & construção, alargamento e verificação do corpus; caracterização;
+PG64002 & Manuel Almeida & construção, alargamento e verificação do corpus; caracterização;
 pré-processamento; vetores do BERTimbau; kit da extração; demonstração; coordenação; secções Introdução,
-Dados, Metodologia, Configuração experimental, Resultados e Conclusões & \textbf{?} \\
-PG\textbf{?} & David Costa & classificação (\texttt{classificacao.py}): representações, classificadores,
-validação por obra, ablação, explicabilidade, embeddings no corpus final & \textbf{?} \\
-PG\textbf{?} & Domingos de Eulária Dumba & agrupamento (\texttt{clustering/}): KMeans, DBSCAN e HDBSCAN no
-corpus; script de dados do Kaggle & \textbf{?} \\
-PG\textbf{?} & Carlos & corpus alternativo da Biblioteca Nacional Digital (\texttt{Projeto IIA/}); referências e
+Dados, Metodologia, Configuração experimental, Resultados e Conclusões & 0,00 \\
+A102397 & David Costa & classificação (\texttt{classificacao.py}): representações, classificadores,
+validação por obra, ablação, explicabilidade, embeddings no corpus final & 0,00 \\
+PG62440 & Domingos Dumba & agrupamento (\texttt{clustering/}): KMeans, DBSCAN e HDBSCAN no
+corpus; script de dados do Kaggle & 0,00 \\
+PG62552 & Carlos Pereira & corpus alternativo da Biblioteca Nacional Digital (\texttt{Projeto IIA/}); referências e
 verificação na Crossref; Trabalho relacionado; Ética; Discussão e análise de falhas (\texttt{falhas.py});
-verificação do LaTeX & \textbf{?} \\
+verificação do LaTeX & 0,00 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 Anotação de referência da extração de informação (\texttt{anotacao/}): Manuel Almeida (ficheiro 1), David
-Costa (ficheiro 2), Domingos de Eulária Dumba (ficheiro 3) e Carlos (revisão da pré-anotação do ficheiro 4).
+Costa (ficheiro 2), Domingos Dumba (ficheiro 3) e Carlos Pereira (revisão da pré-anotação do ficheiro 4).
 
 \section{Declaração de integridade}
 

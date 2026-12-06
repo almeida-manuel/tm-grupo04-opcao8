@@ -31,6 +31,7 @@ vocabulário de tema.
 o melhor classificador de cada representação. IC: intervalo de 95\,\% reamostrando obras. Obras: obras certas
 por votação dos excertos (medidas só nos finalistas da ablação).}\label{tab:desenvolvimento}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
 Representação & Classificador & Exatidão & F1-macro [IC 95\,\%] & Obras \\
@@ -42,7 +43,7 @@ TF-IDF de n-gramas de caracteres & SVM, $C=1$ & \textbf{0,878} & \textbf{0,765 [
 TF-IDF de palavras funcionais & SVM, $C=1$ & 0,443 & 0,342 [0,323; 0,359] & -- \\
 BERTimbau (média dos vetores) & SVM, $C=0{,}01$ & 0,849 & 0,753 [0,724; 0,781] & \textbf{102} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Os autores com piores resultados são os que têm menos obras de desenvolvimento. No SVM de caracteres, o F1 vai
@@ -70,6 +71,7 @@ obras novas, e o modelo que os usa generaliza pior.
 \caption{Ablação no desenvolvimento: F1-macro [IC 95\,\%] e obras certas por votação (de 104), com os
 hiperparâmetros escolhidos na versão principal. Todos os modelos são SVM lineares.}\label{tab:ablacao}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Versão do texto & Palavras e bigramas & Caracteres & BERTimbau \\
@@ -80,7 +82,7 @@ Original sem nomes & 0,595 [0,551; 0,633] $\cdot$ 85 & 0,727 [0,689; 0,756] $\cd
 Normalizada sem nomes & 0,615 [0,577; 0,651] $\cdot$ 88 & 0,739 [0,705; 0,765] $\cdot$ 97 & 0,743 [0,710; 0,771] $\cdot$ 101 \\
 Principal (sem acentos) & 0,646 [0,613; 0,684] $\cdot$ 91 & 0,765 [0,736; 0,790] $\cdot$ 99 & 0,753 [0,724; 0,781] $\cdot$ 102 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{País e fonte}
@@ -126,7 +128,7 @@ os autores.
 reamostrando excertos; como há uma só obra por autor, é mais estreito do que a incerteza real. Obras certas:
 por votação dos excertos de cada obra, de 19.}\label{tab:teste}
 \small
-\input{../reports/tabela_teste.tex}
+\resizebox{\textwidth}{!}{\input{../reports/tabela_teste.tex}}
 \end{table}
 
 No modelo principal, o F1 de cada autor vai de 0,476 (Adolfo Caminha) a 0,979 (Franklin Távora)

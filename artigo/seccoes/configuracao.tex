@@ -21,7 +21,7 @@ classificador aprendem-se só com as obras de treino de cada volta. A exceção 
 \texttt{ZZZ}, que não usa os autores e é calculada sobre todos os textos do conjunto (no teste, sobre os textos
 de teste).
 
-A baseline prevê sempre o autor com mais excertos no treino (\texttt{DummyClassifier}). Compara-se com a
+A baseline, um \texttt{DummyClassifier}, prevê sempre o autor com mais excertos no treino. Compara-se com a
 regressão logística e o SVM linear, com pesos inversamente proporcionais ao número de excertos de cada autor, e
 com o Naive Bayes multinomial, com probabilidades iniciais iguais (Tabela~\ref{tab:hiperparametros}); o Naive
 Bayes não se aplica aos vetores do BERTimbau, que têm valores negativos. As grelhas usam potências de 10, largas
