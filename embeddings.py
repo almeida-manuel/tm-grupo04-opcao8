@@ -15,7 +15,7 @@ Uso:
     python embeddings.py         # calcula os vetores dos excertos de desenvolvimento (texto da versão principal da
                                  # classificação) e mede o tempo -> reports/embeddings.txt
     python embeddings.py todas   # calcula de uma vez tudo o que a classificação vai pedir: as 5 versões do texto
-                                 # (classificacao.VERSOES) no desenvolvimento e no teste (ver docs/colab_embeddings.md)
+                                 # (classificacao.VERSOES) no desenvolvimento e no teste (com GPU, por exemplo no Colab)
     python embeddings.py minimo  # sem GPU: só as versões original e principal no desenvolvimento e a principal
                                  # no teste (cerca de 6 a 7 horas em CPU)
 A classificação (passos 4, 5 e 7 e o teste) lê os vetores guardados e calcula os que faltarem.

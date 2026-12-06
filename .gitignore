@@ -1,15 +1,33 @@
+# Corpus, vetores e modelos: o corpus.py e o embeddings.py obtêm-nos (os dados não vão para o git)
 data/
-docs/materiais/
-__pycache__/
-.pytest_cache/
-*.pyc
-.venv/
-.ipynb_checkpoints/
 
-# Notas de trabalho locais (não fazem parte da entrega)
+# Materiais de apoio da UC (enunciado e slides): cópia local de cada elemento do grupo
+docs/materiais/
+
+# Python: caches e ambientes virtuais
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Credenciais e configuração pessoal (nunca no repositório)
+.env
+kaggle.json
+.claude/
 CLAUDE.md
-# O registo de uso de IA NÃO é nota local: o anexo B do artigo aponta para ele,
-# por isso tem de viajar no repositório entregue.
+
+# Ficheiros temporários do sistema, dos editores e do Office (~$ = ficheiro aberto no PowerPoint ou no Word)
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.swp
+.vscode/
+.idea/
 
 # LaTeX: ficheiros gerados ao compilar o artigo (o PDF da entrega compila-se a partir de artigo/)
 artigo/*.aux

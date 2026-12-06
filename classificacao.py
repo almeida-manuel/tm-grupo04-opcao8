@@ -113,8 +113,7 @@ MARCADOR = "ZZZ"  # fica no lugar de cada nome; não é palavra portuguesa («NO
 def carregar(caminho: Path = EXCERTOS) -> pd.DataFrame:
     """Os excertos de `data/processed/excerpts.jsonl`, que não está no git."""
     if not Path(caminho).exists():
-        sys.exit(f"Falta {caminho}: correr `python corpus.py all`, ou copiar para lá o ficheiro "
-                 "partilhado no Drive do grupo (ver o LEIA-ME.md da raiz e docs/estado.md).")
+        sys.exit(f"Falta {caminho}: correr `python corpus.py all` (ver o README).")
     return pd.read_json(caminho, lines=True)
 
 

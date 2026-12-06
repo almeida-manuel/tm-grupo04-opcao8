@@ -1,7 +1,7 @@
 Extração de informação: nomes de pessoas e de lugares (gerado por extracao.py)
 Excertos anotados à mão: 100 (de desenvolvimento, texto normalizado); por anotar: 0.
 Unidade: palavras com maiúscula dos nomes, um conjunto por excerto. Intervalos de 95 % sorteando excertos.
-A anotação só conta quando revista por uma pessoa: o estado de cada ficheiro está na tabela de anotacao/LEIA-ME.md (um ficheiro pode ser pré-anotação de assistente, e então estes números são preliminares).
+A anotação só conta quando revista por uma pessoa: os ficheiros em PRE_ANOTADOS (extracao.py) partiram de uma pré-anotação de assistente, revista depois por um elemento do grupo.
 
 Nomes próprios (pessoas e lugares juntos)
 1. Regra do corpus (a que troca nomes por ZZZ) precisão 0.928  revocação 0.757  F1 0.834 [0.805, 0.861]  (certos 487; sistema 525; anotação 643)

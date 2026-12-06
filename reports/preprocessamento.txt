@@ -126,7 +126,7 @@ Coelho Neto    124.3              4.4          9.3         8.4          11.3    
 Caminha        117.8              4.8          6.3        15.6           6.9         16.4       29.4
 
 8) Decisões do pipeline (aprovadas pelo grupo a 18-11 e 30-11) e efeito das que mudam o texto
-   No corpus.py (build): tipografia das duas fontes uniformizada (docs/fontes_dados.md) e text_norm com a
+   No corpus.py (build): tipografia das duas fontes uniformizada (normalize_typography) e text_norm com a
    ortografia atualizada, incluindo os pronomes depois do verbo (regra de 30-11).
    Pronomes: 6593 tokens em text na grafia antiga (2126 formas), já na moderna em text_norm: vêl-a 128, vel-a 98, vel-o 98, vêl-o 89, fazel-o 79, ouvil-o 59.
    Na classificação: text_norm, nomes trocados por ZZZ, sem acentos (versão principal); \w+ em minúsculas;

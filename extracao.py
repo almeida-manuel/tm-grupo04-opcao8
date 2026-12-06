@@ -3,7 +3,7 @@
 
 Uso:
     python extracao.py amostra   # sorteia 100 excertos de desenvolvimento e escreve os ficheiros para anotar à mão
-                                 # (anotacao/anotacao_1.csv a anotacao_4.csv; regras em anotacao/LEIA-ME.md)
+                                 # (anotacao/anotacao_1.csv a anotacao_4.csv; regras de anotação no README)
     python extracao.py avaliar   # compara os dois sistemas com a anotação -> reports/extracao.txt
 
 Dois sistemas de extração, avaliados contra a anotação à mão (precisão, revocação e F1, com intervalos de 95 %):
@@ -40,7 +40,7 @@ PASTA = c.ROOT / "anotacao"
 N_ANOTADORES, POR_AUTOR, TOTAL, DUPLOS = 4, 5, 100, 3  # 3 excertos de cada ficheiro são anotados também por outra pessoa
 COLUNAS = ["excerto", "autor", "obra", "dupla", "texto", "pessoas", "locais", "notas"]
 NOME = re.compile(r"\b[A-ZÀ-Ý][\w'-]*")  # palavras com maiúscula
-# Ficheiros que partiram de uma pré-anotação de assistente, revista depois por um elemento do grupo (LEIA-ME):
+# Ficheiros que partiram de uma pré-anotação de assistente, revista depois por um elemento do grupo:
 # na concordância entre anotadores contam à parte.
 PRE_ANOTADOS = {"anotacao_4.csv"}
 
@@ -143,7 +143,7 @@ def concordancia(dupla: pd.DataFrame, feita: pd.DataFrame) -> list[str]:
     """F1 entre as duas anotações dos excertos anotados duas vezes: todos, só entre pessoas e com pré-anotação.
 
     Os pares com um ficheiro de PRE_ANOTADOS medem-se à parte: aí compara-se uma pessoa com a pré-anotação
-    de assistente revista por outra, e não duas pessoas (anotacao/LEIA-ME.md).
+    de assistente revista por outra, e não duas pessoas.
     """
     d = dupla[dupla.anotado].merge(feita, on="excerto", suffixes=("_b", "_a"))
     if d.empty:
@@ -189,8 +189,8 @@ def avaliar() -> int:
         "Extração de informação: nomes de pessoas e de lugares (gerado por extracao.py)",
         f"Excertos anotados à mão: {len(feita)} (de desenvolvimento, texto normalizado); por anotar: {por_anotar}.",
         "Unidade: palavras com maiúscula dos nomes, um conjunto por excerto. Intervalos de 95 % sorteando excertos.",
-        "A anotação só conta quando revista por uma pessoa: o estado de cada ficheiro está na tabela de "
-        "anotacao/LEIA-ME.md (um ficheiro pode ser pré-anotação de assistente, e então estes números são preliminares).",
+        "A anotação só conta quando revista por uma pessoa: os ficheiros em PRE_ANOTADOS (extracao.py) partiram de "
+        "uma pré-anotação de assistente, revista depois por um elemento do grupo.",
         "",
         "Nomes próprios (pessoas e lugares juntos)",
         linha("1. Regra do corpus (a que troca nomes por ZZZ)", ouro_n, regra),

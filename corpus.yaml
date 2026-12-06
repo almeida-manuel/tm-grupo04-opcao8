@@ -7,14 +7,14 @@
 #   com as obras novas: dois autores brasileiros, Machado de Assis e José de Alencar, com uma obra de teste cada,
 #   sorteada pela mesma regra com random.Random(20261128) (rng.choice, pela ordem desta lista: obras por ano da
 #   1.ª publicação); e 3 romances do Camilo, sorteados com random.Random(20261128).sample entre 15 elegíveis,
-#   todos no desenvolvimento (a obra de teste do Camilo não muda). Critérios e sorteio em docs/fontes_dados.md.
+#   todos no desenvolvimento (a obra de teste do Camilo não muda). Critérios na secção Dados do artigo.
 # Alargamento de 29-11-2026 (pedido de pelo menos 100 obras), antes de correr modelos com as obras novas: o resto
 #   dos romances elegíveis do Camilo, mais 2 obras do Eça, 1 do Machado, 12 do Alencar, 1 do Júlio Dinis e 12 autores
 #   novos (4 portugueses e 8 brasileiros). Fontes: Gutenberg e Wikisource em português (campo `wikisource`; id =
 #   10 000 000 + número da página). Nas obras de 29-11 os marcadores tiram o que não é do autor (créditos, editora,
 #   catálogos, índices, erratas, notas de transcrição e de editores, prefácios de outros); os prefácios e as
 #   dedicatórias do próprio autor ficam. Obra de teste de cada autor novo: random.Random(20261129).choice, obras por
-#   ordem alfabética do título. `published: null` = por preencher. Critérios em docs/fontes_dados.md.
+#   ordem alfabética do título. `published: null` = por preencher. Critérios na secção Dados do artigo.
 # Acrescento de 30-11-2026, antes de correr modelos no corpus novo: O Bobo (Herculano) e O Sacrifício (Franklin
 #   Távora), do Wikisource, as únicas obras que cumpriam os critérios e faltavam aos autores com 2 obras de
 #   desenvolvimento. Ficam no desenvolvimento; as obras de teste não mudam.
@@ -22,7 +22,7 @@
 # kind: novel | collection | unknown (informativo; "unknown" = confirmar no relatório).
 # published: ano da 1.ª publicação em livro (confirmado pelo grupo a 06-11-2026).
 # edition / edition_year: edição transcrita no ebook, lida na folha de rosto ou no cólofon
-#   (null = o ebook não indica o ano). Fontes e dúvidas em docs/fontes_dados.md.
+#   (null = o ebook não indica o ano).
 #   Os três campos são informativos: o corpus.py não os usa.
 # start_marker / end_marker (opcionais): expressões regulares com a primeira e a última frase da obra,
 #   para cortar capas, índices e notas. Ambas ficam dentro da obra e cada uma tem de aparecer uma só vez
@@ -63,7 +63,7 @@ authors:
       - {id: 17927, title: "A Queda d'um Anjo", kind: novel, published: 1866, edition: "Lisboa: Livraria de Campos Junior", edition_year: 1866, test: true, start_marker: 'Calisto\s+Eloy\s+de\s+Silos\s+e\s+Benevides\s+de\s+Barbuda,\s+morgado', end_marker: 'mais\s+vantajoso\s+que\s+o\s+do\s+anno\s+passado.'}
       - {id: 68905, title: "A Brazileira de Prazins", kind: novel, published: 1882, edition: "conforme a 1.ª, revista pelo autor; Porto: Livraria Lello (Colecção Lusitânia)", edition_year: null, start_marker: 'Martha\s+era\s+filha\s+de\s+um\s+lavrador\s+mediano', end_marker: 'que\s+os\s+egoistas\s+e\s+os\s+papagaios\s+viviam\s+cento\s+e\s+cincoenta\s+annos.'}
       - {id: 62624, title: "O Bem e o Mal", kind: novel, published: 1863, edition: "6.ª ed.; Lisboa: Parceria António Maria Pereira", edition_year: 1910, start_marker: 'Apresento\s+o\s+sr\.\s+Ladislau\s+Tiberio', end_marker: 'As\s+demazias\s+da\s+dignidade\s+são\s+uma\s+impertinencia.'}
-      # acrescentados a 28-11-2026 (sorteio entre 15 romances elegíveis; ver docs/fontes_dados.md)
+      # acrescentados a 28-11-2026 (sorteio entre 15 romances elegíveis)
       - {id: 22977, title: "Lagrimas Abençoadas", kind: novel, published: 1857, edition: "Lisboa: Parceria António Maria Pereira", edition_year: 1906, start_marker: 'Disseram[\W_]+muitos[\W_]+dos[\W_]+que[\W_]+estavam[\W_]+em', end_marker: 'apostolos[\W_]+a[\W_]+glorifica[\W_]+lo[\W_]+na[\W_]+terra[^\w\s]*'}
       - {id: 29435, title: "O que fazem mulheres", kind: novel, published: 1858, edition: "Lisboa: Parceria António Maria Pereira", edition_year: 1907, start_marker: 'É[\W_]+uma[\W_]+historia[\W_]+que[\W_]+faz[\W_]+arripiar', end_marker: 'anjos[\W_]+a[\W_]+levem[\W_]+d[\W_]+este[\W_]+desterro[^\w\s]*'}
       - {id: 33788, title: "Estrellas Propicias", kind: novel, published: 1863, edition: "Porto: Viuva Moré", edition_year: 1863, start_marker: 'Navegando[\W_]+contra[\W_]+a[\W_]+corrente[\W_]+do[\W_]+Lima', end_marker: 'grande[\W_]+democrata[\W_]+se[\W_]+está[\W_]+alli[\W_]+criando[^\w\s]*'}

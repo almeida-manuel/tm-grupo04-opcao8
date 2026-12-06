@@ -1,4 +1,7 @@
-% Artigo do Grupo 04, Opção 8 (atribuição de autoria literária). Modelo LNCS da Springer (ver LEIA-ME.md).
+% Artigo do Grupo 04, Opção 8 (atribuição de autoria literária). Modelo LNCS da Springer: llncs.cls e
+% splncs04.bst, versão 2.26 (25-02-2025), do CTAN (https://ctan.org/pkg/llncs); Copyright (c) 1996-2025
+% Springer, licença CC BY 4.0. Compilar o artigo.tex com as pastas artigo/ e reports/ (as tabelas e figuras
+% vêm de ../reports/).
 % Regras do enunciado: até 25 páginas sem referências; não alterar margens, tipos de letra nem espaçamentos.
 % As tabelas e figuras vêm de ../reports/, gerados pelos scripts: não as copiar à mão para aqui.
 \documentclass[runningheads]{llncs}
@@ -77,7 +80,7 @@ mão e uma análise de 30 falhas por categorias.
 
 \section{Avaliação pelos pares}\label{sec:pares}
 % Deltas: iguais para todos (0,00), decisão do grupo comunicada pelo Manuel a 06-12-2026. Os contributos abaixo são um rascunho (Claude Code,
-% 05-12-2026) feito a partir do git, do docs/estado.md e dos registos de uso de IA; cada um corrige o seu.
+% 05-12-2026) feito a partir do git e dos registos de uso de IA; cada um corrige o seu.
 
 Análise coletiva do contributo e do esforço de cada elemento. Os deltas somam a nota desta componente
 (1 valor por aluno) e a sua soma é 0,00.
@@ -114,7 +117,7 @@ elaboração deste trabalho, e declaram conhecer e respeitar o Código de Condut
 \section{Declaração de utilização de assistentes de IA}\label{sec:ia}
 % RASCUNHO reescrito com o Claude Code a 05-12-2026 a partir dos dois registos (Manuel e Carlos), a rever pelo
 % grupo. Usos do Domingos acrescentados a 06-12 a partir de clustering/prompt_reconstrucao_classe.txt; usos do
-% David acrescentados a 06-12 a partir do texto que ele enviou (também em docs/registo_uso_ia.md).
+% David acrescentados a 06-12 a partir do texto que ele enviou.
 
 \textbf{Ferramentas e usos.} O grupo usou o assistente Claude (Anthropic), primeiro na conversa e depois
 através do Claude Code, com acesso ao repositório. Foi usado sobretudo para escrever e corrigir código e para
@@ -134,10 +137,9 @@ Na classificação, o Claude foi usado também pelo elemento responsável para a
 ao corpus alargado (validação por obra com \texttt{StratifiedGroupKFold}, F1 por país e por fonte) e para rever
 os resultados de desenvolvimento; os números foram conferidos nos relatórios em \texttt{reports/}.
 O assistente propôs várias opções de método (por exemplo, o marcador \texttt{ZZZ}, a versão do texto sem
-acentos e o sorteio das falhas analisadas); as decisões foram do grupo e estão datadas em
-\texttt{docs/estado.md}. Das obras de teste, o assistente só viu o início, o fim e as contagens, e não viu
-previsões do teste antes de o teste ser corrido. O registo de cada uso, com os erros encontrados, está em
-\texttt{docs/registo\_uso\_ia.md}.
+acentos e o sorteio das falhas analisadas); as decisões foram do grupo. Das obras de teste, o
+assistente só viu o início, o fim e as contagens, e não viu previsões do teste antes de o teste ser corrido. O
+registo de cada uso, com os erros encontrados, e as decisões datadas do grupo ficam no histórico do repositório.
 
 \textbf{Um caso em que o assistente errou.} A primeira versão do \texttt{corpus.py} gravava em Windows as
 quebras de linha em duplicado, e cada linha do ebook passava a ser um parágrafo: 79\,\% dos excertos
@@ -153,7 +155,7 @@ referências e nomes de obras citam-se dos ficheiros gerados ou da fonte primár
 assistente.
 
 \textbf{A anotação de referência.} O ficheiro \texttt{anotacao/anotacao\_4.csv} foi pré-anotado pelo
-assistente com as regras do \texttt{anotacao/LEIA-ME.md}, alterando só as colunas dos nomes e das notas. O
+assistente com as mesmas regras dadas aos anotadores, alterando só as colunas dos nomes e das notas. O
 elemento responsável reviu as 28 linhas e não mudou nenhuma; os outros três ficheiros foram anotados à mão.
 Como seis dos doze excertos anotados duas vezes estão neste ficheiro, a concordância desses seis compara uma
 pessoa com a pré-anotação revista, e é dada à parte da concordância entre pessoas

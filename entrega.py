@@ -5,7 +5,7 @@
 O enunciado pede, num único ficheiro compactado, o artigo em PDF com os ficheiros-fonte LaTeX e o código,
 sem os dados em bruto nem modelos grandes (o script que os obtém chega). Por isso o ZIP leva:
   * o PDF do artigo (compilado no Overleaf), à cabeça, como TM-GRUPO04-OPCAO8.pdf;
-  * todos os ficheiros que estão no git no último commit (código, artigo/, reports/, docs/, testes),
+  * todos os ficheiros que estão no git no último commit (código, artigo/, reports/, anotacao/, testes),
     e só esses: data/ (corpus, vetores, modelos) fica de fora porque não está no git;
   * ENTREGA.txt, com o commit, a data e o endereço do repositório.
 

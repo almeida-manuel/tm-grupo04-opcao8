@@ -236,7 +236,7 @@ def main() -> int:
         "",
     ]
 
-    # 4) obras, período e ortografia das edições (datas do corpus.yaml; fontes em docs/fontes_dados.md)
+    # 4) obras, período e ortografia das edições (datas do corpus.yaml)
     t = tabela_obras(df, c.load_config())
     t.to_csv(c.REPORTS / "tabela_obras.csv", index=False, lineterminator="\n")
     (c.REPORTS / "tabela_obras.tex").write_text(latex_obras(t), encoding="utf-8", newline="\n")

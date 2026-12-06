@@ -345,7 +345,7 @@ def main() -> int:
     linhas += [
         "",
         "8) Decisões do pipeline (aprovadas pelo grupo a 18-11 e 30-11) e efeito das que mudam o texto",
-        "   No corpus.py (build): tipografia das duas fontes uniformizada (docs/fontes_dados.md) e text_norm com a",
+        "   No corpus.py (build): tipografia das duas fontes uniformizada (normalize_typography) e text_norm com a",
         "   ortografia atualizada, incluindo os pronomes depois do verbo (regra de 30-11).",
         f"   Pronomes: {sum(pron.values())} tokens em text na grafia antiga ({len(pron)} formas), já na moderna em "
         f"text_norm: " + ", ".join(f"{p} {n}" for p, n in pron.most_common(6)) + ".",

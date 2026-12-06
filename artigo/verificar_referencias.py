@@ -12,7 +12,7 @@ Uso:
 Sai com código diferente de zero quando há um problema, para poder ser verificação
 automática (`make verificar`). Porque é que este script existe: o assistente de IA que ajudou a
 escrever os rascunhos propôs DOI escritas de memória e algumas não correspondiam aos artigos
-(ver docs/registo_uso_ia.md). Nenhuma referência entra no .bib sem passar por aqui.
+(anexo do artigo sobre o uso de assistentes de IA). Nenhuma referência entra no .bib sem passar por aqui.
 """
 from __future__ import annotations
 

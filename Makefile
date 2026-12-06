@@ -16,7 +16,7 @@ caracterizacao:
 preprocessamento:
 	python preprocessamento.py
 
-# com GPU: os vetores das 5 versões do texto de uma vez (ver docs/colab_embeddings.md)
+# com GPU: os vetores das 5 versões do texto de uma vez (cerca de 70 min numa GPU T4 do Colab)
 embeddings:
 	python embeddings.py todas
 
