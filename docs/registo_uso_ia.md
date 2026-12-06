@@ -3,17 +3,20 @@
 Registo do trabalho feito com assistentes de IA neste projeto. O anexo do artigo
 (Anexo B, «Declaração de utilização de assistentes de IA») resume isto; aqui fica o detalhe,
 incluindo o que foi rejeitado e os erros do assistente. Junta os dois registos que o grupo manteve: o registo
-cronológico do Manuel (31-10 a 05-12, preenchido no próprio dia) e o do Carlos (01-12), que resume os usos por
+cronológico do Manuel (31-10 a 06-12, preenchido no próprio dia) e o do Carlos (01-12), que resume os usos por
 tarefa e descreve cinco erros em pormenor. As linhas de cada um estão como foram escritas; as partes comuns
-(ferramentas, regras) foram fundidas. Data da última atualização: 05-12-2026.
+(ferramentas, regras) foram fundidas. Data da última atualização: 06-12-2026.
 
 ## Ferramentas
 
 * **Claude (Anthropic)**: primeiro na conversa (31-10) e depois através do Claude Code, com acesso ao
   repositório.
-* **Copilot no VS Code** (Domingos): na classe de agrupamento `ClusterComparison` (`clustering/clustering.py`).
-  O pedido feito ao assistente está guardado em `clustering/prompt_reconstrucao_classe.txt` (posto no git a
-  06-12).
+* **Copilot no VS Code** (agrupamento): o grupo usou o assistente para adaptar as funções pessoais
+  `optimal_nclusters` (inércia e silhueta para escolher k) e `plot_eps_values` (curva k-distância para orientar
+  eps) à classe `ClusterComparison` (`clustering/clustering.py`), que compara KMeans, DBSCAN e HDBSCAN, calcula
+  métricas de avaliação e visualiza os três métodos. O pedido incluía não usar os rótulos verdadeiros no ajuste
+  ou na escolha de parâmetros, além de testes focados e validação no notebook. O prompt do agrupamento está em
+  `clustering/prompt_reconstrucao_classe.txt` (posto no git a 06-12).
 * **Claude (Anthropic)** (David): na classificação, para adaptar o `classificacao.py` ao corpus alargado e
   rever os resultados de desenvolvimento (linha de 30-11 do registo cronológico; texto do David de 06-12).
 * Nenhum serviço externo faz parte do pipeline: o código corre no computador de quem o executa e o BERTimbau é
@@ -82,7 +85,7 @@ Uma linha por uso com impacto no trabalho (código, análises, decisões), preen
 | 2026-12-01 | Manuel | Claude Code | Script da demonstração (`demonstracao.py`): atribuir um documento novo (ficheiro .txt ou livro do Gutenberg) por votação dos excertos, com o mesmo pré-processamento do corpus; testes; guia da apresentação (`docs/demonstracao.md`) com 4 exemplos fora do corpus | Exemplos corridos com o modelo proposto a 18-11 (SVM de caracteres): *A Neta do Arcediago* -> Camilo 95 %; *Voltareis, ó Christo?* -> Camilo 100 %; *O Arrependimento* (Camilo) -> Távora 44 % (falha, texto curto); *Os Pobres* (Raul Brandão, fora do corpus) -> Eça 41 % (falha, autor desconhecido). 50 testes OK. Usa só o desenvolvimento; recusa as obras de teste | Sim, do próprio assistente: a primeira versão deixava os créditos do Gutenberg («Produced by...») e as notas de transcrição no primeiro excerto; deu por isso ao ler o resultado excerto a excerto e acrescentou um filtro |
 | 2026-12-01 | Manuel | Claude Code | Rascunho da secção «Configuração experimental» do artigo (`artigo/seccoes/configuracao.tex`): divisão e validação cruzada por obra, baseline, classificadores, tabela de hiperparâmetros e grelhas, regra de escolha do modelo, ablação, métricas (votação por obra, país, fonte) e incerteza, avaliação final, custo e sementes | Escrito a partir do código do `classificacao.py` (versão do David de 30-11), sem resultados; marcados «CONFIRMAR (David)» (porque o TF-IDF só de palavras não entra nos finalistas) e «A COMPLETAR» (computador, versões, comando único). A rever pelo grupo | Não |
 | 2026-12-01 | Manuel | Claude Code | Verificação do espelho do Gutenberg (gutenberg.org em baixo, HTTP 503): comparação das 74 obras do Gutenberg em `data/raw/` com as do gutenberg.pglaf.org | 71 iguais byte a byte; 3 (30176, 55797, 67780) com ficheiros diferentes mas o texto limpo de cada obra igual: o corpus reconstruído pelo espelho é o mesmo. Registado em `docs/fontes_dados.md` | Não |
-| 08-11 a 03-12 (data exata por confirmar) | Domingos | Copilot no VS Code | Reorganizar duas funções do pacote pessoal do Domingos (`optimal_nclusters`, escolha do k do KMeans pela inércia e silhueta; `plot_eps_values`, curva k-distância para o eps do DBSCAN) na classe `ClusterComparison` (`clustering/clustering.py`): KMeans, DBSCAN e HDBSCAN sobre os mesmos dados, avaliação (silhueta, Calinski-Harabasz, DBCV, percentagem de ruído; ARI e NMI só com rótulos dados pelo utilizador) e figura com os três métodos; testes e validação no notebook | Pedido guardado em `clustering/prompt_reconstrucao_classe.txt` (commit 28e777e, 06-12). Linha escrita pelo Manuel com o Claude Code a partir desse ficheiro | A confirmar pelo Domingos |
+| 2026-12-03 | grupo | Copilot no VS Code | Reorganizar duas funções de um pacote pessoal de um dos elementos (`optimal_nclusters`, escolha do k do KMeans pela inércia e silhueta; `plot_eps_values`, curva k-distância para o eps do DBSCAN) na classe `ClusterComparison` (`clustering/clustering.py`): KMeans, DBSCAN e HDBSCAN sobre os mesmos dados, avaliação (silhueta, Calinski-Harabasz, DBCV, percentagem de ruído; ARI e NMI só com rótulos dados pelo utilizador) e figura com os três métodos; testes e validação no notebook | Pedido guardado em `clustering/prompt_reconstrucao_classe.txt` (commit 28e777e, 06-12). Linha escrita pelo Manuel com o Claude Code a partir desse ficheiro | Não indicado |
 | 2026-12-04 | Manuel | Claude Code | Revisão do clustering do Domingos (`clustering/examples.ipynb`) e dos relatórios da classificação do David (passos 3, 4, 6 e 7 no GitHub), para dar feedback ao grupo | Clustering: com palavras funcionais, k=2 sem relação com os autores (NMI 0,035; ARI 0,01); DBSCAN e HDBSCAN dão 1 grupo grande e 1 de 53 excertos; sugerido repetir com os vetores do BERTimbau ou com os n-gramas de caracteres e interpretar os grupos. Classificação: o passo 6 mostra nomes que escapam ao ZZZ por serem também palavras comuns (ex.: «clara», «quaresma», «pilar», «domingos_leite») e grafias antigas que a normalização não apanha («seo», «pae», «quasi»); fica como limitação no artigo, sem mudar o corpus congelado. Autores mais fracos (Caminha, Chagas, Júlia Lopes, Bernardo Guimarães, Pimentel) confundidos com autores do mesmo país e da mesma época | Não |
 | 2026-12-05 | Manuel | Claude Code | Alteração da regra de escolha das 30 falhas no `falhas.py` (código do Carlos), antes do teste: sorteio com a semente 20261031 em vez das 30 primeiras por `excerpt_id`; testes, `discussao.tex` e `docs/estado.md` atualizados | Verificado só com metadados do teste (ids e contagens, sem previsões): por ordem de `excerpt_id` as duas primeiras obras de teste são a do Bernardo Guimarães (101 excertos) e a do Caminha (141), ambas do Wikisource; as 30 falhas viriam de 1 ou 2 obras. Categorias iguais. 6 testes do `falhas.py` OK; 56 no total (o `test_clustering.py` não corre neste PC: falta o `hdbscan`) | Não |
 | 2026-12-05 | Manuel | Claude Code | Folha de defesa para a apresentação (`docs/folha_defesa.md`): perguntas prováveis e respostas curtas por parte, números a saber, proposta de divisão dos 15 minutos | Escrita a partir do código, dos relatórios e das secções do artigo; resultados do teste «A COMPLETAR». Na verificação encontrou-se que o artigo descreve mal Koppel et al. (2012) (o «problema fundamental» é decidir se dois textos são do mesmo autor, não o risco de aprender o tema); avisado o Carlos, sem mexer nas secções dele. A rever pelo grupo | Não |
@@ -168,9 +171,9 @@ do registo cronológico.
 
 * **David:** registado a 06-12 o uso na adaptação de 30-11 e na revisão dos resultados; a linha de 03-11
   (primeira versão do `classificacao.py` e folha de estudo) continua «a confirmar».
-* **Domingos:** o uso no agrupamento está registado (Copilot, `ClusterComparison`; linha do registo
-  cronológico); falta dizer se usou assistente no script de dados do Kaggle (`src/download_data.py`) e a data
-  exata do uso do Copilot.
+* **Agrupamento:** o uso do Copilot pelo grupo em 03-12-2026 está registado (`ClusterComparison`; linha do
+  registo cronológico). Domingos confirmou que não usou assistente de IA no script de dados do Kaggle
+  (`src/download_data.py`).
 
 ## Regras que ficam
 

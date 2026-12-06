@@ -177,8 +177,22 @@ grupos (0,444), mas cada um tem excertos dos 19 autores e de mais de 90 obras (N
 0,011). O DBSCAN e o HDBSCAN, escolhidos pelo DBCV, dão um grupo com cerca de 1\,850 excertos e outro com 53, de
 13 autores e 24 obras (NMI 0,013; ARI 0,000). Sem supervisão, a estrutura dominante nestes excertos não é a
 autoria: com as palavras funcionais, o que separa os excertos é outra coisa, que os autores não explicam.
-% A COMPLETAR (Domingos): o que têm em comum os 53 excertos do grupo pequeno e os dois grupos do KMeans
-% (diálogo e narração? outra língua? narrativa histórica, com 28 % de Herculano no grupo pequeno?), e a figura.
+Os dois grupos do KMeans têm perfis lexicais muito parecidos: os cinco termos funcionais mais representativos
+são, em ambos, formas correntes como \emph{a}, \emph{e}, \emph{de}, \emph{o} e \emph{que}; cada grupo inclui
+os 19 autores e quase todas as obras. Tanto o DBSCAN como o HDBSCAN identificam um grupo pequeno de 53
+excertos, com 13 autores e 24 obras; Alexandre Herculano representa 28\,\%, e \emph{O Bobo},
+\emph{O Guarani} e \emph{O Matuto} estão entre as obras mais frequentes. O termo funcional \emph{vos} distingue
+o perfil deste grupo dos grupos do KMeans, mas estes dados não permitem concluir que os excertos sejam, por exemplo,
+diálogo, narração ou um tema específico. Como a representação usa apenas palavras funcionais, a semelhança
+observada descreve sobretudo escolhas linguísticas, não o conteúdo das narrativas.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{agrupamento.png}
+\caption{Projeção UMAP dos excertos agrupados por KMeans, DBSCAN e HDBSCAN. Cada ponto representa um
+excerto; as cores distinguem os grupos e o cinzento indica ruído. A projeção em duas dimensões serve apenas
+para visualização; o agrupamento foi feito na representação reduzida a cinco dimensões.}\label{fig:agrupamento}
+\end{figure}
 
 \subsection{Extração de informação}\label{sec:res-extracao}
 
