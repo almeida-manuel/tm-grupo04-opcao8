@@ -22,6 +22,9 @@ género diferente do dominante do autor verdadeiro: fora 3.9 % (464 excertos, 18
   As Vítimas-Algozes (macedo, wikisource/wikisource, collection/novel) TIPO-FORA: 9/224 errados (4 %)
   Quatro Novelas (osorio, gutenberg/gutenberg, collection/novel) TIPO-FORA: 8/111 errados (7 %)
 
+obras de teste no gutenberg: 13, ortografia antiga no texto original 47.7 por mil (de 10.9 a 64.2), depois da normalização 0.9
+obras de teste no wikisource: 6, ortografia antiga no texto original 1.1 por mil (de 0.4 a 2.9), depois da normalização 0.1
+
 dos 358 erros do modelo principal, o BERTimbau erra também 160 (45 %) e o das palavras funcionais 255 (71 %); o BERTimbau erra sozinho 248 excertos e o principal sozinho 198
 os dois concordam em 2650 excertos (82.9 %), certos em 97.7 %; discordam em 546 (17.1 %), e aí o principal acerta 45.4 %
 votação por obra: os dois modelos coincidem em 18 de 19; diferem em A Normalista

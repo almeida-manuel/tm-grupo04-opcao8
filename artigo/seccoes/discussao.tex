@@ -24,8 +24,10 @@ probabilidade de entrar, e o sorteio repete-se igual em qualquer computador. A p
 tomava as 30 primeiras falhas por ordem do identificador do excerto. Foi trocada antes do teste porque essa
 ordem junta os excertos de cada obra e põe à frente as obras do Wikisource. As 30 falhas viriam de uma ou
 duas obras e enviesariam as categorias de país e de fonte.
-% A COMPLETAR (teste): quantos excertos errados tinha o modelo principal, e em quantas obras, para se
-% poder dizer o que estas 30 representam.
+% Escrito a 06-12-2026 com os números do teste (reports/falhas_teste.txt e reports/falhas_analise.txt).
+O modelo principal errou 358 dos 3\,196 excertos do teste (11,2\,\%), distribuídos por 17 das 19 obras: as 30
+sorteadas são uma em doze das falhas. Nada do que se diz delas se diz sem olhar para os 358 errados e para os
+2\,838 certos, que o relatório traz ao lado das 30 e das 30.
 
 Cada falha é classificada nas categorias da Tabela~\ref{tab:falhas}. As categorias não são
 exclusivas: uma falha pode ter três. O objetivo não é arranjar desculpas, é saber o que mudar.
@@ -72,7 +74,7 @@ referência dava sempre zero. Demos por isso ao ler o primeiro relatório, já d
 todos os errados e todos os certos do teste. As categorias, os cortes e os excertos sorteados ficaram iguais.
 % Escrevido a 06-12-2026 com os números do teste. As duas comparações são medidas em TODOS os excertos,
 % não só nos 30 sorteados: 30 é pouco para comparar proporções (uma categoria com 2 em 30 e outra com 2 em 30
-% não dizem nada), e o relatorio_teste.txt já traz as colunas «358 errados» e «2 838 certos».
+% não dizem nada), e o falhas_teste.txt já traz as colunas «358 errados» e «2 838 certos».
 A sobreposição, medida nos 358 excertos que o modelo principal errou e não só nos 30, diz que as falhas não
 são partilhadas: o BERTimbau erra também 160 desses excertos (45\,\%) e o modelo de palavras funcionais 255
 (71\,\%) --- este último era o mais parecido à partida, porque é a mesma máquina com menos vocabulário. Mas o
@@ -133,10 +135,9 @@ dominante do autor falham em 3,9\,\% dos excertos e as dentro do género em 12,4
 sorteados com esta categoria, dois são do Teixeira de Queirós --- \emph{Comedia do Campo III} vai para Camilo
 (63034-0040) e para Júlio Dinis (63034-0088) --- e noutro é o próprio Teixeira que serve de resposta errada a
 um excerto de \emph{A Fallencia} (69229-0150): o que se confunde é o tom oitocentista português, não o formato
-de romance ou coletânea. O \emph{comprimento} não chega a ser
-categoria: um excerto errado em 358 tem menos de 250 ou mais de
-500 palavras, porque os cortes da construção (parágrafo inteiro, cerca de 400 palavras, mínimo 203) não
-deixam cauda para a categoria apanhar.
+de romance ou coletânea. O \emph{comprimento} não chega a ser categoria: um errado em 358 tem menos de 250 ou
+mais de 500 palavras, porque os cortes da construção não deixam cauda para a categoria apanhar --- o alvo eram
+400 palavras e o corpus todo vai das 203 às 614 (\texttt{reports/caracterizacao.txt}).
 
 \emph{Ortografia antiga e nomes} --- são as duas categorias que mais aparecem nas 30 falhas (17 e 9) e é por
 isso que é preciso ler a linha de referência ao pé: 15 e 19 nos 30 certos, 42\,\% e 41\,\% nos 358 errados,
@@ -148,8 +149,9 @@ mesmo acontece a 1\,446 excertos certos. As duas pistas, portanto, não explicam
 na direção da ablação (Secção~\ref{sec:res-ablacao}): o modelo não vive das formas arcaicas nem dos nomes, e
 sem eles até rende mais. Há uma razão a mais para não separar as duas coisas no nosso teste: a ortografia
 quase coincide com a fonte. As 13 obras de teste do Projeto Gutenberg têm uma média de 47,7 formas arcaicas
-por mil (de 10,9 a 64,2) e as 6 do Wikisource 1,1 (de 0,4 a 2,9); com a mediana do teste posta em 40,7, a
-categoria «ortografia antiga» é, quase obra a obra, a categoria «fonte».
+por mil no texto original (de 10,9 a 64,2) e as 6 do Wikisource 1,1 (de 0,4 a 2,9) --- depois da normalização
+ficam em 0,9 e 0,1 (\texttt{reports/obras.csv}, lido pelo \texttt{falhas\_analise.py}); com a mediana do teste
+posta em 40,7, a categoria «ortografia antiga» é, quase obra a obra, a categoria «fonte».
 
 \subsection{Três conclusões para a biblioteca}
 
@@ -235,7 +237,8 @@ custo é o tempo de máquina.
 O autor de teste com pior resultado é Adolfo Caminha, com um F1 de 0,476 (Tabela~\ref{tab:teste-autores}), e a
 sua obra é o único caso em que a votação perde o autor: \emph{A Normalista} tem 31\,\% dos excertos certos e
 Aluísio Azevedo leva a obra com 64 votos em 141. Não é um caso perdido ao acaso, e não é perdido de todo: o
-BERTimbau acerta 58\,\% dos mesmos excertos e dá o autor certo (Secção~\ref{sec:teste}), e as duas categorias
+BERTimbau acerta 58\,\% dos mesmos excertos e dá-lhe o autor certo com 82 votos, e as palavras funcionais fazem o
+mesmo com 53\,\% e 75 votos (Secção~\ref{sec:teste}); as duas categorias
 que a obra tem nas falhas sorteadas --- \emph{obra} e \texttt{ZZZ} --- dizem que o problema é a obra estar
 sozinha no treino, não o texto não ter estilo. O que falta para fechar o caso é o mesmo que falta ao corpus: a
 terceira obra do Caminha.
