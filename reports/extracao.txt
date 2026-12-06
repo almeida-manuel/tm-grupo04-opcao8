@@ -1,0 +1,23 @@
+Extração de informação: nomes de pessoas e de lugares (gerado por extracao.py)
+Excertos anotados à mão: 100 (de desenvolvimento, texto normalizado); por anotar: 0.
+Unidade: palavras com maiúscula dos nomes, um conjunto por excerto. Intervalos de 95 % sorteando excertos.
+A anotação só conta quando revista por uma pessoa: o estado de cada ficheiro está na tabela de anotacao/LEIA-ME.md (um ficheiro pode ser pré-anotação de assistente, e então estes números são preliminares).
+
+Nomes próprios (pessoas e lugares juntos)
+1. Regra do corpus (a que troca nomes por ZZZ) precisão 0.928  revocação 0.757  F1 0.834 [0.805, 0.861]  (certos 487; sistema 525; anotação 643)
+2. spaCy pt_core_news_sm (PER + LOC)         precisão 0.666  revocação 0.910  F1 0.769 [0.737, 0.799]  (certos 585; sistema 878; anotação 643)
+
+Por tipo (só o spaCy distingue)
+spaCy, pessoas (PER)                         precisão 0.663  revocação 0.736  F1 0.698 [0.652, 0.743]  (certos 352; sistema 531; anotação 478)
+spaCy, locais (LOC)                          precisão 0.359  revocação 0.855  F1 0.505 [0.429, 0.565]  (certos 142; sistema 396; anotação 166)
+
+Regra do corpus: nomes da anotação que falham mais: Rosa 6, Cabeleira 4, Rio 4, Janeiro 4, Santa 4, Bom-Crioulo 3, Candida 2, Quaresma 2, Domingos 2, Perpetua 2, Leite 2, Malabar 2
+Regra do corpus: palavras a mais: Deus 17, Nizam 1, Antonio 1, Deos 1, Christo 1, Nicola 1, China 1, Povoa 1, Belzebut 1, Celorico 1, Brazil 1, Corinto 1
+
+spaCy: nomes da anotação que falham mais: Marcos 2, Brazil 2, Neves 1, Jesus 1, Patrocinio 1, Landoso 1, Hira 1, Noveli 1, Wiliam 1, Ataide 1, Cajú 1, Quaresma 1
+spaCy: palavras a mais: Deus 10, Sim 7, Sr 6, Fui 5, Padre 4, Senhor 3, Tenho 3, Norte 3, Dona 2, Santa 2, Casa 2, Dr 2
+
+Concordância entre anotadores (F1 de uma anotação contra a outra, nos excertos anotados duas vezes; entre parênteses: palavras em comum / da primeira anotação / da segunda)
+  todos (12 excertos; ficheiros 1-2, 1-4, 2-3, 3-4): nomes 0.949 (75/83/75); pessoas 0.968 (45/48/45); locais 0.892 (29/35/30)
+  só entre pessoas (6 excertos; ficheiros 1-2, 2-3): nomes 0.930 (20/23/20); pessoas 0.952 (10/11/10); locais 0.818 (9/12/10)
+  pessoa e pré-anotação revista (6 excertos; ficheiros 1-4, 3-4): nomes 0.957 (55/60/55); pessoas 0.972 (35/37/35); locais 0.930 (20/23/20)

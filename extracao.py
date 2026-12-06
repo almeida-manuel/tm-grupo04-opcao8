@@ -40,6 +40,9 @@ PASTA = c.ROOT / "anotacao"
 N_ANOTADORES, POR_AUTOR, TOTAL, DUPLOS = 4, 5, 100, 3  # 3 excertos de cada ficheiro são anotados também por outra pessoa
 COLUNAS = ["excerto", "autor", "obra", "dupla", "texto", "pessoas", "locais", "notas"]
 NOME = re.compile(r"\b[A-ZÀ-Ý][\w'-]*")  # palavras com maiúscula
+# Ficheiros que partiram de uma pré-anotação de assistente, revista depois por um elemento do grupo (LEIA-ME):
+# na concordância entre anotadores contam à parte.
+PRE_ANOTADOS = {"anotacao_4.csv"}
 
 
 # --------------------------------------------------------------------------- amostra
@@ -136,6 +139,37 @@ def erros(ouro: list[set[str]], sistema: list[set[str]], n: int = 12) -> tuple[s
     return ", ".join(f"{p} {k}" for p, k in falta.most_common(n)), ", ".join(f"{p} {k}" for p, k in a_mais.most_common(n))
 
 
+def concordancia(dupla: pd.DataFrame, feita: pd.DataFrame) -> list[str]:
+    """F1 entre as duas anotações dos excertos anotados duas vezes: todos, só entre pessoas e com pré-anotação.
+
+    Os pares com um ficheiro de PRE_ANOTADOS medem-se à parte: aí compara-se uma pessoa com a pré-anotação
+    de assistente revista por outra, e não duas pessoas (anotacao/LEIA-ME.md).
+    """
+    d = dupla[dupla.anotado].merge(feita, on="excerto", suffixes=("_b", "_a"))
+    if d.empty:
+        return []
+    com_pre = d.ficheiro_a.isin(PRE_ANOTADOS) | d.ficheiro_b.isin(PRE_ANOTADOS)
+    linhas = ["Concordância entre anotadores (F1 de uma anotação contra a outra, nos excertos anotados duas "
+              "vezes; entre parênteses: palavras em comum / da primeira anotação / da segunda)"]
+    for grupo, sel in [("todos", d), ("só entre pessoas", d[~com_pre]),
+                       ("pessoa e pré-anotação revista", d[com_pre])]:
+        if sel.empty:
+            continue
+        a = {t: [palavras(x) for x in sel[f"{t}_a"]] for t in ["pessoas", "locais"]}
+        b = {t: [palavras(x) for x in sel[f"{t}_b"]] for t in ["pessoas", "locais"]}
+        a["nomes"] = [x | y for x, y in zip(a["pessoas"], a["locais"])]
+        b["nomes"] = [x | y for x, y in zip(b["pessoas"], b["locais"])]
+        partes = []
+        for t in ["nomes", "pessoas", "locais"]:
+            _, _, f, certos, n_b, n_a = prf(a[t], b[t])
+            partes.append(f"{t} {f:.3f} ({certos}/{n_a}/{n_b})")
+        pares = ", ".join(sorted({"-".join(sorted([x.split("_")[1][0], y.split("_")[1][0]]))
+                                  for x, y in zip(sel.ficheiro_a, sel.ficheiro_b)}))  # anotacao_4.csv -> 4
+        n = f"{len(sel)} excerto" + ("s" if len(sel) != 1 else "")
+        linhas.append(f"  {grupo} ({n}; ficheiros {pares}): " + "; ".join(partes))
+    return linhas
+
+
 def avaliar() -> int:
     principal, dupla = ler_anotacao()
     por_anotar = int((~principal.anotado).sum())
@@ -170,13 +204,7 @@ def avaliar() -> int:
     for nome, sistema in [("Regra do corpus", regra), ("spaCy", sp_n)]:
         falta, a_mais = erros(ouro_n, sistema)
         linhas += [f"{nome}: nomes da anotação que falham mais: {falta}", f"{nome}: palavras a mais: {a_mais}", ""]
-    if not dupla.empty:  # concordância entre anotadores nos excertos anotados por duas pessoas
-        d = dupla[dupla.anotado].merge(feita, on="excerto", suffixes=("_b", "_a"))
-        if len(d):
-            for tipo in ["pessoas", "locais"]:
-                p, r, f, *_ = prf([palavras(x) for x in d[f"{tipo}_a"]], [palavras(x) for x in d[f"{tipo}_b"]])
-                linhas.append(f"Concordância entre anotadores, {tipo} ({len(d)} excertos anotados por duas pessoas): "
-                              f"F1 {f:.3f}")
+    linhas += concordancia(dupla, feita)
     texto = "\n".join(linhas) + "\n"
     (c.REPORTS / "extracao.txt").write_text(texto, encoding="utf-8", newline="\n")
     print(texto)

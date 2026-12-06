@@ -26,6 +26,20 @@ def test_regra_do_corpus_usa_a_lista_de_nomes():
     assert ex.regra_do_corpus(textos, {"Jorge", "Lisboa"}) == [{"Jorge", "Lisboa"}, set()]
 
 
+def test_concordancia_separa_os_pares_com_pre_anotacao():
+    # e1: anotado no ficheiro 1 e outra vez no 4 (pré-anotado); e2: no ficheiro 2 e outra vez no 1
+    feita = pd.DataFrame({"excerto": ["e1", "e2"], "ficheiro": ["anotacao_1.csv", "anotacao_2.csv"],
+                          "pessoas": ["Jorge, Luiza", "Amaro"], "locais": ["Lisboa", "-"], "anotado": True})
+    dupla = pd.DataFrame({"excerto": ["e1", "e2"], "ficheiro": ["anotacao_4.csv", "anotacao_1.csv"],
+                          "pessoas": ["Jorge", "Amaro"], "locais": ["Lisboa", "-"], "anotado": True})
+    linhas = ex.concordancia(dupla, feita)
+    assert len(linhas) == 4  # título, todos, só entre pessoas, pessoa e pré-anotação revista
+    assert "todos (2 excertos; ficheiros 1-2, 1-4): nomes 0.857 (3/4/3)" in linhas[1]
+    assert "só entre pessoas (1 excerto; ficheiros 1-2): nomes 1.000 (1/1/1)" in linhas[2]
+    assert "pessoa e pré-anotação revista (1 excerto; ficheiros 1-4): nomes 0.800 (2/3/2)" in linhas[3]
+    assert ex.concordancia(dupla.assign(anotado=False), feita) == []
+
+
 def test_amostra_tem_5_por_autor_e_100_ao_todo():
     dev = pd.DataFrame({"author_key": [a for a in "abcdefghijklmnopqrs" for _ in range(10)], "x": range(190)})
     a = ex.amostra(dev, semente=1)
